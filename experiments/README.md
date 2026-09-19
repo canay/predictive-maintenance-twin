@@ -1,9 +1,12 @@
-# F08 Experiment Registry
+# Original-lineage experiment registry
 
-Kanonik run klasörü standardı: `<YYYY-MM-DD>_<tool>_<location>_<run_slug>`.
+This directory records the original experimental lineage included in this public
+snapshot. It does not include the later repaired-simulator, evaluator-correction,
+or four-class verification runs discussed in the current manuscript.
 
-✅ Aktif kanıtlar manuscript-facing veya release-facing evidence olarak kullanılır.  
-⚠️ Auxiliary/legacy kayıtlar claim genişletmek için değil, sınır ve provenance korumak için okunur.  
-❗ G11 hâlâ public GitHub repository/link-test ve final RESS package QA ile sınırlıdır; registry temizliği G11'i tek başına passed yapmaz.
+Run directories follow `<date>_<tool>_<location>_<run_slug>`. Their manifests,
+status records, and evidence copies preserve the provenance of the recorded runs;
+historical status labels do not certify the current manuscript or its corrected
+conclusions.
 
-Eski artifact-level tablo `MD/05_experiments/ARTIFACT_TO_TABLE_REGISTRY.csv` içinde korunmuştur.
+See the repository root README for the scope of the available materials.

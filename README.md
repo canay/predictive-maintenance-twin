@@ -1,19 +1,22 @@
-# Benchmark-Anchored Decision Environment with Mechanism-Aligned Gating for Predictive Maintenance
+# Evaluator Reliability in Explanation-Gated Predictive Maintenance
 
-Reproducibility materials for the manuscript *A Benchmark-Anchored Decision
-Environment with Mechanism-Aligned Gating for Predictive Maintenance*
-(Özkan Canay, Sakarya University). **The manuscript is under review; it is not
-included in this repository and no results here should be cited as published.**
+Original-lineage replication materials associated with the manuscript
+*Evaluator Reliability in Explanation-Gated Predictive Maintenance: A Four-Class
+Failure Taxonomy and Candidate Prospective Checks* (Özkan Canay, Sakarya
+University). The manuscript is not included in this repository, and these
+materials should not be cited as a published article.
 
-This repository contains the analysis code, fixed seeds, run manifests, result
-tables, prediction files, and figure/table provenance records behind every
-number reported in the paper. It does **not** contain the manuscript sources,
-the compiled article, or the third-party benchmark datasets.
+This public snapshot contains analysis code, fixed seeds, run manifests, result
+tables, prediction files, and provenance records for the original experimental
+lineage. The subsequent repaired-simulator, evaluator-correction, and four-class
+verification materials are not included in this snapshot. The instructions and
+results below describe that original lineage, not the complete current manuscript.
+The manuscript sources, compiled article, and third-party benchmark datasets are
+not distributed here.
 
-## What the study evaluates
+## Original experimental lineage
 
-Four separable layers are evaluated against separate evidence sources rather
-than as one end-to-end claim:
+The original lineage evaluated four layers against separate evidence sources:
 
 | Layer | Component | Evidence source |
 |---|---|---|
@@ -42,7 +45,7 @@ Reference: Saxena et al. (2008), DOI `10.1109/PHM.2008.4711414`.
 
 ## Environment
 
-The recorded environment for the reported results (`results/versions.txt`):
+The recorded environment for this snapshot's results (`results/versions.txt`):
 
 ```text
 python 3.12.12   numpy 2.3.5    pandas 2.2.3    scikit-learn 1.7.2
@@ -53,7 +56,7 @@ Saved model artifacts were produced under scikit-learn 1.7.2. The crossed
 model-seed audit was rerun in a dedicated 1.7.2 environment so that the stored
 artifacts load without version warnings.
 
-## Running the pipeline
+## Running the original-lineage pipeline
 
 Stages are resumable and write into `results/`. Run them in order from the
 repository root:
@@ -82,12 +85,12 @@ python code/run_cmapss_external_validation.py
 ```
 
 `code/vps_run_cmapss_external_validation.sh` is the wrapper used for the
-reported run on a 4-vCPU Linux host with two BLAS/joblib threads.
+original-lineage run on a 4-vCPU Linux host with two BLAS/joblib threads.
 
-## Result-to-claim traceability
+## Original-lineage result traceability
 
 `results/replication_manifest.csv` and `results/replication_manifest.json` map
-each reported table and figure to its generating script, command, input
+the original-lineage tables and figures to their generating scripts, commands, input
 artifacts, output artifacts, software environment, and seed set.
 
 Key result files:
@@ -104,13 +107,13 @@ Key result files:
 | `results/q1_high_wear_sensitivity.*` | high-wear warm-start stress test |
 | `results/stats_extra.json` | savings-versus-reactive tests and bootstrap intervals |
 
-`experiments/EXPERIMENT_REGISTRY.csv` lists every recorded run with its local
+`experiments/EXPERIMENT_REGISTRY.csv` lists this snapshot's recorded runs with their local
 run folder, and each `experiments/<date>_<tool>_<location>_<slug>/` folder
 carries its own manifest, status, CLI transcript, and evidence copies.
 
-## Reproducing the headline numbers
+## Reproducing the original accounting
 
-The cost model is `C = N_p c_p + N_f c_c + c_d (N_p d_p + N_f d_c)` with
+The original cost model is `C = N_p c_p + N_f c_c + c_d (N_p d_p + N_f d_c)` with
 `c_p = 1`, `c_d = 0.05`, `d_p = 2`, `d_c = 10`, and each 400-episode pool has
 exactly one terminal outcome per episode, so `N_p + N_f = 400`. Cost rate is
 `C / op`, where `op` is the number of operating cycles simulated in the pool and
@@ -119,6 +122,9 @@ passes when tool wear ranks in the top two absolute TreeSHAP values for at least
 two of three gate models. Both quantities can be recomputed directly from the
 per-seed arrays in `policy_eval.json` and the raw vote arrays in `gate_pe_*.npz`
 without rerunning any model.
+
+This accounting predates the evaluator corrections discussed in the current
+manuscript and must not be used to infer its corrected policy conclusions.
 
 ## License
 
