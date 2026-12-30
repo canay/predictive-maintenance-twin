@@ -1,0 +1,29 @@
+{
+ "written_at": "2026-12-29 06:59+03:00",
+ "run_id": "f08-registry-36",
+ "protocol": "plans/1_first_replicates_and_seeded_faults.md (public version)",
+ "protocol_sha256": "367ff4307356edc64020fc99460c18d39019308e45624e9ed29ab3d4d14ff764",
+ "host": "desktop computer, Windows 11, x86_64, no GPU used",
+ "environment": "Python 3.12.12, NumPy 2.3.5, SciPy 1.18.0, scikit-learn 1.7.2, SHAP 0.52.0, .venv-sklearn172",
+ "threads": "one per process",
+ "freeze": "locked protocol plus code hashes written at run start; no separate EXPERIMENT_FREEZE_CONTRACT was made for these runs",
+ "files": {
+  "freeze.json": "1b184ebd50d5e2dc14e4cb7495b2978f7151f72310feed51937cf3226835260b",
+  "logs/run.log": "0011c79749529dd9a5044bea5c4cd576e719aa9c8be992f1b301e634fb90fbaf",
+  "results/reference.json": "3d11f3a0c3e2586715dae7df910d9c3e6842d56934f15b934578cff34b5625a7",
+  "results/set_d.json": "c8979f2c3573adda87844b874da1b1975bad0029aa225050a98f4e61142524a7",
+  "results/set_m_S1.json": "017a50496696786857af31636a6ecb80f45cf34d45fffaf62292f010020d8267",
+  "results/set_m_S2.json": "c8a4868b5cd0164ecb5520f397e32e636b0a956934c88cfc29e2a83744c1fd5e",
+  "results/set_m_S3.json": "9bb13d45ae3ca9ed5fb8cc6eba0f264f578028bfd33da4cfc338254b32001880",
+  "results/set_m_S4.json": "527a76091552e59e5294d1aa0dfd418b7e696b788e88f4f19389c26f185ac9a6",
+  "results/set_m_S5.json": "0a141295fee3cfd05edeb2bcdc656457dbd916a3729f018c972f8b40a0fc715f",
+  "results/set_v.json": "c778d9a7c5169729d30b14ca928d9794e46b846ca559017e07d02107f3271337",
+  "results/summary.json": "bf09e7d89b8bb6015e3b861b3c05dee5b3791c9ba7ae714ae16e0bbb6eaea5a3",
+  "SPEC.md": "9962c0cd1b9034c95b0a384b7c11124b44e68197a40bd71ee5a3ea98329808e9",
+  "src/checks.py": "6b44db4a15a348515814c91bae49ce86d4c05d4532960758b669b11923fd9d96",
+  "src/inject.py": "7b0aaa321e0d8f764a517014a09384a4e9acccb574a9006e123efe1857479f83",
+  "src/set_d.py": "49daaaf5fbd2cab449353ce2fcd4a2b275fbb50fe59e7d6233ea11d4903fd268",
+  "src/systems.py": "14e0bb185f173112936ac65de2b715924631eff52e337ed7e1a1940dc7cea637",
+  "src/test_inject.py": "860d894e8bfbfbcf33f00f38e60a0e8f029e5378b4668493c1f200ee24d35e28"
+ }
+}

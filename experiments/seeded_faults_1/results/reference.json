@@ -1,0 +1,166 @@
+{
+ "S1_account": {
+  "p1": [],
+  "p2": [],
+  "runs": 60,
+  "warnings": {}
+ },
+ "S1_control": {
+  "p1": [],
+  "p2": [],
+  "runs": 80,
+  "warnings": {}
+ },
+ "S1_accept": {
+  "p1": [],
+  "p2": [],
+  "runs": 20,
+  "warnings": {}
+ },
+ "S1_infer": {
+  "p1": [],
+  "p2": [],
+  "runs": 400,
+  "warnings": {},
+  "null_and_planted": [
+   8,
+   192
+  ],
+  "geometry": {
+   "smallest_resampled_se_ratio": 0.4045952855077051,
+   "critical_value": 2.0658429608626414,
+   "normal_theory": 1.959963984540054,
+   "warnings": []
+  }
+ },
+ "S2_account": {
+  "p1": [],
+  "p2": [],
+  "runs": 48,
+  "warnings": {}
+ },
+ "S2_control": {
+  "p1": [],
+  "p2": [],
+  "runs": 80,
+  "warnings": {}
+ },
+ "S2_accept": {
+  "p1": [],
+  "p2": [],
+  "runs": 40,
+  "warnings": {}
+ },
+ "S2_infer": {
+  "p1": [],
+  "p2": [],
+  "runs": 400,
+  "warnings": {},
+  "null_and_planted": [
+   11,
+   195
+  ],
+  "geometry": {
+   "smallest_resampled_se_ratio": 0.5596108881659502,
+   "critical_value": 1.9970223954862427,
+   "normal_theory": 2.3939797998185104,
+   "warnings": []
+  }
+ },
+ "S3_account": {
+  "p1": [],
+  "p2": [],
+  "runs": 48,
+  "warnings": {}
+ },
+ "S3_accept": {
+  "p1": [],
+  "p2": [],
+  "runs": 20,
+  "warnings": {}
+ },
+ "S3_infer": {
+  "p1": [],
+  "p2": [],
+  "runs": 400,
+  "warnings": {},
+  "null_and_planted": [
+   12,
+   192
+  ],
+  "geometry": {
+   "smallest_resampled_se_ratio": 0.4405653589789559,
+   "critical_value": 2.025829495567373,
+   "normal_theory": 1.959963984540054,
+   "warnings": []
+  }
+ },
+ "S4_account": {
+  "p1": [],
+  "p2": [],
+  "runs": 53,
+  "warnings": {}
+ },
+ "S4_control": {
+  "p1": [],
+  "p2": [],
+  "runs": 80,
+  "warnings": {}
+ },
+ "S4_accept": {
+  "p1": [],
+  "p2": [],
+  "runs": 20,
+  "warnings": {}
+ },
+ "S4_infer": {
+  "p1": [],
+  "p2": [],
+  "runs": 400,
+  "warnings": {},
+  "null_and_planted": [
+   6,
+   192
+  ],
+  "geometry": {
+   "smallest_resampled_se_ratio": 0.5955655594381207,
+   "critical_value": 2.012482557676367,
+   "normal_theory": 1.959963984540054,
+   "warnings": []
+  }
+ },
+ "S5_account": {
+  "p1": [],
+  "p2": [],
+  "runs": 54,
+  "warnings": {}
+ },
+ "S5_control": {
+  "p1": [],
+  "p2": [],
+  "runs": 80,
+  "warnings": {}
+ },
+ "S5_accept": {
+  "p1": [],
+  "p2": [],
+  "runs": 40,
+  "warnings": {}
+ },
+ "S5_infer": {
+  "p1": [],
+  "p2": [],
+  "runs": 400,
+  "warnings": {},
+  "null_and_planted": [
+   10,
+   190
+  ],
+  "geometry": {
+   "smallest_resampled_se_ratio": 0.49928914113030903,
+   "critical_value": 2.5155448222409698,
+   "normal_theory": 2.3939797998185104,
+   "warnings": []
+  }
+ }
+}

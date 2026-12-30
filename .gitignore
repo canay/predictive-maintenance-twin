@@ -1,14 +1,13 @@
-# Third-party benchmark data is not redistributed; see README for sources.
-data/
-*.joblib
+# Third-party data are fetched from their sources, see README.md
+/data/
+/experiments/external_evaluator/external/
+/out_tables/
+/out_figures/
 
-# Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-
-# Local logs and scratch
-logs/
-tmp/
-*.log
+/experiments/study2_calibration/external/
+/experiments/study2_calibration/raw/
+/experiments/study2_calibration/models/

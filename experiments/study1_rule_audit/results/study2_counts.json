@@ -1,0 +1,101 @@
+{
+ "differences": {
+  "A:counter": {
+   "exact_zero": 86,
+   "rounding_level": 6,
+   "above": 8,
+   "largest_rounding": 2.2168933355715126e-12,
+   "largest_group_of_equal_values_within_1e-12": 86,
+   "se": 0.06873038908715379
+  },
+  "A:risk": {
+   "exact_zero": 86,
+   "rounding_level": 0,
+   "above": 14,
+   "largest_rounding": 0.0,
+   "largest_group_of_equal_values_within_1e-12": 86,
+   "se": 0.23468676443405836
+  },
+  "A:action": {
+   "exact_zero": 84,
+   "rounding_level": 6,
+   "above": 10,
+   "largest_rounding": 1.1084466677857563e-12,
+   "largest_group_of_equal_values_within_1e-12": 84,
+   "se": 0.06915270952832901
+  },
+  "B:counter": {
+   "exact_zero": 74,
+   "rounding_level": 20,
+   "above": 6,
+   "largest_rounding": 2.2737367544323206e-12,
+   "largest_group_of_equal_values_within_1e-12": 74,
+   "se": 8.119053200330882
+  },
+  "B:risk": {
+   "exact_zero": 67,
+   "rounding_level": 21,
+   "above": 12,
+   "largest_rounding": 2.2168933355715126e-12,
+   "largest_group_of_equal_values_within_1e-12": 67,
+   "se": 0.5641738687442422
+  },
+  "B:action": {
+   "exact_zero": 77,
+   "rounding_level": 17,
+   "above": 6,
+   "largest_rounding": 2.2737367544323206e-12,
+   "largest_group_of_equal_values_within_1e-12": 77,
+   "se": 0.07451531693842084
+  },
+  "C:counter": {
+   "exact_zero": 72,
+   "rounding_level": 18,
+   "above": 10,
+   "largest_rounding": 3.33244543071487e-12,
+   "largest_group_of_equal_values_within_1e-12": 72,
+   "se": 0.011980506926751625
+  },
+  "C:risk": {
+   "exact_zero": 54,
+   "rounding_level": 38,
+   "above": 8,
+   "largest_rounding": 4.433786671143025e-12,
+   "largest_group_of_equal_values_within_1e-12": 54,
+   "se": 0.04288471281070321
+  },
+  "C:action": {
+   "exact_zero": 63,
+   "rounding_level": 30,
+   "above": 7,
+   "largest_rounding": 4.433786671143025e-12,
+   "largest_group_of_equal_values_within_1e-12": 64,
+   "se": 0.05531373089738038
+  },
+  "D:counter": {
+   "exact_zero": 39,
+   "rounding_level": 16,
+   "above": 45,
+   "largest_rounding": 2.2737367544323206e-12,
+   "largest_group_of_equal_values_within_1e-12": 39,
+   "se": 7.306783854955157
+  },
+  "D:risk": {
+   "exact_zero": 37,
+   "rounding_level": 14,
+   "above": 49,
+   "largest_rounding": 2.2737367544323206e-12,
+   "largest_group_of_equal_values_within_1e-12": 37,
+   "se": 13.548811524105536
+  },
+  "D:action": {
+   "exact_zero": 32,
+   "rounding_level": 23,
+   "above": 45,
+   "largest_rounding": 3.353761712787673e-12,
+   "largest_group_of_equal_values_within_1e-12": 32,
+   "se": 7.973312754148294
+  }
+ },
+ "criterion": {}
+}

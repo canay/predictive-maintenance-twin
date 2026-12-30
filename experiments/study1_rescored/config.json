@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "validation_seeds": [
+  250826200,
+  250826201,
+  250826202,
+  250826203,
+  250826204
+ ],
+ "evaluation_seeds": [
+  250826300,
+  250826301,
+  250826302,
+  250826303,
+  250826304,
+  250826305,
+  250826306,
+  250826307,
+  250826308,
+  250826309,
+  250826310,
+  250826311,
+  250826312,
+  250826313,
+  250826314
+ ],
+ "families": [
+  "abs_existing",
+  "signed_top",
+  "signed_share",
+  "counterfactual_reset"
+ ],
+ "headline_ratios": [
+  5,
+  10,
+  20
+ ],
+ "comparators": [
+  "ungated",
+  "matched"
+ ],
+ "expected_evaluation_rows": 1200,
+ "validation_selections_per_pool": 5,
+ "legacy_tolerance": 1e-12,
+ "alpha": 0.05,
+ "delta_relative": 0.05,
+ "bootstrap_replicates": 100000,
+ "bootstrap_half_replicates": 50000,
+ "bootstrap_chunk": 1000,
+ "bootstrap_root_key": 2026082804,
+ "critical_value_drift_max": 0.03,
+ "ai4i_label_implied_weights": {
+  "TWF": 0.12332439678284182,
+  "OSF": 0.26273458445040215,
+  "HDF": 0.30831099195710454,
+  "PWF": 0.2546916890080429,
+  "RNF": 0.05093833780160858
+ }
+}

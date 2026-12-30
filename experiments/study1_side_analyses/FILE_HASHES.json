@@ -1,0 +1,23 @@
+{
+ "written_at": "2026-12-29 06:59+03:00",
+ "run_id": "f08-registry-37",
+ "protocol": "plans/1_first_replicates_and_seeded_faults.md (public version)",
+ "protocol_sha256": "367ff4307356edc64020fc99460c18d39019308e45624e9ed29ab3d4d14ff764",
+ "host": "desktop computer, Windows 11, x86_64, no GPU used",
+ "environment": "Python 3.12.12, NumPy 2.3.5, SciPy 1.18.0, scikit-learn 1.7.2, SHAP 0.52.0, .venv-sklearn172",
+ "threads": "one per process",
+ "freeze": "locked protocol plus code hashes written at run start; no separate EXPERIMENT_FREEZE_CONTRACT was made for these runs",
+ "files": {
+  "logs/side.txt": "d66442857584cd3042b1d8a2d5235cca6ecd3fd9932f80f3305770be4a4ca942",
+  "results/a1_selection_replay.json": "970e8cc7b854f53d60d9009084907db9e78f4eecf8400357f44c43e4e66d313a",
+  "results/b1_wear_bands.json": "7d8476418df6730221810644a2e944db0535850ecbb149dd39d2ce775a76a527",
+  "results/d1_threshold_metrics.json": "f5e56d4e99d017c901ac4a41f6f607b2c839a6e3a0c304042f690fb0133bdafc",
+  "results/f2_thresholds.json": "ff0cc0c80fd7c2e5a938394b4177bb8bfc6a1c8388be188bf59b763ee3dc4c54",
+  "results/f3_decomposition.json": "bca33b0deda8b735d74d1b2d3c8445c49383c6acab31814224343a93b4786102",
+  "results/g1_r0_actions.json": "e0c81924d89eeeeadff9d002a6abde3c0c69fca6a1b9a96c357a4eb596790fa5",
+  "results/i1_denominators.json": "4a314dd3ee1eaad61fc51fb786b44fd69d9af961b9d729a3fb2779c99716ad81",
+  "results/i1_variance_share.json": "62ec1eacfd3a6eae52f8d692a91d498f196a5380b097ccccb1f3ddf8d3997e9b",
+  "src/i1_variance_share.py": "3679d8f78d063abc723b601b864d30b273942837411e6ed8ef20ba69cd1bb23b",
+  "src/side.py": "e29be03a3fe8d4854ea9e04fa0cefba305d3584df3075946d1010aa98ea321ec"
+ }
+}

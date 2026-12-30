@@ -1,0 +1,18 @@
+{
+ "frozen_at": "2026-12-29T08:28:25+0300",
+ "files": {
+  "SPEC.md": "4e2e69363632809121fecc5e123cf69319e2e10dab16bd55290f33cbbd39f247",
+  "evaluators.py": "fd26db8b5bf9ce809eabce648833eaee6f04eb456eaa710580bb4e21821b6357",
+  "systems2.py": "d3c388cd34289b2c250b31f04a60090422b619d6ed402536a6d6a9424ba271ef",
+  "checks2.py": "66b2b39709e3651b6c76b50659dc8ddd7def4cc968251fd8a49a64c4e9125271",
+  "inject2.py": "0a9631cfa228323aee2f8655d84cea8d19d2561a840eb27b1a329b93d5d7e879"
+ },
+ "files_as_run": {
+  "SPEC.md": "c7b2e844638ffaf08291d5919711fe704db12beab764b1f7cc43c2437be26ee7",
+  "evaluators.py": "fd26db8b5bf9ce809eabce648833eaee6f04eb456eaa710580bb4e21821b6357",
+  "systems2.py": "d3c388cd34289b2c250b31f04a60090422b619d6ed402536a6d6a9424ba271ef",
+  "checks2.py": "66b2b39709e3651b6c76b50659dc8ddd7def4cc968251fd8a49a64c4e9125271",
+  "inject2.py": "9f4a98551c3b94913ce193a07e950f77b6f5bd2eba56cd32b44074cc58fd5ba4"
+ },
+ "note": "files: digests of the copies in this repository; files_as_run: digests of the files as they were run. They differ where folder names or headers changed."
+}

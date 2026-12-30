@@ -1,0 +1,192 @@
+{
+ "matched": {
+  "5|abs_existing": {
+   "validation_gap_mean": 0.245,
+   "validation_gap_abs_mean": 1.245,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 0.82,
+   "evaluation_gap_abs_mean": 5.14,
+   "penalty_against_fine_percent": 0.5268446168289256
+  },
+  "5|signed_top": {
+   "validation_gap_mean": 0.74,
+   "validation_gap_abs_mean": 1.82,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 2.06,
+   "evaluation_gap_abs_mean": 3.88,
+   "penalty_against_fine_percent": 0.7408839914206401
+  },
+  "5|signed_share": {
+   "validation_gap_mean": 0.495,
+   "validation_gap_abs_mean": 1.915,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 1.7,
+   "evaluation_gap_abs_mean": 3.83,
+   "penalty_against_fine_percent": 0.8582329322098877
+  },
+  "5|counterfactual_reset": {
+   "validation_gap_mean": 0.215,
+   "validation_gap_abs_mean": 0.915,
+   "validation_gap_abs_max": 4,
+   "evaluation_gap_mean": 2.185,
+   "evaluation_gap_abs_mean": 3.425,
+   "penalty_against_fine_percent": 0.06264738332237303
+  },
+  "10|abs_existing": {
+   "validation_gap_mean": 0.135,
+   "validation_gap_abs_mean": 0.975,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 0.46,
+   "evaluation_gap_abs_mean": 5.17,
+   "penalty_against_fine_percent": 0.3442636054495741
+  },
+  "10|signed_top": {
+   "validation_gap_mean": 0.71,
+   "validation_gap_abs_mean": 1.82,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 2.04,
+   "evaluation_gap_abs_mean": 3.94,
+   "penalty_against_fine_percent": 1.0632717045527622
+  },
+  "10|signed_share": {
+   "validation_gap_mean": 0.45,
+   "validation_gap_abs_mean": 1.88,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 1.66,
+   "evaluation_gap_abs_mean": 3.8,
+   "penalty_against_fine_percent": 1.213366504665533
+  },
+  "10|counterfactual_reset": {
+   "validation_gap_mean": 0.345,
+   "validation_gap_abs_mean": 0.865,
+   "validation_gap_abs_max": 4,
+   "evaluation_gap_mean": 2.315,
+   "evaluation_gap_abs_mean": 3.545,
+   "penalty_against_fine_percent": 0.0318552859039066
+  },
+  "20|abs_existing": {
+   "validation_gap_mean": 0.07,
+   "validation_gap_abs_mean": 0.9,
+   "validation_gap_abs_max": 5,
+   "evaluation_gap_mean": 0.63,
+   "evaluation_gap_abs_mean": 5.05,
+   "penalty_against_fine_percent": 0.29483787440682846
+  },
+  "20|signed_top": {
+   "validation_gap_mean": 0.71,
+   "validation_gap_abs_mean": 1.82,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 2.04,
+   "evaluation_gap_abs_mean": 3.94,
+   "penalty_against_fine_percent": 1.26070201964571
+  },
+  "20|signed_share": {
+   "validation_gap_mean": 0.46,
+   "validation_gap_abs_mean": 1.89,
+   "validation_gap_abs_max": 6,
+   "evaluation_gap_mean": 1.67,
+   "evaluation_gap_abs_mean": 3.81,
+   "penalty_against_fine_percent": 1.4232907209611672
+  },
+  "20|counterfactual_reset": {
+   "validation_gap_mean": 0.165,
+   "validation_gap_abs_mean": 0.825,
+   "validation_gap_abs_max": 4,
+   "evaluation_gap_mean": 2.355,
+   "evaluation_gap_abs_mean": 3.585,
+   "penalty_against_fine_percent": 0.002479839661966968
+  }
+ },
+ "permuted_differs_from_gate": {
+  "5|abs_existing": 0.18065,
+  "5|signed_top": 0.123275,
+  "5|signed_share": 0.124825,
+  "5|counterfactual_reset": 0.141975,
+  "10|abs_existing": 0.1930375,
+  "10|signed_top": 0.1242625,
+  "10|signed_share": 0.1254625,
+  "10|counterfactual_reset": 0.153475,
+  "20|abs_existing": 0.198275,
+  "20|signed_top": 0.1244375,
+  "20|signed_share": 0.12555,
+  "20|counterfactual_reset": 0.1594
+ },
+ "ratio10_and_20_same_setting": {
+  "abs_existing": 176,
+  "signed_top": 200,
+  "signed_share": 199,
+  "counterfactual_reset": 156
+ },
+ "distinct_policies": {
+  "ungated": {
+   "mean": 10.0,
+   "min": 10,
+   "max": 10
+  },
+  "fine": {
+   "mean": 61.13,
+   "min": 60,
+   "max": 62
+  },
+  "gate": {
+   "mean": [
+    10.0,
+    16.1,
+    23.7,
+    127.5
+   ],
+   "min": [
+    10,
+    10,
+    12,
+    117
+   ],
+   "max": [
+    10,
+    28,
+    39,
+    141
+   ]
+  },
+  "permuted": {
+   "mean": [
+    10.0,
+    12.9,
+    18.2,
+    125.2
+   ],
+   "min": [
+    10,
+    7,
+    10,
+    111
+   ],
+   "max": [
+    10,
+    27,
+    34,
+    134
+   ]
+  },
+  "wear": {
+   "mean": [
+    10.0,
+    49.5,
+    67.9,
+    96.6
+   ],
+   "min": [
+    10,
+    42,
+    59,
+    82
+   ],
+   "max": [
+    10,
+    59,
+    77,
+    123
+   ]
+  }
+ }
+}

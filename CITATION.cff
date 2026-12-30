@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these programs or results, please cite this repository."
+title: "Evaluator reliability in explanation-gated predictive maintenance: programs and results"
+type: software
+authors:
+  - family-names: Canay
+    given-names: Özkan
+    affiliation: "Sakarya University"
+repository-code: "https://github.com/canay/predictive-maintenance-twin"
+license: MIT

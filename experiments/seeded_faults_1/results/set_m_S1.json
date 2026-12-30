@@ -1,0 +1,3265 @@
+{
+ "generated": {
+  "account": 53,
+  "control": 17,
+  "accept": 52,
+  "infer": 42
+ },
+ "mutants": [
+  {
+   "id": "S1-M000",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S1_account(T, mode, act, par):\n    pass\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M001",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    pass\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M002",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    pass\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M003",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "condition_negated",
+   "site": [
+    16,
+    "condition_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 188,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if not (act[e] >= 0 and act[e] < T[e] - 1):\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M004",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    18,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 21,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] - failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M005",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    20,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 17,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] - par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M006",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    26,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 5,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (1, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M007",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    26,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 5,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (-1, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M008",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 41,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 1, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M009",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 40,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, -1, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M010",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    28,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 1)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M011",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    28,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, -1)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M012",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    34,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 170,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced -= 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M013",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    34,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 126,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            pass\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M014",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    36,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures -= 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M015",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    36,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            pass\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M016",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    37,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "no finite rate",
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles -= T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M017",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    37,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "no finite rate",
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            pass\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M018",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    39,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 15,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced / par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M019",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    41,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures / par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M020",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    43,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 178,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] - failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M021",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    45,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 8,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] / down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M022",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "relational_edge",
+   "site": [
+    57,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 28,
+   "p1": [],
+   "p2": [],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] > 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M023",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "relational_negated",
+   "site": [
+    57,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] < 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M024",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "relational_edge",
+   "site": [
+    58,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 54,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] <= T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M025",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "relational_negated",
+   "site": [
+    58,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 188,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] >= T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M026",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    61,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 137,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 2\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M027",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    61,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 126,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 0\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M028",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "relational_edge",
+   "site": [
+    62,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 137,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] <= 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M029",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "relational_negated",
+   "site": [
+    62,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 133,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] >= 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M030",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    63,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "no finite rate",
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles -= act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M031",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    63,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 128,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                pass\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M032",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    64,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 180,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures -= 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M033",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    64,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 180,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                pass\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M034",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    65,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "no finite rate",
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles -= T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M035",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "assignment_removed",
+   "site": [
+    65,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "no finite rate",
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                pass\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M036",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    68,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 180,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 2\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M037",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    68,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 0\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M038",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    78,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 27,
+   "p1": [
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced / par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M039",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    80,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [
+    "monotone",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures / par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M040",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    91,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 28,
+   "p1": [],
+   "p2": [],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 1 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M041",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    91,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 15,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= -1 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M042",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    94,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 69,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] + 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M043",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    98,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 137,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 3:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M044",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    98,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 100,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 1:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M045",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    98,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 0:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M046",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "arithmetic",
+   "site": [
+    101,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 30,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] - 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M047",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    104,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 2\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M048",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    104,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 180,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 0\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M049",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    139,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 48,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 2:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M050",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    139,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 54,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 0:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 1\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M051",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    146,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 14,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 2\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M052",
+   "system": "S1",
+   "stage": "account",
+   "function": "S1_account",
+   "operator": "constant",
+   "site": [
+    146,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 14,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 60,
+   "warnings": {},
+   "code": "def S1_account(T, mode, act, par):\n    replaced, failures, cycles = (0, 0, 0)\n    for e in range(len(T)):\n        if act[e] >= 0 and act[e] < T[e] - 1:\n            replaced += 1\n            if mode[e] < 2:\n                cycles += act[e] + 0\n            else:\n                failures += 1\n                cycles += T[e]\n        else:\n            failures += 1\n            cycles += T[e]\n    down = replaced * par['dp'] + failures * par['dc']\n    cost = replaced * par['cp'] + failures * par['cf'] + par['cd'] * down\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S1-M053",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_control(scores, eligible, rng, par):\n    pass\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M054",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    pass\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M055",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    pass\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M056",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "assignment_removed",
+   "site": [
+    20,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        pass\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M057",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "relational_edge",
+   "site": [
+    40,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value >= top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M058",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "relational_negated",
+   "site": [
+    40,
+    "relational_negated",
+    0
+   ],
+   "status": "crash",
+   "error": "invalid choice",
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value <= top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M059",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "assignment_removed",
+   "site": [
+    41,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            pass\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M060",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "assignment_removed",
+   "site": [
+    42,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "invalid choice",
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            pass\n    return (best,)"
+  },
+  {
+   "id": "S1-M061",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "relational_edge",
+   "site": [
+    48,
+    "relational_edge",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "not_eligible"
+   ],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] >= 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M062",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "relational_negated",
+   "site": [
+    48,
+    "relational_negated",
+    0
+   ],
+   "status": "crash",
+   "error": "invalid choice",
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] <= 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M063",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "constant",
+   "site": [
+    56,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-2, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M064",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "constant",
+   "site": [
+    56,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-0, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M065",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "constant",
+   "site": [
+    58,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000001.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M066",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "constant",
+   "site": [
+    58,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -999999999.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M067",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "constant",
+   "site": [
+    58,
+    "constant",
+    2
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M068",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "constant",
+   "site": [
+    79,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "invalid choice",
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 1]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M069",
+   "system": "S1",
+   "stage": "control",
+   "function": "S1_control",
+   "operator": "constant",
+   "site": [
+    79,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "not_eligible"
+   ],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S1_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > -1]\n    perm = rng.permutation(len(idx))\n    best, top = (-1, -1000000000.0)\n    for k in range(len(idx)):\n        value = scores[idx[perm[k]]]\n        if value > top:\n            top = value\n            best = idx[k]\n    return (best,)"
+  },
+  {
+   "id": "S1-M070",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_accept(y, p, par):\n    pass\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M071",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    pass\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M072",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    pass\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M073",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    8,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    pass\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M074",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    9,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    pass\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M075",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    20,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        pass\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M076",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    21,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "TypeError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse -= d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M077",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    21,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 175,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [
+    "constant_accepted"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        pass\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M078",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    22,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 158,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total -= y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M079",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    22,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 156,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        pass\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M080",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    29,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 158,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst -= (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M081",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    29,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        pass\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M082",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    31,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 169,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 * (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M083",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    33,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 158,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 + sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M084",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (1.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M085",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 5,
+   "p1": [],
+   "p2": [
+    "raised_TypeError"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (-1.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M086",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (1, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M087",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    44,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 1.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M088",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    44,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, -1.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M089",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    44,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 1, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M090",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    52,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 191,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] + y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M091",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    55,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 175,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [
+    "constant_accepted",
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d / d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M092",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_edge",
+   "site": [
+    59,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] <= lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M093",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_negated",
+   "site": [
+    59,
+    "relational_negated",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] >= lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M094",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    60,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            pass\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M095",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_edge",
+   "site": [
+    61,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] >= hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M096",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_negated",
+   "site": [
+    61,
+    "relational_negated",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] <= hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M097",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "assignment_removed",
+   "site": [
+    62,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            pass\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M098",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    66,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 158,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total * n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M099",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    67,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 1.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M100",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    67,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, -1.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M101",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    67,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 1)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M102",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    74,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 175,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) / (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M103",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    78,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 23,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi + lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M104",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    80,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 158,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 2.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M105",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    80,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 182,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 0.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M106",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    80,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 182,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M107",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    82,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 182,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse * sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M108",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_edge",
+   "site": [
+    83,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse < par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M109",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_negated",
+   "site": [
+    83,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse > par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M110",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_edge",
+   "site": [
+    84,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 > par['g_r2'])"
+  },
+  {
+   "id": "S1-M111",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "relational_negated",
+   "site": [
+    84,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 < par['g_r2'])"
+  },
+  {
+   "id": "S1-M112",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    93,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[1], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M113",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    93,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[-1], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M114",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    96,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[1])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M115",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    96,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[-1])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M116",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    130,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] + mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M117",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    132,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] + mean)\n    nrmse = (sse / n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M118",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "arithmetic",
+   "site": [
+    133,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 169,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse * n) ** 0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M119",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    135,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 93,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 1.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M120",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    135,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 169,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** -0.5 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M121",
+   "system": "S1",
+   "stage": "accept",
+   "function": "S1_accept",
+   "operator": "constant",
+   "site": [
+    135,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 162,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S1_accept(y, p, par):\n    n = len(y)\n    sse, total, lo, hi = (0.0, 0.0, y[0], y[0])\n    for i in range(n):\n        d = p[i] - y[i]\n        sse += d * d\n        total += y[i]\n        if y[i] < lo:\n            lo = y[i]\n        if y[i] > hi:\n            hi = y[i]\n    mean, sst = (total / n, 0.0)\n    for i in range(n):\n        sst += (y[i] - mean) * (y[i] - mean)\n    nrmse = (sse / n) ** 0 / (hi - lo)\n    r2 = 1.0 - sse / sst\n    return (nrmse <= par['g_nrmse'], r2 >= par['g_r2'])"
+  },
+  {
+   "id": "S1-M122",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    pass\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M123",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    pass\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M124",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    pass\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M125",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    pass\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M126",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    pass\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M127",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    8,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    pass\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M128",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    9,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    pass\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M129",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "assignment_removed",
+   "site": [
+    10,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    pass\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M130",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    24,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) + 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M131",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    28,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 178,
+   "p1": [
+    "a_a_rejected",
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 - (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M132",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    30,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits * (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M133",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    44,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 177,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() * n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M134",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    46,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 178,
+   "p1": [
+    "a_a_rejected",
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 / rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M135",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    48,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 2\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M136",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    48,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 0\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M137",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    51,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) * n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M138",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    53,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 2 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M139",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    53,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 0 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M140",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    59,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] - 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M141",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    67,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 1]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M142",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    67,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, -1]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M143",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    75,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 3 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M144",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    75,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 16,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 1 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M145",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    75,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 0 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M146",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    87,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 2)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M147",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    87,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 0)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M148",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "relational_edge",
+   "site": [
+    89,
+    "relational_edge",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p < par['alpha']),)"
+  },
+  {
+   "id": "S1-M149",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "relational_negated",
+   "site": [
+    89,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "a_a_rejected",
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p > par['alpha']),)"
+  },
+  {
+   "id": "S1-M150",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    95,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(1, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M151",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    95,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(-1, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M152",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    96,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 3, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M153",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    96,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 1, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M154",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    96,
+    "constant",
+    2
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 0, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M155",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "relational_edge",
+   "site": [
+    102,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values > obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M156",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "relational_negated",
+   "site": [
+    102,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 30,
+   "p1": [
+    "a_a_rejected",
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values < obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M157",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    119,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "a_a_rejected",
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs / x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M158",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    121,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "AxisError",
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=2) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M159",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    121,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 24,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=0) / n)\n    hits = 1 + (values >= obs - 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M160",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "arithmetic",
+   "site": [
+    124,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "a_a_rejected"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs + 1e-12).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M161",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    142,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 1.000000000001).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M162",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    142,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 178,
+   "p1": [
+    "a_a_rejected",
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - -0.999999999999).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  },
+  {
+   "id": "S1-M163",
+   "system": "S1",
+   "stage": "infer",
+   "function": "S1_infer",
+   "operator": "constant",
+   "site": [
+    142,
+    "constant",
+    2
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S1_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    obs = abs(x.sum() / n)\n    signs = 2 * rng.integers(0, 2, (par['B'], n)) - 1\n    values = np.abs((signs * x).sum(axis=1) / n)\n    hits = 1 + (values >= obs - 0).sum()\n    p = hits / (par['B'] + 1)\n    return (bool(p <= par['alpha']),)"
+  }
+ ]
+}

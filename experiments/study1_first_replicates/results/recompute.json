@@ -1,0 +1,17 @@
+{
+ "checked": {
+  "first_actions": 324480,
+  "selections": 14040,
+  "contrasts": 1680,
+  "p_values": 24,
+  "intervals": 24
+ },
+ "differences": {
+  "first_actions": 0,
+  "selections": 0,
+  "contrasts": 0,
+  "p_values": 0,
+  "intervals": 0
+ },
+ "verdict": "PASS"
+}

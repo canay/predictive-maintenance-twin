@@ -1,0 +1,4172 @@
+{
+ "generated": {
+  "account": 72,
+  "control": 8,
+  "accept": 59,
+  "infer": 72
+ },
+ "mutants": [
+  {
+   "id": "S2-M000",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S2_account(pf, repair, par):\n    pass\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M001",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    13,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        pass\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M002",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    15,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        pass\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M003",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    17,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost -= par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M004",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    17,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 57,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        pass\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M005",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    19,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk -= down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M006",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    19,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        pass\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M007",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    20,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs -= used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M008",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    20,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        pass\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M009",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    26,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (1.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M010",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    26,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (-1.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M011",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    26,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (1, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M012",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 1.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M013",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication",
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, -1.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M014",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 1, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M015",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    28,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 1)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M016",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    28,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, -1)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M017",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    38,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            pass\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M018",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    40,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            pass\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M019",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    42,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 138,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 1.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M020",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    42,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 171,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = -1.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M021",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    42,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 138,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 1\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M022",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    48,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 37,
+   "p1": [
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used - par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M023",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "relational_edge",
+   "site": [
+    49,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used >= 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M024",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "relational_negated",
+   "site": [
+    49,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 33,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used <= 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M025",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    50,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 12,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost -= par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M026",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    50,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 6,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            pass\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M027",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    71,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 77,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 1)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M028",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    71,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 48,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], -1)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M029",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "relational_negated",
+   "site": [
+    76,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] != 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M030",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    77,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used -= 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M031",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    77,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                pass\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M032",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    78,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                pass\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M033",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    79,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                pass\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M034",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    81,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "TypeError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] / (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M035",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    84,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] -= dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M036",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    84,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                pass\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M037",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    85,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 35,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] -= dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M038",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    85,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                pass\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M039",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "relational_edge",
+   "site": [
+    92,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 139,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j <= par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M040",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "relational_negated",
+   "site": [
+    92,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 136,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j >= par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M041",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    93,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 37,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down -= dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M042",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "assignment_removed",
+   "site": [
+    93,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                pass\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M043",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    95,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] / used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M044",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    97,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] / down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M045",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    100,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 37,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 1:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M046",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    100,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > -1:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M047",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    115,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 50,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([2.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M048",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    115,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([0.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M049",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    115,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M050",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    122,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 2:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M051",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    122,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 0:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M052",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    125,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 33,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 2\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M053",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    125,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 0\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M054",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    127,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 1.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M055",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    127,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 67,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = -1.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M056",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    127,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 1\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M057",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    133,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) - 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M058",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    139,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 43,
+   "p1": [],
+   "p2": [
+    "oracle",
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] / (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M059",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    142,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] / q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M060",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    148,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) + j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M061",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    178,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [1.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M062",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    178,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 168,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [-1.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M063",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    178,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [1] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M064",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    182,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 2)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M065",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    182,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 0)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M066",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    191,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 39,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 + q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M067",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "arithmetic",
+   "site": [
+    193,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j - 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M068",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    238,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 106,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (2 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M069",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    238,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (0 - q)\n                new[j + 1] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M070",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    244,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 2] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M071",
+   "system": "S2",
+   "stage": "account",
+   "function": "S2_account",
+   "operator": "constant",
+   "site": [
+    244,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 36,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S2_account(pf, repair, par):\n    cost, risk, repairs = (0.0, 0.0, 0)\n    for e in range(len(pf)):\n        dist, used = ([1.0], 0)\n        for i in range(len(pf[e])):\n            if repair[e][i] == 1:\n                used += 1\n                q = 0.0\n            else:\n                q = pf[e][i]\n            new = [0.0] * (len(dist) + 1)\n            for j in range(len(dist)):\n                new[j] += dist[j] * (1 - q)\n                new[j + 0] += dist[j] * q\n            dist = new\n        down = 0.0\n        for j in range(len(dist)):\n            if len(pf[e]) - j < par['k']:\n                down += dist[j]\n        cost += par['cr'] * used + par['cf'] * down\n        if used > 0:\n            cost += par['cs']\n        risk += down\n        repairs += used\n    return (cost, risk, repairs)"
+  },
+  {
+   "id": "S2-M072",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_control(scores, eligible, rng, par):\n    pass\n    perm = rng.permutation(len(idx))\n    shuffled = [scores[idx[j]] for j in perm]\n    order = sorted(range(len(idx)), key=lambda k: -shuffled[k])\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M073",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    pass\n    shuffled = [scores[idx[j]] for j in perm]\n    order = sorted(range(len(idx)), key=lambda k: -shuffled[k])\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M074",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    pass\n    order = sorted(range(len(idx)), key=lambda k: -shuffled[k])\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M075",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 0]\n    perm = rng.permutation(len(idx))\n    shuffled = [scores[idx[j]] for j in perm]\n    pass\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M076",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "relational_edge",
+   "site": [
+    39,
+    "relational_edge",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "not_eligible",
+    "wrong_number"
+   ],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S2_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] >= 0]\n    perm = rng.permutation(len(idx))\n    shuffled = [scores[idx[j]] for j in perm]\n    order = sorted(range(len(idx)), key=lambda k: -shuffled[k])\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M077",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "relational_negated",
+   "site": [
+    39,
+    "relational_negated",
+    0
+   ],
+   "status": "crash",
+   "error": "invalid choice",
+   "code": "def S2_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] <= 0]\n    perm = rng.permutation(len(idx))\n    shuffled = [scores[idx[j]] for j in perm]\n    order = sorted(range(len(idx)), key=lambda k: -shuffled[k])\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M078",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "constant",
+   "site": [
+    61,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "invalid choice",
+   "code": "def S2_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > 1]\n    perm = rng.permutation(len(idx))\n    shuffled = [scores[idx[j]] for j in perm]\n    order = sorted(range(len(idx)), key=lambda k: -shuffled[k])\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M079",
+   "system": "S2",
+   "stage": "control",
+   "function": "S2_control",
+   "operator": "constant",
+   "site": [
+    61,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "not_eligible",
+    "wrong_number"
+   ],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S2_control(scores, eligible, rng, par):\n    idx = [i for i in range(len(scores)) if eligible[i] > -1]\n    perm = rng.permutation(len(idx))\n    shuffled = [scores[idx[j]] for j in perm]\n    order = sorted(range(len(idx)), key=lambda k: -shuffled[k])\n    return tuple((idx[k] for k in order[:par['m']]))"
+  },
+  {
+   "id": "S2-M080",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "TypeError",
+   "code": "def S2_accept(y, p, par):\n    pass\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M081",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    pass\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M082",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    pass\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M083",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    pass\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M084",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    pass\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M085",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    8,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    pass\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M086",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    9,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    pass\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M087",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "assignment_removed",
+   "site": [
+    10,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    pass\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M088",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    18,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 187,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p + y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M089",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    22,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 23,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() + y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M090",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_edge",
+   "site": [
+    26,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 103,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p > np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M091",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_negated",
+   "site": [
+    26,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 197,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p < np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M092",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_edge",
+   "site": [
+    28,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 103,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y > np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M093",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_negated",
+   "site": [
+    28,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 197,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y < np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M094",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    30,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() * max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M095",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    44,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 171,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() * len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M096",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_edge",
+   "site": [
+    99,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span < par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M097",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_negated",
+   "site": [
+    99,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span > par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M098",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_edge",
+   "site": [
+    101,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread > par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M099",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_negated",
+   "site": [
+    101,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread < par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M100",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_edge",
+   "site": [
+    103,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 185,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share > par['g_top']))"
+  },
+  {
+   "id": "S2-M101",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "relational_negated",
+   "site": [
+    103,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share < par['g_top']))"
+  },
+  {
+   "id": "S2-M102",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    120,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 160,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y + y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M103",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "constant",
+   "site": [
+    122,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 123,
+   "p1": [
+    "boundary_equal",
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 3).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M104",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "constant",
+   "site": [
+    122,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 173,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 1).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M105",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "constant",
+   "site": [
+    122,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 172,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 0).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M106",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    137,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 171,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse * span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M107",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    141,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 160,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 + (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M108",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    150,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 158,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err / err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M109",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    158,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 160,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() * len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M110",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "constant",
+   "site": [
+    184,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 160,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(2 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M111",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "constant",
+   "site": [
+    184,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 178,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(0 - (err * err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M112",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    186,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 178,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err * err).sum() * spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M113",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_accept",
+   "operator": "arithmetic",
+   "site": [
+    228,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 160,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_accept(y, p, par):\n    y, p = (np.asarray(y, float), np.asarray(p, float))\n    err = p - y\n    rmse = np.sqrt((err * err).sum() / len(y))\n    span = y.max() - y.min()\n    spread = ((y - y.sum() / len(y)) ** 2).sum()\n    top = p >= np.sort(p)[-par['m']]\n    best = y >= np.sort(y)[-par['m']]\n    share = (top & best).sum() / max(top.sum(), best.sum())\n    return (bool(rmse / span <= par['g_nrmse']), bool(1 - (err / err).sum() / spread >= par['g_r2']), bool(share >= par['g_top']))"
+  },
+  {
+   "id": "S2-M114",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_predict(state, par):\n    pass\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M115",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    pass\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M116",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    pass\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M117",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    15,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] - par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M118",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    18,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 194,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level -= par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M119",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "assignment_removed",
+   "site": [
+    18,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 142,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        pass\n    return level"
+  },
+  {
+   "id": "S2-M120",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    27,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 177,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] / s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M121",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    29,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 177,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] / s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M122",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    32,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n + 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M123",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    35,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] * (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M124",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    50,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 74,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 3):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M125",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    50,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 78,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 1):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M126",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    50,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 127,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 0):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M127",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    52,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 177,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] / s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M128",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    54,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 85,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n + 2)\n    return level"
+  },
+  {
+   "id": "S2-M129",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    59,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n + 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M130",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "arithmetic",
+   "site": [
+    65,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n + 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M131",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    73,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 62,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 3)\n    return level"
+  },
+  {
+   "id": "S2-M132",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    73,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 41,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 1)\n    return level"
+  },
+  {
+   "id": "S2-M133",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    73,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 60,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 0)\n    return level"
+  },
+  {
+   "id": "S2-M134",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    78,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 196,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 2] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M135",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    78,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 0] + par['w1'] * s[n - 2]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M136",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    83,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 143,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 3]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M137",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    83,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 101,
+   "p1": [],
+   "p2": [],
+   "runs": 40,
+   "warnings": {},
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 1]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M138",
+   "system": "S2",
+   "stage": "accept",
+   "function": "S2_predict",
+   "operator": "constant",
+   "site": [
+    83,
+    "constant",
+    2
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_predict(state, par):\n    s = sorted(state)\n    n = len(s)\n    level = par['w0'] * s[n - 1] + par['w1'] * s[n - 0]\n    for i in range(n - 2):\n        level += par['w2'] * s[i] / (n - 2)\n    return level"
+  },
+  {
+   "id": "S2-M139",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    pass\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M140",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    pass\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M141",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    pass\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M142",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    pass\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M143",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    pass\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M144",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    8,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    pass\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M145",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    9,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    pass\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M146",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    10,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    pass\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M147",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    11,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    pass\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M148",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "assignment_removed",
+   "site": [
+    12,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    pass\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M149",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    22,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) * n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M150",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    24,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D + mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M151",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    26,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 - 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M152",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    30,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 46,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) * n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M153",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    32,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 - 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M154",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[1]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M155",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[-1]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M156",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    54,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) * n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M157",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    56,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 24,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1.000000000001\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M158",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    56,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 110,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + -0.999999999999\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M159",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    56,
+    "constant",
+    2
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 0\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M160",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    66,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 34,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) * n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M161",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    68,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 16,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1.000000000001\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M162",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    68,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 175,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + -0.999999999999\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M163",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    68,
+    "constant",
+    2
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 0\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M164",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    74,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) + 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M165",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    93,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(1, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M166",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    93,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(-1, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M167",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    109,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 2]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M168",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    109,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 0]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M169",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    118,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=1) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M170",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    118,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=-1) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M171",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    120,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) * (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M172",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    123,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 34,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 1.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M173",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    123,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** -0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M174",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    123,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 120,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M175",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    132,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=2) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M176",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    132,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=0) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M177",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    134,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 34,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) * (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M178",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    137,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 1.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M179",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    137,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 34,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** -0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M180",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    137,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 29,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M181",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    139,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 32,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) * s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M182",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    141,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "AxisError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=2))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M183",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    141,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=0))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M184",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "relational_edge",
+   "site": [
+    147,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "a_a_rejected"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se >= crit))"
+  },
+  {
+   "id": "S2-M185",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "relational_negated",
+   "site": [
+    147,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "a_a_rejected",
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se <= crit))"
+  },
+  {
+   "id": "S2-M186",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    154,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n + 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M187",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    166,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n + 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M188",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    173,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 35,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) / (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M189",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    177,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 12,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) * se > crit))"
+  },
+  {
+   "id": "S2-M190",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    185,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 2)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M191",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    185,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 0)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M192",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    192,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 2)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M193",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    192,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 0)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M194",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    198,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 + par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M195",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    200,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] - 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M196",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    207,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M197",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    207,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=-1) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M198",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    211,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=2) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M199",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    211,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M200",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    217,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((2 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M201",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    217,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((0 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M202",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    222,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 2))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M203",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    222,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 0))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M204",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    228,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 106,
+   "p1": [
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 3).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M205",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    228,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 184,
+   "p1": [
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 1).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M206",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    228,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 33,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 0).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M207",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "arithmetic",
+   "site": [
+    229,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 5,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw + m[:, None, :]) ** 2).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M208",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    231,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 186,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 3).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M209",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    231,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 1).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  },
+  {
+   "id": "S2-M210",
+   "system": "S2",
+   "stage": "infer",
+   "function": "S2_infer",
+   "operator": "constant",
+   "site": [
+    231,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 133,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S2_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    n = D.shape[0]\n    mean = D.sum(axis=0) / n\n    centred = D - mean\n    se = np.sqrt((centred ** 2).sum(axis=0) / (n - 1)) / n ** 0.5 + 1e-12\n    draw = centred[rng.integers(0, n, (par['B'], n))]\n    m = draw.sum(axis=1) / n\n    s = np.sqrt(((draw - m[:, None, :]) ** 0).sum(axis=1) / (n - 1)) / n ** 0.5 + 1e-12\n    peaks = np.sort((np.abs(m) / s).max(axis=1))\n    crit = peaks[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return tuple((bool(v) for v in np.abs(mean) / se > crit))"
+  }
+ ]
+}

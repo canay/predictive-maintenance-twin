@@ -1,0 +1,16 @@
+{
+ "S2": {
+  "first_choice": "bootstrap maximum with a fixed scale",
+  "pools": 30,
+  "rejected_first": 0.0605,
+  "rejected_used": 0.04525,
+  "null_samples": 4000
+ },
+ "S3": {
+  "first_choice": "percentile bootstrap interval",
+  "pools": 40,
+  "rejected_first": 0.0605,
+  "rejected_used": 0.05375,
+  "null_samples": 4000
+ }
+}

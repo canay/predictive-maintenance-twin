@@ -1,0 +1,2000 @@
+{
+ "5|ungated|-": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7921,
+   "credited_preventions": 7921,
+   "failures": 62,
+   "cost": 9054.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4590,
+   "credited_preventions": 4590,
+   "failures": 2286,
+   "cost": 17622.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 817,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195197.2
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 316,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148116.1
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 92,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16309.7
+  }
+ },
+ "5|fine|-": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7935,
+   "credited_preventions": 7935,
+   "failures": 48,
+   "cost": 8992.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4500,
+   "credited_preventions": 4500,
+   "failures": 2376,
+   "cost": 18018.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 784,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195160.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 310,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148109.5
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 90,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16307.5
+  }
+ },
+ "5|gate|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 6673,
+   "credited_preventions": 6673,
+   "failures": 1310,
+   "cost": 14545.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4402,
+   "credited_preventions": 4402,
+   "failures": 2474,
+   "cost": 18449.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1133,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195544.8
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 478,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148294.3
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 111,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16330.6
+  }
+ },
+ "5|gate|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7074,
+   "credited_preventions": 7074,
+   "failures": 909,
+   "cost": 12780.9
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3246,
+   "credited_preventions": 3246,
+   "failures": 3630,
+   "cost": 23535.6
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 361,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 194695.6
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 143,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 147925.8
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 39,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16251.4
+  }
+ },
+ "5|gate|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7010,
+   "credited_preventions": 7010,
+   "failures": 973,
+   "cost": 13062.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3203,
+   "credited_preventions": 3203,
+   "failures": 3673,
+   "cost": 23724.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 359,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 194693.4
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 141,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 147923.6
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 38,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16250.3
+  }
+ },
+ "5|gate|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7757,
+   "credited_preventions": 7757,
+   "failures": 226,
+   "cost": 9775.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4525,
+   "credited_preventions": 4525,
+   "failures": 2351,
+   "cost": 17908.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 785,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195162.0
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 291,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148088.6
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 87,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16304.2
+  }
+ },
+ "5|matched|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7624,
+   "credited_preventions": 7624,
+   "failures": 359,
+   "cost": 10360.9
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4200,
+   "credited_preventions": 4200,
+   "failures": 2676,
+   "cost": 19338.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 758,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195132.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 297,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148095.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 82,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16298.7
+  }
+ },
+ "5|matched|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7360,
+   "credited_preventions": 7360,
+   "failures": 623,
+   "cost": 11522.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3269,
+   "credited_preventions": 3269,
+   "failures": 3607,
+   "cost": 23434.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 435,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 194777.0
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 162,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 147946.7
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 49,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16262.4
+  }
+ },
+ "5|matched|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7274,
+   "credited_preventions": 7274,
+   "failures": 709,
+   "cost": 11900.9
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3195,
+   "credited_preventions": 3195,
+   "failures": 3681,
+   "cost": 23760.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 418,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 194758.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 156,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 147940.1
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 48,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16261.3
+  }
+ },
+ "5|matched|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7950,
+   "credited_preventions": 7950,
+   "failures": 33,
+   "cost": 8926.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4639,
+   "credited_preventions": 4639,
+   "failures": 2237,
+   "cost": 17406.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 858,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195242.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 337,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148139.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 98,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16316.3
+  }
+ },
+ "5|wear|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7973,
+   "credited_preventions": 7973,
+   "failures": 10,
+   "cost": 8825.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4842,
+   "credited_preventions": 4842,
+   "failures": 2034,
+   "cost": 16513.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 808,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195187.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 299,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148097.4
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 95,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16313.0
+  }
+ },
+ "5|wear|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7968,
+   "credited_preventions": 7968,
+   "failures": 15,
+   "cost": 8847.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4639,
+   "credited_preventions": 4639,
+   "failures": 2237,
+   "cost": 17406.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 742,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195114.7
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 263,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148057.8
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 89,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16306.4
+  }
+ },
+ "5|wear|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7960,
+   "credited_preventions": 7960,
+   "failures": 23,
+   "cost": 8882.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4591,
+   "credited_preventions": 4591,
+   "failures": 2285,
+   "cost": 17617.6
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 735,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195107.0
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 259,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148053.4
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 86,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16303.1
+  }
+ },
+ "5|wear|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7966,
+   "credited_preventions": 7966,
+   "failures": 17,
+   "cost": 8856.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4606,
+   "credited_preventions": 4606,
+   "failures": 2270,
+   "cost": 17551.6
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 732,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195103.7
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 264,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148058.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 88,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16305.3
+  }
+ },
+ "5|permuted|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 6795,
+   "credited_preventions": 6795,
+   "failures": 1188,
+   "cost": 14008.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4290,
+   "credited_preventions": 4290,
+   "failures": 2586,
+   "cost": 18942.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 964,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195358.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 427,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148238.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 93,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16310.8
+  }
+ },
+ "5|permuted|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7361,
+   "credited_preventions": 7361,
+   "failures": 622,
+   "cost": 11518.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3540,
+   "credited_preventions": 3540,
+   "failures": 3336,
+   "cost": 22242.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 482,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 194828.7
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 198,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 147986.3
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 59,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16273.4
+  }
+ },
+ "5|permuted|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7336,
+   "credited_preventions": 7336,
+   "failures": 647,
+   "cost": 11628.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3517,
+   "credited_preventions": 3517,
+   "failures": 3359,
+   "cost": 22343.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 478,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 194824.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 193,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 147980.8
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 59,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16273.4
+  }
+ },
+ "5|permuted|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7757,
+   "credited_preventions": 7757,
+   "failures": 226,
+   "cost": 9775.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4431,
+   "credited_preventions": 4431,
+   "failures": 2445,
+   "cost": 18321.6
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 756,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 195130.1
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 313,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 148112.8
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 89,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 16306.4
+  }
+ },
+ "10|ungated|-": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7947,
+   "credited_preventions": 7947,
+   "failures": 36,
+   "cost": 9119.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4795,
+   "credited_preventions": 4795,
+   "failures": 2081,
+   "cost": 27125.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 924,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371949.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 362,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282501.7
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 99,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31052.4
+  }
+ },
+ "10|fine|-": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7956,
+   "credited_preventions": 7956,
+   "failures": 27,
+   "cost": 9035.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4790,
+   "credited_preventions": 4790,
+   "failures": 2086,
+   "cost": 27172.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 930,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371956.5
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 350,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282488.5
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 100,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31053.5
+  }
+ },
+ "10|gate|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 6980,
+   "credited_preventions": 6980,
+   "failures": 1003,
+   "cost": 18209.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4937,
+   "credited_preventions": 4937,
+   "failures": 1939,
+   "cost": 25790.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1439,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 372516.4
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 617,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282782.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 137,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31094.2
+  }
+ },
+ "10|gate|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7085,
+   "credited_preventions": 7085,
+   "failures": 898,
+   "cost": 17222.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3254,
+   "credited_preventions": 3254,
+   "failures": 3622,
+   "cost": 41610.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 362,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371331.7
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 144,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282261.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 39,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 30986.4
+  }
+ },
+ "10|gate|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7027,
+   "credited_preventions": 7027,
+   "failures": 956,
+   "cost": 17767.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3209,
+   "credited_preventions": 3209,
+   "failures": 3667,
+   "cost": 42033.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 359,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371328.4
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 141,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282258.6
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 38,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 30985.3
+  }
+ },
+ "10|gate|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7804,
+   "credited_preventions": 7804,
+   "failures": 179,
+   "cost": 10463.9
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4760,
+   "credited_preventions": 4760,
+   "failures": 2116,
+   "cost": 27454.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 879,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371900.4
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 334,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282470.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 100,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31053.5
+  }
+ },
+ "10|matched|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7862,
+   "credited_preventions": 7862,
+   "failures": 121,
+   "cost": 9918.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4807,
+   "credited_preventions": 4807,
+   "failures": 2069,
+   "cost": 27012.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1011,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 372045.6
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 412,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282556.7
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 110,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31064.5
+  }
+ },
+ "10|matched|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7370,
+   "credited_preventions": 7370,
+   "failures": 613,
+   "cost": 14543.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3274,
+   "credited_preventions": 3274,
+   "failures": 3602,
+   "cost": 41422.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 436,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371413.1
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 162,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282281.7
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 50,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 30998.5
+  }
+ },
+ "10|matched|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7285,
+   "credited_preventions": 7285,
+   "failures": 698,
+   "cost": 15342.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3197,
+   "credited_preventions": 3197,
+   "failures": 3679,
+   "cost": 42146.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 419,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371394.4
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 157,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282276.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 48,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 30996.3
+  }
+ },
+ "10|matched|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7970,
+   "credited_preventions": 7970,
+   "failures": 13,
+   "cost": 8903.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4901,
+   "credited_preventions": 4901,
+   "failures": 1975,
+   "cost": 26128.6
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 971,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 372001.6
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 389,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282531.4
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 109,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31063.4
+  }
+ },
+ "10|wear|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7979,
+   "credited_preventions": 7979,
+   "failures": 4,
+   "cost": 8818.9
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 5073,
+   "credited_preventions": 5073,
+   "failures": 1803,
+   "cost": 24511.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 921,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371946.6
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 350,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282488.5
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 104,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31057.9
+  }
+ },
+ "10|wear|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7976,
+   "credited_preventions": 7976,
+   "failures": 7,
+   "cost": 8847.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4868,
+   "credited_preventions": 4868,
+   "failures": 2008,
+   "cost": 26438.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 842,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371859.7
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 296,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282429.1
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 101,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31054.6
+  }
+ },
+ "10|wear|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7969,
+   "credited_preventions": 7969,
+   "failures": 14,
+   "cost": 8912.9
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4837,
+   "credited_preventions": 4837,
+   "failures": 2039,
+   "cost": 26730.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 841,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371858.6
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 300,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282433.5
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 99,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31052.4
+  }
+ },
+ "10|wear|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7970,
+   "credited_preventions": 7970,
+   "failures": 13,
+   "cost": 8903.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4847,
+   "credited_preventions": 4847,
+   "failures": 2029,
+   "cost": 26636.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 847,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371865.2
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 301,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282434.6
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 102,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31055.7
+  }
+ },
+ "10|permuted|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7045,
+   "credited_preventions": 7045,
+   "failures": 938,
+   "cost": 17598.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4767,
+   "credited_preventions": 4767,
+   "failures": 2109,
+   "cost": 27388.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1224,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 372279.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 543,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282700.8
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 115,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31070.0
+  }
+ },
+ "10|permuted|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7373,
+   "credited_preventions": 7373,
+   "failures": 610,
+   "cost": 14515.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3563,
+   "credited_preventions": 3563,
+   "failures": 3313,
+   "cost": 38705.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 484,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371465.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 199,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282322.4
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 59,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31008.4
+  }
+ },
+ "10|permuted|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7346,
+   "credited_preventions": 7346,
+   "failures": 637,
+   "cost": 14769.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3535,
+   "credited_preventions": 3535,
+   "failures": 3341,
+   "cost": 38969.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 480,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371461.5
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 194,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282316.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 59,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31008.4
+  }
+ },
+ "10|permuted|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7835,
+   "credited_preventions": 7835,
+   "failures": 148,
+   "cost": 10172.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4692,
+   "credited_preventions": 4692,
+   "failures": 2184,
+   "cost": 28093.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 902,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 371925.7
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 377,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 282518.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 98,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 31051.3
+  }
+ },
+ "20|ungated|-": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7962,
+   "credited_preventions": 7962,
+   "failures": 21,
+   "cost": 9188.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4941,
+   "credited_preventions": 4941,
+   "failures": 1935,
+   "cost": 45102.6
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1008,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725312.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 395,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551208.0
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 110,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60534.5
+  }
+ },
+ "20|fine|-": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7963,
+   "credited_preventions": 7963,
+   "failures": 20,
+   "cost": 9169.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4885,
+   "credited_preventions": 4885,
+   "failures": 1991,
+   "cost": 46189.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 981,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725282.6
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 375,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551186.0
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 104,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60527.9
+  }
+ },
+ "20|gate|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7058,
+   "credited_preventions": 7058,
+   "failures": 925,
+   "cost": 26726.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 5085,
+   "credited_preventions": 5085,
+   "failures": 1791,
+   "cost": 42309.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1537,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725894.2
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 682,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551523.7
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 148,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60576.3
+  }
+ },
+ "20|gate|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7085,
+   "credited_preventions": 7085,
+   "failures": 898,
+   "cost": 26202.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3254,
+   "credited_preventions": 3254,
+   "failures": 3622,
+   "cost": 77830.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 362,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 724601.7
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 144,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 550931.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 39,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60456.4
+  }
+ },
+ "20|gate|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7028,
+   "credited_preventions": 7028,
+   "failures": 955,
+   "cost": 27308.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3210,
+   "credited_preventions": 3210,
+   "failures": 3666,
+   "cost": 78684.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 360,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 724599.5
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 141,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 550928.6
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 38,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60455.3
+  }
+ },
+ "20|gate|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7830,
+   "credited_preventions": 7830,
+   "failures": 153,
+   "cost": 11749.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4914,
+   "credited_preventions": 4914,
+   "failures": 1962,
+   "cost": 45626.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 979,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725280.4
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 384,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551195.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 108,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60532.3
+  }
+ },
+ "20|matched|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7898,
+   "credited_preventions": 7898,
+   "failures": 85,
+   "cost": 10430.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 5024,
+   "credited_preventions": 5024,
+   "failures": 1852,
+   "cost": 43492.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1128,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725444.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 471,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551291.6
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 115,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60540.0
+  }
+ },
+ "20|matched|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7370,
+   "credited_preventions": 7370,
+   "failures": 613,
+   "cost": 20673.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3274,
+   "credited_preventions": 3274,
+   "failures": 3602,
+   "cost": 77442.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 436,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 724683.1
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 162,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 550951.7
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 50,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60468.5
+  }
+ },
+ "20|matched|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7287,
+   "credited_preventions": 7287,
+   "failures": 696,
+   "cost": 22283.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3199,
+   "credited_preventions": 3199,
+   "failures": 3677,
+   "cost": 78897.4
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 420,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 724665.5
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 157,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 550946.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 48,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60466.3
+  }
+ },
+ "20|matched|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7978,
+   "credited_preventions": 7978,
+   "failures": 5,
+   "cost": 8878.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 5087,
+   "credited_preventions": 5087,
+   "failures": 1789,
+   "cost": 42270.2
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1075,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725386.0
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 429,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551245.4
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 117,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60542.2
+  }
+ },
+ "20|wear|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7983,
+   "credited_preventions": 7983,
+   "failures": 0,
+   "cost": 8781.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 5193,
+   "credited_preventions": 5193,
+   "failures": 1683,
+   "cost": 40213.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 990,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725292.5
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 367,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551177.2
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 109,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60533.4
+  }
+ },
+ "20|wear|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7980,
+   "credited_preventions": 7980,
+   "failures": 3,
+   "cost": 8839.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 5023,
+   "credited_preventions": 5023,
+   "failures": 1853,
+   "cost": 43511.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 924,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725219.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 334,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551140.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 109,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60533.4
+  }
+ },
+ "20|wear|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7973,
+   "credited_preventions": 7973,
+   "failures": 10,
+   "cost": 8975.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4983,
+   "credited_preventions": 4983,
+   "failures": 1893,
+   "cost": 44287.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 919,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725214.4
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 329,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551135.4
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 106,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60530.1
+  }
+ },
+ "20|wear|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7975,
+   "credited_preventions": 7975,
+   "failures": 8,
+   "cost": 8936.5
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4988,
+   "credited_preventions": 4988,
+   "failures": 1888,
+   "cost": 44190.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 914,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725208.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 333,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551139.8
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 106,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60530.1
+  }
+ },
+ "20|permuted|abs_existing": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7179,
+   "credited_preventions": 7179,
+   "failures": 804,
+   "cost": 24378.9
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 5028,
+   "credited_preventions": 5028,
+   "failures": 1848,
+   "cost": 43414.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 1384,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725725.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 613,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551447.8
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 129,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60555.4
+  }
+ },
+ "20|permuted|signed_top": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7377,
+   "credited_preventions": 7377,
+   "failures": 606,
+   "cost": 20537.7
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3571,
+   "credited_preventions": 3571,
+   "failures": 3305,
+   "cost": 71680.6
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 484,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 724735.9
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 200,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 550993.5
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 59,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60478.4
+  }
+ },
+ "20|permuted|signed_share": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7346,
+   "credited_preventions": 7346,
+   "failures": 637,
+   "cost": 21139.1
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 3535,
+   "credited_preventions": 3535,
+   "failures": 3341,
+   "cost": 72379.0
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 480,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 724731.5
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 194,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 550986.9
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 59,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60478.4
+  }
+ },
+ "20|permuted|counterfactual_reset": {
+  "TWF": {
+   "episodes": 7983,
+   "actions": 7863,
+   "credited_preventions": 7863,
+   "failures": 120,
+   "cost": 11109.3
+  },
+  "OSF": {
+   "episodes": 6876,
+   "actions": 4838,
+   "credited_preventions": 4838,
+   "failures": 2038,
+   "cost": 47100.8
+  },
+  "HDF": {
+   "episodes": 35327,
+   "actions": 968,
+   "credited_preventions": 0,
+   "failures": 35327,
+   "cost": 725268.3
+  },
+  "PWF": {
+   "episodes": 26867,
+   "actions": 408,
+   "credited_preventions": 0,
+   "failures": 26867,
+   "cost": 551222.3
+  },
+  "RNF": {
+   "episodes": 2947,
+   "actions": 101,
+   "credited_preventions": 0,
+   "failures": 2947,
+   "cost": 60524.6
+  }
+ }
+}

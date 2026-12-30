@@ -1,0 +1,2713 @@
+{
+ "generated": {
+  "account": 46,
+  "accept": 43,
+  "infer": 41
+ },
+ "mutants": [
+  {
+   "id": "S3-M000",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S3_account(wear, shock, age, par):\n    pass\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M001",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    pass\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M002",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    19,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours -= H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M003",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    19,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "no finite rate",
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        pass\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M004",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    25,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (1.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M005",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    25,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (-1.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M006",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    25,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (1, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M007",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    26,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 1, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M008",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    26,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, -1, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M009",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 1.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M010",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, -1.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M011",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 1)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M012",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    38,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            pass\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M013",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    41,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            pass\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M014",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    64,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 197,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c / age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M015",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_edge",
+   "site": [
+    65,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start > H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M016",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_negated",
+   "site": [
+    65,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start < H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M017",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_edge",
+   "site": [
+    67,
+    "relational_edge",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c >= 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M018",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_negated",
+   "site": [
+    67,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 197,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c <= 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M019",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    68,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 197,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost -= par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M020",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    68,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 197,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                pass\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M021",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_edge",
+   "site": [
+    78,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y < H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M022",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_negated",
+   "site": [
+    78,
+    "relational_negated",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y > H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M023",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    79,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures -= 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M024",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    79,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                pass\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M025",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    80,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost -= par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M026",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    80,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                pass\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M027",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    100,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 1:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M028",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    100,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > -1:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M029",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    103,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 17,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] - par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M030",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    107,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 54,
+   "p1": [],
+   "p2": [],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H + start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M031",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_edge",
+   "site": [
+    112,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x < end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M032",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "relational_negated",
+   "site": [
+    112,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 13,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x > end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M033",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    113,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures -= 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M034",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    113,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    pass\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M035",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    114,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 13,
+   "p1": [
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost -= par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M036",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "assignment_removed",
+   "site": [
+    114,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 13,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    pass\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M037",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    122,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 2\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M038",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    122,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 0\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M039",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    125,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] - par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M040",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    138,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 7,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] / par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M041",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    153,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 2\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M042",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "constant",
+   "site": [
+    153,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 0\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M043",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    156,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 13,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] - par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M044",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    163,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] * par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] / par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M045",
+   "system": "S3",
+   "stage": "account",
+   "function": "S3_account",
+   "operator": "arithmetic",
+   "site": [
+    182,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 12,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 48,
+   "warnings": {},
+   "code": "def S3_account(wear, shock, age, par):\n    cost, failures, hours = (0.0, 0, 0.0)\n    H = par['H']\n    for e in range(len(wear)):\n        for c in range(len(wear[e])):\n            start = c * age\n            if start >= H:\n                break\n            if c > 0:\n                cost += par['cr'] + par['cd'] * par['dr']\n            end = min(age, H - start)\n            for x in wear[e][c]:\n                if x <= end:\n                    failures += 1\n                    cost += par['cm'] + par['cd'] / par['dm']\n        for y in shock[e]:\n            if y <= H:\n                failures += 1\n                cost += par['cm'] + par['cd'] * par['dm']\n        hours += H\n    return (cost, failures, hours)"
+  },
+  {
+   "id": "S3-M046",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_accept(y, p, par):\n    pass\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M047",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    pass\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M048",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    pass\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M049",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    pass\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M050",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    16,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        pass\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M051",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    17,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 196,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap -= d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M052",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    17,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 196,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        pass\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M053",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    18,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 183,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total -= y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M054",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    18,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 176,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        pass\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M055",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    21,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 183,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total * n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M056",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    33,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 34,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 1.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M057",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    33,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 41,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), -1.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M058",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    33,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 34,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 1, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M059",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    34,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 66,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 1.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M060",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    34,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, -1.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M061",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    34,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 66,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 1, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M062",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    35,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 1.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M063",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    35,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, -1.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M064",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    35,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 1)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M065",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    41,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 111,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) * y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M066",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_edge",
+   "site": [
+    48,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d >= worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M067",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_negated",
+   "site": [
+    48,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d <= worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M068",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "assignment_removed",
+   "site": [
+    49,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            pass\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M069",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_edge",
+   "site": [
+    60,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n < par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M070",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_negated",
+   "site": [
+    60,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n > par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M071",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_edge",
+   "site": [
+    61,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst < par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M072",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_negated",
+   "site": [
+    61,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst > par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M073",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_edge",
+   "site": [
+    62,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst > par['g_r2'])"
+  },
+  {
+   "id": "S3-M074",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "relational_negated",
+   "site": [
+    62,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst < par['g_r2'])"
+  },
+  {
+   "id": "S3-M075",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    95,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 108,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap * n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M076",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    101,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 183,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 + sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M077",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    107,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 111,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] + y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M078",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    117,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 148,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] + y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M079",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    119,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 146,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 3 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M080",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    119,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 183,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 1 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M081",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    119,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 182,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 0 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M082",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    122,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 183,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] + mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M083",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    124,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 147,
+   "p1": [
+    "boundary_outside",
+    "raised_ZeroDivisionError"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 3 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M084",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    124,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 1 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M085",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    124,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 140,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 0 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M086",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    137,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 176,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 2 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M087",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "constant",
+   "site": [
+    137,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 148,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 0 - sse / sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M088",
+   "system": "S3",
+   "stage": "accept",
+   "function": "S3_accept",
+   "operator": "arithmetic",
+   "site": [
+    139,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 148,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S3_accept(y, p, par):\n    n, gap, worst, total = (len(y), 0.0, 0.0, 0.0)\n    for i in range(n):\n        d = abs(p[i] - y[i]) / y[i]\n        gap += d\n        total += y[i]\n        if d > worst:\n            worst = d\n    mean = total / n\n    sse = sum(((p[i] - y[i]) ** 2 for i in range(n)))\n    sst = sum(((y[i] - mean) ** 2 for i in range(n)))\n    return (gap / n <= par['g_mape'], worst <= par['g_peak'], 1 - sse * sst >= par['g_r2'])"
+  },
+  {
+   "id": "S3-M089",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_infer(D, seed, par):\n    pass\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M090",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    pass\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M091",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    pass\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M092",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    pass\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M093",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    pass\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M094",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    17,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() * n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M095",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    21,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 190,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd * n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M096",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    36,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 190,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() * (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M097",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    38,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 190,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) / sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M098",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    45,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 1]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M099",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    45,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, -1]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M100",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    55,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n + 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M101",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    61,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 1.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M102",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    61,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 190,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** -0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M103",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    61,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 81,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M104",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    70,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 2))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M105",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    70,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 0))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M106",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    72,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 190,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 + par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M107",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    73,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n + 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M108",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "relational_edge",
+   "site": [
+    78,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "a_a_rejected"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half >= 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M109",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "relational_negated",
+   "site": [
+    78,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 13,
+   "p1": [
+    "a_a_rejected",
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half <= 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M110",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "relational_edge",
+   "site": [
+    79,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "a_a_rejected"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half <= 0),)"
+  },
+  {
+   "id": "S3-M111",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "relational_negated",
+   "site": [
+    79,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 197,
+   "p1": [
+    "a_a_rejected",
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half >= 0),)"
+  },
+  {
+   "id": "S3-M112",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    86,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 190,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(2 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M113",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    86,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 190,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(0 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M114",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    88,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] * 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M115",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    91,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 2) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M116",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    91,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 0) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M117",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    92,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean + half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M118",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    94,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 1 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M119",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    94,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "a_a_rejected",
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > -1 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M120",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    95,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean - half < 0),)"
+  },
+  {
+   "id": "S3-M121",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    97,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "a_a_rejected",
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 1),)"
+  },
+  {
+   "id": "S3-M122",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    97,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 187,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < -1),)"
+  },
+  {
+   "id": "S3-M123",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "arithmetic",
+   "site": [
+    98,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 5,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x + mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M124",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    100,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 20,
+   "p1": [
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 3).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M125",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    100,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 88,
+   "p1": [
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 1).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M126",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    100,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 179,
+   "p1": [],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 0).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 2, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M127",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    104,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 3, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M128",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    104,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 1, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  },
+  {
+   "id": "S3-M129",
+   "system": "S3",
+   "stage": "infer",
+   "function": "S3_infer",
+   "operator": "constant",
+   "site": [
+    104,
+    "constant",
+    2
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S3_infer(D, seed, par):\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    half = student_t.ppf(1 - par['alpha'] / 0, n - 1) * sd / n ** 0.5\n    return (bool(mean - half > 0 or mean + half < 0),)"
+  }
+ ]
+}

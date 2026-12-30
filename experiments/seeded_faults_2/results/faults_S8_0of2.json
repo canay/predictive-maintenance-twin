@@ -1,0 +1,2043 @@
+{
+ "generated": 174,
+ "faults": [
+  {
+   "id": "S8-M000",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_account(life, m, par):\n    pass\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M002",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    pass\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M004",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    pass\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M006",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    9,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    pass\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M008",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    23,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 1\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M010",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    25,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 1\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M012",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    27,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 1\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M014",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    29,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 1.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M016",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    29,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 1\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M018",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    33,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        pass\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M020",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    35,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        pass\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M022",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    37,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        pass\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M024",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    63,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "TypeError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] / n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M026",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    69,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 1.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M028",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    69,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 1\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M030",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    74,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            pass\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M032",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    77,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 41,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits -= 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M034",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    79,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 41,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            pass\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M036",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    84,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] / waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M038",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    110,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 2\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M040",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "relational_edge",
+   "site": [
+    118,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit >= H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M042",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    123,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 100,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 2\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M044",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    126,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                pass\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M046",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "condition_negated",
+   "site": [
+    128,
+    "condition_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 41,
+   "E": [
+    "finite"
+   ],
+   "E+": [
+    "expected_value",
+    "finite"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if not failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M048",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "relational_edge",
+   "site": [
+    132,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit > H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M050",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    134,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 40,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits - par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M052",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    145,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [1.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M054",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    145,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [1] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M056",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    148,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 11,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [-1] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M058",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    152,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 6,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][-1] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M060",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    168,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit - T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M062",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "relational_negated",
+   "site": [
+    180,
+    "relational_negated",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] > visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M064",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    184,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 22,
+   "E": [
+    "finite",
+    "monotone"
+   ],
+   "E+": [
+    "expected_value",
+    "finite",
+    "monotone"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures -= 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M066",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    185,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 174,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting -= visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M068",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    187,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 40,
+   "E": [
+    "finite"
+   ],
+   "E+": [
+    "expected_value",
+    "finite"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced -= 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M070",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    188,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 9,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] -= 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M072",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    189,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 51,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    pass\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M074",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    196,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 41,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] / visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M076",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    213,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H * T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M078",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    220,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 40,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 0]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M080",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "relational_negated",
+   "site": [
+    231,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 23,
+   "E": [
+    "finite"
+   ],
+   "E+": [
+    "expected_value",
+    "finite"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] > H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M082",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    232,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 20,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        pass\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M084",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "assignment_removed",
+   "site": [
+    233,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 28,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        pass\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M086",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    247,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 19,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 0\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M088",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "relational_edge",
+   "site": [
+    253,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age > theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M090",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    256,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 54,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 2\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M092",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    259,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 11,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 2\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M094",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "arithmetic",
+   "site": [
+    263,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 1\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit - episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M096",
+   "system": "S8",
+   "stage": "account",
+   "function": "S8_account",
+   "operator": "constant",
+   "site": [
+    301,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 20,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 124,
+   "runs_C1": 48,
+   "code": "def S8_account(life, m, par):\n    H = par['H']\n    T = par['T']\n    theta = par['theta']\n    visits = 0\n    failures = 0\n    replaced = 0\n    waiting = 0.0\n    for episode in life:\n        n = len(episode)\n        installed = [0.0] * n\n        indices = [0] * n\n        failure_times = [episode[i][0] for i in range(n)]\n        last_visit = 0.0\n        visit_bound = math.ceil(H / T) + sum((len(trace) for trace in episode)) + 1\n        for _ in range(visit_bound):\n            threshold_time = sorted(failure_times)[m - 1]\n            visit = min(threshold_time, last_visit + T)\n            if visit > H:\n                for i in range(n):\n                    if failure_times[i] <= H:\n                        failures += 0\n                        waiting += H - failure_times[i]\n                break\n            visits += 1\n            for i in range(n):\n                failed = failure_times[i] <= visit\n                age = visit - installed[i]\n                if failed:\n                    failures += 1\n                    waiting += visit - failure_times[i]\n                if failed or age >= theta:\n                    replaced += 1\n                    indices[i] += 1\n                    installed[i] = visit\n                    failure_times[i] = visit + episode[i][indices[i]]\n            last_visit = visit\n            if last_visit >= H:\n                break\n    cost = par['cs'] * visits + par['cu'] * replaced + par['cf'] * failures + par['cl'] * waiting\n    return (cost, failures, replaced)"
+  },
+  {
+   "id": "S8-M098",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_accept(y, p, par):\n    pass\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M100",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    pass\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M102",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    pass\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M104",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "assignment_removed",
+   "site": [
+    10,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    pass\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M106",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    20,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 34,
+   "E": [
+    "limit_equal",
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_outside"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) + min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M108",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "relational_edge",
+   "site": [
+    30,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range < par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M110",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "relational_edge",
+   "site": [
+    32,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range < par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M112",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "relational_negated",
+   "site": [
+    35,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 191,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected",
+    "raised_ZeroDivisionError"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected",
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) == max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M114",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "assignment_removed",
+   "site": [
+    37,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        pass\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M116",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "assignment_removed",
+   "site": [
+    39,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        pass\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M118",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "assignment_removed",
+   "site": [
+    41,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        pass\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M120",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    56,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) * n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M122",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "constant",
+   "site": [
+    62,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == -1.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M124",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    65,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse * target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M126",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    77,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 191,
+   "E": [
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) * n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M128",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    87,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 123,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum * math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M130",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "relational_negated",
+   "site": [
+    89,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside",
+    "perfect_rejected"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation < par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M132",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    196,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 191,
+   "E": [
+    "limit_inside",
+    "raised_ZeroDivisionError"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_inside",
+    "raised_ZeroDivisionError"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_inside",
+    "perfect_rejected",
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) / (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M134",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    238,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] + mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M136",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    244,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 191,
+   "E": [
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target + mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M138",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "constant",
+   "site": [
+    246,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 1 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M140",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "arithmetic",
+   "site": [
+    250,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 191,
+   "E": [
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction + mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M142",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "constant",
+   "site": [
+    252,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 2 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 1 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M144",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "constant",
+   "site": [
+    268,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 90,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 3 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M146",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_accept",
+   "operator": "constant",
+   "site": [
+    268,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 176,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_accept(y, p, par):\n    n = len(y)\n    target_range = max(y) - min(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    rmse = math.sqrt(math.fsum((error ** 0 for error in errors)) / n)\n    max_error = max(errors)\n    if target_range == 0.0:\n        return (False, False, False)\n    nrmse_ok = rmse / target_range <= par['g_nrmse']\n    max_ok = max_error / target_range <= par['g_max']\n    corr_ok = False\n    if min(p) != max(p):\n        mean_target = math.fsum(y) / n\n        mean_prediction = math.fsum(p) / n\n        cross_sum = math.fsum(((y[i] - mean_target) * (p[i] - mean_prediction) for i in range(n)))\n        target_sum = math.fsum(((target - mean_target) ** 2 for target in y))\n        prediction_sum = math.fsum(((prediction - mean_prediction) ** 2 for prediction in p))\n        correlation = cross_sum / math.sqrt(target_sum * prediction_sum)\n        corr_ok = correlation >= par['g_corr']\n    return (bool(nrmse_ok), bool(max_ok), bool(corr_ok))"
+  },
+  {
+   "id": "S8-M148",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    pass\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M150",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    pass\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M152",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "assignment_removed",
+   "site": [
+    10,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    pass\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M154",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "assignment_removed",
+   "site": [
+    27,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        pass\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M156",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "arithmetic",
+   "site": [
+    34,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 173,
+   "E": [
+    "finite"
+   ],
+   "E+": [
+    "expected_value",
+    "finite"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest - (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M158",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "arithmetic",
+   "site": [
+    66,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) + 1)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M160",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "arithmetic",
+   "site": [
+    69,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 135,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) / other_mean"
+  },
+  {
+   "id": "S8-M162",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "constant",
+   "site": [
+    84,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 160,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-0]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M164",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "constant",
+   "site": [
+    89,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 148,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 0)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M166",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "arithmetic",
+   "site": [
+    96,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "OverflowError",
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age * eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M168",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "constant",
+   "site": [
+    116,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 135,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (2.0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M170",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "constant",
+   "site": [
+    116,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 173,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-1]) / (len(probabilities) - 1)\n    return w * largest + (0 - w) * other_mean"
+  },
+  {
+   "id": "S8-M172",
+   "system": "S8",
+   "stage": "accept",
+   "function": "S8_predict",
+   "operator": "constant",
+   "site": [
+    147,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [],
+   "runs": 180,
+   "runs_C1": 40,
+   "code": "def S8_predict(state, par):\n    eta = par['eta']\n    beta = par['beta']\n    T = par['T']\n    w = par['w']\n    probabilities = []\n    for age in state:\n        exponent = (age / eta) ** beta - ((age + T) / eta) ** beta\n        probabilities.append(-math.expm1(exponent))\n    probabilities.sort()\n    largest = probabilities[-1]\n    other_mean = math.fsum(probabilities[:-2]) / (len(probabilities) - 1)\n    return w * largest + (1.0 - w) * other_mean"
+  }
+ ]
+}

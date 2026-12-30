@@ -1,0 +1,261 @@
+{
+ "table": [
+  {
+   "system": "S6",
+   "stage": "account",
+   "faults": 54,
+   "executions": 78,
+   "executions_C1": 24,
+   "crash": 13,
+   "timeout": 0,
+   "unresolved": 4,
+   "irrelevant": 12,
+   "relevant": 25,
+   "E": 6,
+   "alarm_E": 0,
+   "E+": 25,
+   "alarm_E+": 0,
+   "C1": 20,
+   "alarm_C1": 0,
+   "C2": 25,
+   "alarm_C2": 0,
+   "C2_not_E+": 0,
+   "E+_not_C2": 0,
+   "C2_or_E": 25,
+   "missed_C2": []
+  },
+  {
+   "system": "S6",
+   "stage": "accept",
+   "faults": 64,
+   "executions": 110,
+   "executions_C1": 20,
+   "crash": 10,
+   "timeout": 0,
+   "unresolved": 15,
+   "irrelevant": 7,
+   "relevant": 32,
+   "E": 32,
+   "alarm_E": 0,
+   "E+": 32,
+   "alarm_E+": 0,
+   "C1": 19,
+   "alarm_C1": 0,
+   "C2": 32,
+   "alarm_C2": 0,
+   "C2_not_E+": 0,
+   "E+_not_C2": 0,
+   "C2_or_E": 32,
+   "missed_C2": []
+  },
+  {
+   "system": "S7",
+   "stage": "account",
+   "faults": 112,
+   "executions": 76,
+   "executions_C1": 24,
+   "crash": 22,
+   "timeout": 0,
+   "unresolved": 10,
+   "irrelevant": 6,
+   "relevant": 74,
+   "E": 8,
+   "alarm_E": 0,
+   "E+": 71,
+   "alarm_E+": 0,
+   "C1": 46,
+   "alarm_C1": 0,
+   "C2": 74,
+   "alarm_C2": 0,
+   "C2_not_E+": 3,
+   "E+_not_C2": 0,
+   "C2_or_E": 74,
+   "missed_C2": []
+  },
+  {
+   "system": "S7",
+   "stage": "accept",
+   "faults": 57,
+   "executions": 110,
+   "executions_C1": 20,
+   "crash": 18,
+   "timeout": 0,
+   "unresolved": 9,
+   "irrelevant": 1,
+   "relevant": 29,
+   "E": 29,
+   "alarm_E": 0,
+   "E+": 29,
+   "alarm_E+": 0,
+   "C1": 18,
+   "alarm_C1": 0,
+   "C2": 29,
+   "alarm_C2": 0,
+   "C2_not_E+": 0,
+   "E+_not_C2": 0,
+   "C2_or_E": 29,
+   "missed_C2": []
+  },
+  {
+   "system": "S8",
+   "stage": "account",
+   "faults": 98,
+   "executions": 124,
+   "executions_C1": 48,
+   "crash": 24,
+   "timeout": 0,
+   "unresolved": 8,
+   "irrelevant": 18,
+   "relevant": 48,
+   "E": 8,
+   "alarm_E": 0,
+   "E+": 48,
+   "alarm_E+": 0,
+   "C1": 45,
+   "alarm_C1": 0,
+   "C2": 48,
+   "alarm_C2": 0,
+   "C2_not_E+": 0,
+   "E+_not_C2": 0,
+   "C2_or_E": 48,
+   "missed_C2": []
+  },
+  {
+   "system": "S8",
+   "stage": "accept",
+   "faults": 76,
+   "executions": 180,
+   "executions_C1": 40,
+   "crash": 27,
+   "timeout": 0,
+   "unresolved": 9,
+   "irrelevant": 0,
+   "relevant": 40,
+   "E": 25,
+   "alarm_E": 0,
+   "E+": 40,
+   "alarm_E+": 0,
+   "C1": 12,
+   "alarm_C1": 0,
+   "C2": 23,
+   "alarm_C2": 0,
+   "C2_not_E+": 0,
+   "E+_not_C2": 17,
+   "C2_or_E": 25,
+   "missed_C2": [
+    "S8-M156",
+    "S8-M158",
+    "S8-M160",
+    "S8-M162",
+    "S8-M164",
+    "S8-M168",
+    "S8-M170",
+    "S8-M172",
+    "S8-M155",
+    "S8-M157",
+    "S8-M159",
+    "S8-M161",
+    "S8-M163",
+    "S8-M165",
+    "S8-M167",
+    "S8-M169",
+    "S8-M173"
+   ]
+  }
+ ],
+ "rule": {
+  "account|C1": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [
+    "S6",
+    "S8"
+   ],
+   "result": "supported"
+  },
+  "account|C2": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "result": "supported"
+  },
+  "account|E": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [],
+   "result": "candidate"
+  },
+  "account|E+": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "result": "supported"
+  },
+  "accept|C1": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [],
+   "result": "candidate"
+  },
+  "accept|C2": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [
+    "S6",
+    "S7"
+   ],
+   "result": "supported"
+  },
+  "accept|E": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [
+    "S6",
+    "S7"
+   ],
+   "result": "supported"
+  },
+  "accept|E+": {
+   "qualifying": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "met": [
+    "S6",
+    "S7",
+    "S8"
+   ],
+   "result": "supported"
+  }
+ }
+}

@@ -1,0 +1,3053 @@
+{
+ "generated": 118,
+ "faults": [
+  {
+   "id": "S6-M000",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_account(life, fix, tau, par):\n    pass\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M001",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    pass\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M002",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    pass\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M003",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    pass\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M004",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    8,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    pass\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M005",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    17,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 1\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M006",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    17,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = -1\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M007",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    19,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 1\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M008",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    19,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = -1\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M009",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    21,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 1.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M010",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    21,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication",
+    "finite"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value",
+    "finite"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = -1.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M011",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    21,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 1\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M012",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    24,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        pass\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M013",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    25,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        pass\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M014",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    28,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 61,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges - par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M015",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 1.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M016",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = -1.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M017",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    43,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 1\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M018",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    45,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 1.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M019",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    45,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = -1.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M020",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    45,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 1\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M021",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    48,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            pass\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M022",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    49,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            pass\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M023",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    50,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            pass\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M024",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    51,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            pass\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M025",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "condition_negated",
+   "site": [
+    53,
+    "condition_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if not failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M026",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    54,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            pass\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M027",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    55,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 61,
+   "E": [
+    "finite"
+   ],
+   "E+": [
+    "expected_value",
+    "finite"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime -= min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M028",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    55,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 37,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            pass\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M029",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    57,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 21,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            pass\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M030",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    58,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 155,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            pass\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M031",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    60,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 149,
+   "E": [
+    "finite"
+   ],
+   "E+": [
+    "expected_value",
+    "finite"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures - par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M032",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    62,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] / downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M033",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    80,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s - duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M034",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "relational_edge",
+   "site": [
+    84,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time < exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M035",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "relational_negated",
+   "site": [
+    84,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time > exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M036",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "condition_negated",
+   "site": [
+    86,
+    "condition_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 149,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if not failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M037",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "relational_edge",
+   "site": [
+    87,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end >= H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M038",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "relational_negated",
+   "site": [
+    87,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end <= H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M039",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    90,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [
+    "finite",
+    "monotone"
+   ],
+   "E+": [
+    "expected_value",
+    "finite",
+    "monotone"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures -= 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M040",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    90,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                pass\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M041",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    91,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 149,
+   "E": [
+    "finite"
+   ],
+   "E+": [
+    "expected_value",
+    "finite"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges -= 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M042",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "assignment_removed",
+   "site": [
+    91,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 149,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                pass\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M043",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    96,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) + end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M044",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "relational_edge",
+   "site": [
+    97,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start > H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M045",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "relational_negated",
+   "site": [
+    97,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 149,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start < H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M046",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    100,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 21,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start - fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M047",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    103,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "raised_ZeroDivisionError"
+   ],
+   "C2": [
+    "expected_value",
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] / failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M048",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    105,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 149,
+   "E": [
+    "duplication"
+   ],
+   "E+": [
+    "duplication",
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value",
+    "raised_ZeroDivisionError"
+   ],
+   "C2": [
+    "expected_value",
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] / exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M049",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "arithmetic",
+   "site": [
+    122,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s - tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M050",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    138,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 140,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 2\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M051",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    138,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 0\n            else:\n                exchanges += 1\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M052",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    141,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 84,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 2\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M053",
+   "system": "S6",
+   "stage": "account",
+   "function": "S6_account",
+   "operator": "constant",
+   "site": [
+    141,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 149,
+   "E": [],
+   "E+": [
+    "expected_value"
+   ],
+   "C1": [
+    "expected_value"
+   ],
+   "C2": [
+    "expected_value"
+   ],
+   "runs": 78,
+   "runs_C1": 24,
+   "code": "def S6_account(life, fix, tau, par):\n    H = par['H']\n    failures = 0\n    exchanges = 0\n    downtime = 0.0\n    for e, runs in enumerate(life):\n        s = 0.0\n        ready = 0.0\n        for k, duration in enumerate(runs):\n            failure_time = s + duration\n            exchange_time = max(s + tau, ready)\n            failed = failure_time <= exchange_time\n            end = failure_time if failed else exchange_time\n            if end > H:\n                break\n            if failed:\n                failures += 1\n            else:\n                exchanges += 0\n            next_start = max(end, ready)\n            downtime += min(next_start, H) - end\n            if next_start >= H:\n                break\n            ready = next_start + fix[e][k]\n            s = next_start\n    cost = par['cc'] * failures + par['co'] * exchanges + par['cd'] * downtime\n    return (cost, failures, downtime)"
+  },
+  {
+   "id": "S6-M054",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_accept(y, p, par):\n    pass\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M055",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    pass\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M056",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    pass\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M057",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    pass\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M058",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    pass\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M059",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    8,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    pass\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M060",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    10,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    pass\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M061",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    11,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pass\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M062",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    12,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    pass\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M063",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    14,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    pass\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M064",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    24,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 184,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) * n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M065",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    26,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 123,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) * n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M066",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_edge",
+   "site": [
+    28,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target < par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M067",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    28,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target > par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M068",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    30,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 25,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 1\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M069",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    30,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 26,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = -1\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M070",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_edge",
+   "site": [
+    35,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n < par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M071",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    35,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n > par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M072",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    37,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 1\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M073",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    37,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = -1\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M074",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    39,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 1.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M075",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    39,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = -1.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M076",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    39,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 1\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M077",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    61,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 184,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae * mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M078",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_edge",
+   "site": [
+    68,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] >= par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M079",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    68,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 179,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] <= par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M080",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    69,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 155,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers -= 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M081",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    69,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 155,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            pass\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M082",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    71,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 112,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers * n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M083",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    82,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs -= 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M084",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    82,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pass\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M085",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_edge",
+   "site": [
+    86,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs >= 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M086",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    86,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs <= 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M087",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_edge",
+   "site": [
+    87,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs > par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M088",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    87,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "E": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside",
+    "limit_outside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "limit_outside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs < par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M089",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    95,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 193,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] + y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M090",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    114,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 179,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] / y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M091",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    117,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 58,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 2\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M092",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    117,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 155,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 0\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M093",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    128,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i - 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M094",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    130,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] != y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M095",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    134,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 2\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M096",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    134,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 0\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M097",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    135,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] != p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M098",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    136,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant -= 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M099",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    136,
+    "assignment_removed",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                pass\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M100",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    140,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 1 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M101",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    140,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > -1 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M102",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    141,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 81,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant * pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M103",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    179,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 6,
+   "E": [
+    "limit_inside"
+   ],
+   "E+": [
+    "limit_inside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_inside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 2, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M104",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    179,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 0, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M105",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    190,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 1.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M106",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    190,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += -0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M107",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    190,
+    "constant",
+    2
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [
+    "limit_equal"
+   ],
+   "E+": [
+    "limit_equal"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_equal"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M108",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    191,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) != (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M109",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "arithmetic",
+   "site": [
+    192,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant -= 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M110",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "assignment_removed",
+   "site": [
+    192,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                pass\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M111",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_edge",
+   "site": [
+    238,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] <= y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M112",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    238,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] >= y[j]) == (p[i] < p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M113",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_edge",
+   "site": [
+    240,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "E": [],
+   "E+": [],
+   "C1": [],
+   "C2": [],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] <= p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M114",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "relational_negated",
+   "site": [
+    240,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] >= p[j]):\n                concordant += 1.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M115",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    243,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 81,
+   "E": [
+    "limit_outside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_outside"
+   ],
+   "C1": [],
+   "C2": [
+    "limit_outside"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 2.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M116",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    243,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 0.0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  },
+  {
+   "id": "S6-M117",
+   "system": "S6",
+   "stage": "accept",
+   "function": "S6_accept",
+   "operator": "constant",
+   "site": [
+    243,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 195,
+   "E": [
+    "limit_equal",
+    "limit_inside"
+   ],
+   "E+": [
+    "expected_value",
+    "limit_equal",
+    "limit_inside"
+   ],
+   "C1": [
+    "perfect_rejected"
+   ],
+   "C2": [
+    "limit_equal",
+    "limit_inside",
+    "perfect_rejected"
+   ],
+   "runs": 110,
+   "runs_C1": 20,
+   "code": "def S6_accept(y, p, par):\n    n = len(y)\n    errors = [abs(p[i] - y[i]) for i in range(n)]\n    mae = math.fsum(errors) / n\n    mean_target = math.fsum(y) / n\n    mae_ok = mae / mean_target <= par['g_mae']\n    outliers = 0\n    for i in range(n):\n        if errors[i] > par['tol'] * y[i]:\n            outliers += 1\n    out_ok = outliers / n <= par['g_out']\n    pairs = 0\n    concordant = 0.0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if y[i] == y[j]:\n                continue\n            pairs += 1\n            if p[i] == p[j]:\n                concordant += 0.5\n            elif (y[i] < y[j]) == (p[i] < p[j]):\n                concordant += 0\n    conc_ok = pairs > 0 and concordant / pairs >= par['g_conc']\n    return (bool(mae_ok), bool(out_ok), bool(conc_ok))"
+  }
+ ]
+}

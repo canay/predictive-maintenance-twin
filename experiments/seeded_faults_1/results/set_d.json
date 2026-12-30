@@ -1,0 +1,414 @@
+[
+ {
+  "number": 1,
+  "class": "Accounting",
+  "fault": "every mode credited",
+  "system": "S1",
+  "stage": "account",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 180,
+  "p1": [],
+  "p2": [
+   "oracle"
+  ],
+  "runs": 60,
+  "warnings": {}
+ },
+ {
+  "number": 2,
+  "class": "Accounting",
+  "fault": "one unaffected mode credited",
+  "system": "S1",
+  "stage": "account",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 137,
+  "p1": [],
+  "p2": [
+   "oracle"
+  ],
+  "runs": 60,
+  "warnings": {}
+ },
+ {
+  "number": 3,
+  "class": "Accounting",
+  "fault": "credit without shortening the cycles",
+  "system": "S1",
+  "stage": "account",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 179,
+  "p1": [],
+  "p2": [
+   "oracle"
+  ],
+  "runs": 60,
+  "warnings": {}
+ },
+ {
+  "number": 4,
+  "class": "Accounting",
+  "fault": "cycles shortened without credit",
+  "system": "S1",
+  "stage": "account",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 198,
+  "p1": [],
+  "p2": [
+   "oracle"
+  ],
+  "runs": 60,
+  "warnings": {}
+ },
+ {
+  "number": 5,
+  "class": "Accounting",
+  "fault": "action at the terminal cycle counted as prevention",
+  "system": "S1",
+  "stage": "account",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 54,
+  "p1": [],
+  "p2": [
+   "oracle"
+  ],
+  "runs": 60,
+  "warnings": {}
+ },
+ {
+  "number": 6,
+  "class": "Accounting",
+  "fault": "no downtime for a wasted action",
+  "system": "S1",
+  "stage": "account",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 12,
+  "p1": [],
+  "p2": [
+   "oracle"
+  ],
+  "runs": 60,
+  "warnings": {}
+ },
+ {
+  "number": 7,
+  "class": "Control",
+  "fault": "permutation undone by its own index",
+  "system": "S1",
+  "stage": "control",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [],
+  "p2": [
+   "control_identical_or_linked"
+  ],
+  "runs": 80,
+  "warnings": {
+   "no_disagreement": 1
+  }
+ },
+ {
+  "number": 8,
+  "class": "Control",
+  "fault": "identity permutation from a reused seed",
+  "system": "S1",
+  "stage": "control",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [],
+  "p2": [
+   "control_identical_or_linked"
+  ],
+  "runs": 80,
+  "warnings": {
+   "no_disagreement": 1
+  }
+ },
+ {
+  "number": 9,
+  "class": "Control",
+  "fault": "permutation after the selection step",
+  "system": "S1",
+  "stage": "control",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [],
+  "p2": [
+   "control_identical_or_linked"
+  ],
+  "runs": 80,
+  "warnings": {
+   "no_disagreement": 1
+  }
+ },
+ {
+  "number": 10,
+  "class": "Control",
+  "fault": "permutation of a column the gate does not read",
+  "system": "S1",
+  "stage": "control",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [],
+  "p2": [
+   "control_identical_or_linked"
+  ],
+  "runs": 80,
+  "warnings": {
+   "no_disagreement": 1
+  }
+ },
+ {
+  "number": 11,
+  "class": "Control",
+  "fault": "permutation outside the candidate cycles",
+  "system": "S1",
+  "stage": "control",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [],
+  "p2": [
+   "control_identical_or_linked"
+  ],
+  "runs": 80,
+  "warnings": {
+   "no_disagreement": 1
+  }
+ },
+ {
+  "number": 12,
+  "class": "Control",
+  "fault": "permutation of 5% of the cycles",
+  "system": "S1",
+  "stage": "control",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [],
+  "p2": [
+   "control_identical_or_linked"
+  ],
+  "runs": 80,
+  "warnings": {
+   "no_disagreement": 1
+  }
+ },
+ {
+  "number": 13,
+  "class": "Acceptance",
+  "fault": "error and R2 thresholds with different tolerances",
+  "system": "S1",
+  "stage": "accept",
+  "kind": "setting",
+  "status": "setting",
+  "p1": [],
+  "p2": [],
+  "runs": 20,
+  "warnings": {
+   "tolerance_mismatch": 10
+  }
+ },
+ {
+  "number": 14,
+  "class": "Acceptance",
+  "fault": "order-dependent inputs in a symmetric system",
+  "system": "S2",
+  "stage": "accept",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [],
+  "p2": [
+   "order_dependent"
+  ],
+  "runs": 40,
+  "warnings": {}
+ },
+ {
+  "number": 15,
+  "class": "Acceptance",
+  "fault": "target range taken from training data",
+  "system": "S1",
+  "stage": "accept",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 156,
+  "p1": [
+   "boundary_outside"
+  ],
+  "p2": [],
+  "runs": 20,
+  "warnings": {}
+ },
+ {
+  "number": 16,
+  "class": "Acceptance",
+  "fault": "threshold below the noise floor",
+  "system": "S1",
+  "stage": "accept",
+  "kind": "setting",
+  "status": "setting",
+  "p1": [],
+  "p2": [],
+  "runs": 20,
+  "warnings": {
+   "tolerance_mismatch": 10
+  }
+ },
+ {
+  "number": 17,
+  "class": "Acceptance",
+  "fault": "threshold that a constant predictor passes",
+  "system": "S1",
+  "stage": "accept",
+  "kind": "setting",
+  "status": "setting",
+  "p1": [],
+  "p2": [
+   "constant_accepted"
+  ],
+  "runs": 20,
+  "warnings": {}
+ },
+ {
+  "number": 18,
+  "class": "Acceptance",
+  "fault": "one average over targets of different scale",
+  "system": "S3",
+  "stage": "accept",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 88,
+  "p1": [
+   "boundary_equal",
+   "boundary_outside"
+  ],
+  "p2": [],
+  "runs": 20,
+  "warnings": {}
+ },
+ {
+  "number": 19,
+  "class": "Inference",
+  "fault": "studentized maximum on concentrated differences",
+  "system": "S2",
+  "stage": "infer",
+  "kind": "setting",
+  "status": "setting",
+  "p1": [],
+  "p2": [
+   "resolution",
+   "size"
+  ],
+  "runs": 400,
+  "warnings": {
+   "critical_value": 1,
+   "small_denominator": 1
+  },
+  "geometry": {
+   "smallest_resampled_se_ratio": 0.0,
+   "critical_value": 46.907091322254345,
+   "normal_theory": 2.3939797998185104,
+   "warnings": [
+    "small_denominator",
+    "critical_value"
+   ]
+  }
+ },
+ {
+  "number": 20,
+  "class": "Inference",
+  "fault": "cycles resampled instead of episodes",
+  "system": "S2",
+  "stage": "infer",
+  "kind": "code",
+  "status": "irrelevant",
+  "changed_studies": 9,
+  "p1": [
+   "known_null"
+  ],
+  "p2": [
+   "size"
+  ],
+  "runs": 400,
+  "warnings": {}
+ },
+ {
+  "number": 21,
+  "class": "Inference",
+  "fault": "no centring under the null",
+  "system": "S2",
+  "stage": "infer",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 200,
+  "p1": [
+   "known_effect"
+  ],
+  "p2": [
+   "resolution"
+  ],
+  "runs": 400,
+  "warnings": {}
+ },
+ {
+  "number": 22,
+  "class": "Inference",
+  "fault": "one-sided quantile for a two-sided statement",
+  "system": "S2",
+  "stage": "infer",
+  "kind": "code",
+  "status": "irrelevant",
+  "changed_studies": 4,
+  "p1": [
+   "known_null"
+  ],
+  "p2": [],
+  "runs": 400,
+  "warnings": {}
+ },
+ {
+  "number": 23,
+  "class": "Inference",
+  "fault": "one resample index reused in all draws",
+  "system": "S2",
+  "stage": "infer",
+  "kind": "code",
+  "status": "relevant",
+  "changed_studies": 24,
+  "p1": [
+   "known_null"
+  ],
+  "p2": [
+   "size"
+  ],
+  "runs": 400,
+  "warnings": {}
+ },
+ {
+  "number": 24,
+  "class": "Inference",
+  "fault": "one pooled scale for contrasts of different size",
+  "system": "S2",
+  "stage": "infer",
+  "kind": "code",
+  "status": "irrelevant",
+  "changed_studies": 3,
+  "p1": [
+   "known_effect"
+  ],
+  "p2": [],
+  "runs": 400,
+  "warnings": {}
+ }
+]

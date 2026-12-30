@@ -1,0 +1,3915 @@
+{
+ "generated": {
+  "account": 61,
+  "control": 14,
+  "accept": 50,
+  "infer": 68
+ },
+ "mutants": [
+  {
+   "id": "S4-M000",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S4_account(x, y, shock, par):\n    pass\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M001",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    14,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        pass\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M002",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    16,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles -= end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M003",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    16,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "no finite rate",
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        pass\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M004",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    22,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 8,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (1.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M005",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    22,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 7,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (-1.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M006",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    22,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 8,
+   "p1": [
+    "duplication",
+    "scaling"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (1, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M007",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    23,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 1, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M008",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    23,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "duplication",
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, -1, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M009",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    24,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 1)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M010",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    24,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [
+    "duplication"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, -1)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M011",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    53,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 1)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M012",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    53,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), -1)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M013",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_negated",
+   "site": [
+    58,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] != t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M014",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    59,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 38,
+   "p1": [
+    "finite",
+    "monotone"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost -= par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M015",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    59,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 19,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                pass\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M016",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    60,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures -= 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M017",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    60,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                pass\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M018",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    61,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 12,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                pass\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M019",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_edge",
+   "site": [
+    63,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] > par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M020",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_negated",
+   "site": [
+    63,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] < par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M021",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    64,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 121,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                pass\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M022",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    65,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 61,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost -= par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M023",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    65,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 18,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                pass\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M024",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_negated",
+   "site": [
+    66,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 120,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] != 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M025",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    67,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost -= par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M026",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    67,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                pass\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M027",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    92,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 2\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M028",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    92,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 0\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M029",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    94,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 5,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t - 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M030",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    99,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 2\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M031",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    99,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 121,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 0\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M032",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    105,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 21,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 1:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M033",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    105,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == -1:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M034",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_edge",
+   "site": [
+    109,
+    "relational_edge",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden >= 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M035",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_negated",
+   "site": [
+    109,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden <= 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M036",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    110,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 187,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost -= par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M037",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    110,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 175,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    pass\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M038",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    111,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures -= 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M039",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    111,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    pass\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M040",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    112,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 62,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    pass\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M041",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_edge",
+   "site": [
+    114,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] > par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M042",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "relational_negated",
+   "site": [
+    114,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 198,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] < par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M043",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    115,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 46,
+   "p1": [
+    "finite"
+   ],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost -= par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M044",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    115,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 46,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    pass\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M045",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "assignment_removed",
+   "site": [
+    116,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 46,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    pass\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M046",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    138,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 2\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M047",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    138,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 0\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M048",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    150,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 21,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t - 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M049",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    159,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 121,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 1:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M050",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    159,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > -1:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M051",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    165,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 2\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M052",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    165,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 0\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M053",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    167,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 9,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t - 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M054",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "arithmetic",
+   "site": [
+    175,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 30,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t - 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M055",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    192,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 11,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 2) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M056",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    192,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 21,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 0) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M057",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    206,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 7,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 2\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M058",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    206,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 5,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 0\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 1\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M059",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    220,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 11,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 2\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M060",
+   "system": "S4",
+   "stage": "account",
+   "function": "S4_account",
+   "operator": "constant",
+   "site": [
+    220,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 16,
+   "p1": [],
+   "p2": [
+    "oracle"
+   ],
+   "runs": 53,
+   "warnings": {},
+   "code": "def S4_account(x, y, shock, par):\n    cost, failures, cycles = (0.0, 0, 0)\n    for e in range(len(x)):\n        end, hidden = (len(x[e]), 0)\n        for t in range(len(x[e])):\n            if shock[e] == t:\n                cost += par['cc']\n                failures += 1\n                end = t + 1\n                break\n            if x[e][t] >= par['L']:\n                hidden = 1\n                cost += par['cd']\n            if (t + 1) % par['tau'] == 0:\n                cost += par['ci']\n                if hidden > 0:\n                    cost += par['cc']\n                    failures += 1\n                    end = t + 1\n                    break\n                if y[e][t] >= par['M']:\n                    cost += par['cp']\n                    end = t + 0\n                    break\n        cycles += end\n    return (cost, failures, cycles)"
+  },
+  {
+   "id": "S4-M061",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_control(scores, eligible, rng, par):\n    pass\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M062",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    pass\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M063",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    pass\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M064",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "condition_negated",
+   "site": [
+    6,
+    "condition_negated",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M065",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    pass\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M066",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "relational_edge",
+   "site": [
+    18,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed > par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M067",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "relational_negated",
+   "site": [
+    18,
+    "relational_negated",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed < par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M068",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "assignment_removed",
+   "site": [
+    20,
+    "assignment_removed",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        pass\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M069",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "relational_edge",
+   "site": [
+    26,
+    "relational_edge",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "not_eligible"
+   ],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) >= 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M070",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "relational_negated",
+   "site": [
+    26,
+    "relational_negated",
+    0
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) <= 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M071",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "relational_edge",
+   "site": [
+    38,
+    "relational_edge",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed > mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M072",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "relational_negated",
+   "site": [
+    38,
+    "relational_negated",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 0)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed < mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M073",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "constant",
+   "site": [
+    49,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > 1)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M074",
+   "system": "S4",
+   "stage": "control",
+   "function": "S4_control",
+   "operator": "constant",
+   "site": [
+    49,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "not_eligible"
+   ],
+   "p2": [],
+   "runs": 80,
+   "warnings": {},
+   "code": "def S4_control(scores, eligible, rng, par):\n    pos = np.flatnonzero(np.asarray(eligible) > -1)\n    mixed = np.asarray(scores, float)[pos][rng.permutation(len(pos))]\n    keep = mixed >= par['cut']\n    if not keep.any():\n        keep = mixed >= mixed.max()\n    first = int(np.argmax(keep))\n    return (int(pos[first]), int(pos[int(np.argmax(mixed))]))"
+  },
+  {
+   "id": "S4-M075",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_accept(y, p, par):\n    pass\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M076",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "UnboundLocalError",
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    pass\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M077",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    pass\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M078",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    pass\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M079",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    15,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 64,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 1\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M080",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    15,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 68,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = -1\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M081",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    18,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        pass\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M082",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    19,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "TypeError",
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s -= d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M083",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    19,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 191,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        pass\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M084",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    20,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b -= d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M085",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    20,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 126,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        pass\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M086",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    22,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        pass\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M087",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    23,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "ZeroDivisionError",
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        pass\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M088",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    25,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 112,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 * (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M089",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    27,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 185,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) * (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M090",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    36,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 1.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M091",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    36,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 0,
+   "p1": [
+    "raised_TypeError"
+   ],
+   "p2": [
+    "raised_TypeError"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), -1.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M092",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    36,
+    "constant",
+    2
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 1, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M093",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    37,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 11,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 1.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M094",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    37,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 16,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, -1.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M095",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    37,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 11,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 1, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M096",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    46,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 189,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] + y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M097",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    49,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 154,
+   "p1": [
+    "boundary_outside",
+    "raised_ZeroDivisionError"
+   ],
+   "p2": [
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d / d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M098",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_negated",
+   "site": [
+    53,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) == (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M099",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    54,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss -= 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M100",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "assignment_removed",
+   "site": [
+    54,
+    "assignment_removed",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            pass\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M101",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    62,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 9,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi + lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M102",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    66,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 10,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi + lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M103",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_edge",
+   "site": [
+    67,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel < par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M104",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_negated",
+   "site": [
+    67,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel > par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M105",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_edge",
+   "site": [
+    68,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias < par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M106",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_negated",
+   "site": [
+    68,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias > par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M107",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_edge",
+   "site": [
+    69,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "boundary_equal"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n < par['g_miss'])"
+  },
+  {
+   "id": "S4-M108",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_negated",
+   "site": [
+    69,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside",
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n > par['g_miss'])"
+  },
+  {
+   "id": "S4-M109",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    79,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[1], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M110",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    79,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[-1], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M111",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    82,
+    "constant",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[1])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M112",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    82,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[-1])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M113",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_edge",
+   "site": [
+    96,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] > par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M114",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_negated",
+   "site": [
+    96,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] < par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M115",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_edge",
+   "site": [
+    98,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] > par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M116",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "relational_negated",
+   "site": [
+    98,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] < par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M117",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    101,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 118,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 2\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M118",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    101,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 0\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M119",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    110,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 112,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s * n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M120",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    112,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 40,
+   "p1": [
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 1.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M121",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    112,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 196,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [
+    "raised_ZeroDivisionError"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** -0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M122",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "constant",
+   "site": [
+    112,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 154,
+   "p1": [
+    "boundary_outside"
+   ],
+   "p2": [
+    "perfect_rejected"
+   ],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M123",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    117,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 185,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b * n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss / n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M124",
+   "system": "S4",
+   "stage": "accept",
+   "function": "S4_accept",
+   "operator": "arithmetic",
+   "site": [
+    127,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 161,
+   "p1": [
+    "boundary_equal",
+    "boundary_inside"
+   ],
+   "p2": [],
+   "runs": 20,
+   "warnings": {},
+   "code": "def S4_accept(y, p, par):\n    n, s, b, lo, hi = (len(y), 0.0, 0.0, y[0], y[0])\n    miss = 0\n    for i in range(n):\n        d = p[i] - y[i]\n        s += d * d\n        b += d\n        if (p[i] >= par['M']) != (y[i] >= par['M']):\n            miss += 1\n        lo = min(lo, y[i])\n        hi = max(hi, y[i])\n    rel = (s / n) ** 0.5 / (hi - lo)\n    bias = abs(b / n) / (hi - lo)\n    return (rel <= par['g_rel'], bias <= par['g_bias'], miss * n <= par['g_miss'])"
+  },
+  {
+   "id": "S4-M125",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    3,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    pass\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M126",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    4,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    pass\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M127",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    5,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    pass\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M128",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    6,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    pass\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M129",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    7,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    pass\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M130",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    8,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    pass\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M131",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    9,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    pass\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M132",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    10,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    pass\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M133",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    11,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    pass\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M134",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    12,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    pass\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M135",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "assignment_removed",
+   "site": [
+    13,
+    "assignment_removed",
+    0
+   ],
+   "status": "crash",
+   "error": "NameError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    pass\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M136",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    25,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() * n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M137",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    29,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) * (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M138",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    33,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 70,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) * n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M139",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    57,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() * (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M140",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    61,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 - 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M141",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    72,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 31,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) * (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M142",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    75,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 33,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) * (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M143",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    78,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) + 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M144",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    87,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 1]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M145",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    87,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, -1]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M146",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    97,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n + 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M147",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    100,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd * n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M148",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    102,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1.000000000001)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M149",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    102,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + -0.999999999999)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M150",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    102,
+    "constant",
+    2
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 0)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M151",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    105,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 2,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(1, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M152",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    105,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 4,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(-1, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M153",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    115,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n + 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M154",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    120,
+    "arithmetic",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 - 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M155",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    124,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 2]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M156",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    124,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 0]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M157",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "relational_edge",
+   "site": [
+    126,
+    "relational_edge",
+    0
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [
+    "a_a_rejected"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 >= crit),)"
+  },
+  {
+   "id": "S4-M158",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "relational_negated",
+   "site": [
+    126,
+    "relational_negated",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 200,
+   "p1": [
+    "a_a_rejected",
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 <= crit),)"
+  },
+  {
+   "id": "S4-M159",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    135,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 2))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M160",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    135,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 0))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M161",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    149,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "AxisError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=2) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M162",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    149,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=0) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M163",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    155,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 2))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M164",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    155,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 0))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M165",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    158,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m + mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M166",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    159,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 31,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s * n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M167",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    161,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 33,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1.000000000001))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M168",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    161,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 33,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + -0.999999999999))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M169",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    161,
+    "constant",
+    2
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 0))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M170",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    176,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 31,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 1.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M171",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    176,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** -0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M172",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    176,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 135,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M173",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    185,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "AxisError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=2) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M174",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    185,
+    "constant",
+    1
+   ],
+   "status": "crash",
+   "error": "ValueError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=0) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M175",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    197,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 33,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) / (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M176",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    200,
+    "arithmetic",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 16,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x + mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M177",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    202,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 65,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 3).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M178",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    202,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 101,
+   "p1": [
+    "known_effect",
+    "known_null"
+   ],
+   "p2": [
+    "resolution",
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 1).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M179",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    202,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 0).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M180",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    205,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 3,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z + m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M181",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    207,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 166,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 3).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M182",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    207,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 1).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M183",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    207,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 30,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 0).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M184",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    214,
+    "constant",
+    0
+   ],
+   "status": "relevant",
+   "changed_studies": 167,
+   "p1": [
+    "known_effect"
+   ],
+   "p2": [
+    "resolution"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 1.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M185",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    214,
+    "constant",
+    1
+   ],
+   "status": "relevant",
+   "changed_studies": 31,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** -0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M186",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    214,
+    "constant",
+    2
+   ],
+   "status": "relevant",
+   "changed_studies": 26,
+   "p1": [
+    "known_null"
+   ],
+   "p2": [
+    "size"
+   ],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M187",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    217,
+    "arithmetic",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 + par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M188",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "arithmetic",
+   "site": [
+    219,
+    "arithmetic",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] - 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M189",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    228,
+    "constant",
+    0
+   ],
+   "status": "crash",
+   "error": "IndexError",
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((2 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M190",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    228,
+    "constant",
+    1
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((0 - par['alpha']) * (par['B'] + 1))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M191",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    233,
+    "constant",
+    0
+   ],
+   "status": "irrelevant",
+   "changed_studies": 1,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 2))) - 1]\n    return (bool(t0 > crit),)"
+  },
+  {
+   "id": "S4-M192",
+   "system": "S4",
+   "stage": "infer",
+   "function": "S4_infer",
+   "operator": "constant",
+   "site": [
+    233,
+    "constant",
+    1
+   ],
+   "status": "unresolved",
+   "changed_studies": 0,
+   "p1": [],
+   "p2": [],
+   "runs": 400,
+   "warnings": {},
+   "code": "def S4_infer(D, seed, par):\n    rng = np.random.default_rng(seed)\n    x = D[:, 0]\n    n = len(x)\n    mean = x.sum() / n\n    sd = np.sqrt(((x - mean) ** 2).sum() / (n - 1))\n    t0 = abs(mean) / (sd / n ** 0.5 + 1e-12)\n    z = x[rng.integers(0, n, (par['B'], n))]\n    m = z.sum(axis=1) / n\n    s = np.sqrt(((z - m[:, None]) ** 2).sum(axis=1) / (n - 1))\n    draws = np.sort(np.abs(m - mean) / (s / n ** 0.5 + 1e-12))\n    crit = draws[int(np.ceil((1 - par['alpha']) * (par['B'] + 0))) - 1]\n    return (bool(t0 > crit),)"
+  }
+ ]
+}

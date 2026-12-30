@@ -1,0 +1,323 @@
+{
+  "bootstrap_blocks": 100,
+  "checks": {
+    "A": {
+      "action": {
+        "10": {
+          "adjusted_top1": 0.9821428571428571,
+          "mean_r2": 0.8404676790026503
+        },
+        "20": {
+          "adjusted_top1": 0.9536082474226805,
+          "mean_r2": 0.7430242804483221
+        }
+      },
+      "counter": {
+        "10": {
+          "adjusted_top1": 0.9821428571428571,
+          "spearman": 0.8625833024919771
+        },
+        "20": {
+          "adjusted_top1": 0.9536082474226805,
+          "spearman": 0.9223205080756887
+        }
+      },
+      "opportunity_scale": 28.494021728008036,
+      "primary_additivity": {
+        "10": 4.945377440890297e-12,
+        "20": 5.201172825763933e-12
+      },
+      "risk": {
+        "noop_successor_10": {
+          "nrmse": 0.05051113371005573,
+          "r2": 0.8929666276258721
+        },
+        "noop_successor_20": {
+          "nrmse": 0.04036716401885973,
+          "r2": 0.9394016061955777
+        },
+        "observed_10": {
+          "nrmse": 0.05515100812391887,
+          "r2": 0.8723996435228323
+        },
+        "observed_20": {
+          "nrmse": 0.04046287293139851,
+          "r2": 0.9391139128652747
+        },
+        "repair_successor_10": {
+          "nrmse": 0.037029414155184605,
+          "r2": 0.9303874057160357
+        },
+        "repair_successor_20": {
+          "nrmse": 0.02076488828451677,
+          "r2": 0.9590705562311954
+        }
+      }
+    },
+    "B": {
+      "action": {
+        "10": {
+          "adjusted_top1": 0.9818840579710146,
+          "mean_r2": 0.6766065954713403
+        },
+        "20": {
+          "adjusted_top1": 0.9008498583569405,
+          "mean_r2": 0.5393821145440065
+        }
+      },
+      "counter": {
+        "10": {
+          "adjusted_top1": 0.9456521739130436,
+          "spearman": 0.7819136783391918
+        },
+        "20": {
+          "adjusted_top1": 0.9150141643059491,
+          "spearman": 0.8551909341251996
+        }
+      },
+      "opportunity_scale": 122.3648020580353,
+      "primary_additivity": {
+        "10": 6.707523425575346e-12,
+        "20": 4.291678123991005e-12
+      },
+      "risk": {
+        "noop_successor_10": {
+          "nrmse": 0.07405567042746554,
+          "r2": 0.6727327070580218
+        },
+        "noop_successor_20": {
+          "nrmse": 0.09325325086976533,
+          "r2": 0.6364346991817962
+        },
+        "observed_10": {
+          "nrmse": 0.0742243424435227,
+          "r2": 0.6712402164078832
+        },
+        "observed_20": {
+          "nrmse": 0.09400993711779873,
+          "r2": 0.630510594561991
+        },
+        "repair_successor_10": {
+          "nrmse": 0.0566191880333952,
+          "r2": 0.7209276789422354
+        },
+        "repair_successor_20": {
+          "nrmse": 0.07271191439145352,
+          "r2": 0.6995763799308696
+        }
+      }
+    },
+    "C": {
+      "action": {
+        "10": {
+          "adjusted_top1": 0.9800796812749005,
+          "mean_r2": 0.5790259145145978
+        },
+        "20": {
+          "adjusted_top1": 0.8997134670487108,
+          "mean_r2": 0.45456857258324623
+        }
+      },
+      "counter": {
+        "10": {
+          "adjusted_top1": 0.9601593625498009,
+          "spearman": 0.7865592052618005
+        },
+        "20": {
+          "adjusted_top1": 0.8137535816618914,
+          "spearman": 0.8415249215590126
+        }
+      },
+      "opportunity_scale": 6.888541151933761,
+      "primary_additivity": {
+        "10": 4.050093593832571e-13,
+        "20": 7.318590178329032e-13
+      },
+      "risk": {
+        "noop_successor_10": {
+          "nrmse": 0.0802045942875833,
+          "r2": 0.6299756015607774
+        },
+        "noop_successor_20": {
+          "nrmse": 0.08638455024616756,
+          "r2": 0.6211112186706336
+        },
+        "observed_10": {
+          "nrmse": 0.08078562005790867,
+          "r2": 0.6245950506825874
+        },
+        "observed_20": {
+          "nrmse": 0.08648936029591688,
+          "r2": 0.6201912522478337
+        },
+        "repair_successor_10": {
+          "nrmse": 0.044921678262162576,
+          "r2": 0.7617790490330774
+        },
+        "repair_successor_20": {
+          "nrmse": 0.062169123887552705,
+          "r2": 0.6965546921896266
+        }
+      }
+    },
+    "D": {
+      "action": {
+        "10": {
+          "adjusted_top1": 0.738805970149254,
+          "mean_r2": 0.6206579270849298
+        },
+        "20": {
+          "adjusted_top1": 0.8450704225352115,
+          "mean_r2": 0.6288201508602029
+        }
+      },
+      "counter": {
+        "10": {
+          "adjusted_top1": 0.5708955223880603,
+          "spearman": 0.5763315690579948
+        },
+        "20": {
+          "adjusted_top1": 0.7323943661971837,
+          "spearman": 0.7940335881526789
+        }
+      },
+      "opportunity_scale": 102.60358221080425,
+      "primary_additivity": {
+        "10": 1.4551915228366852e-11,
+        "20": 1.8417267710901797e-11
+      },
+      "risk": {
+        "noop_successor_10": {
+          "nrmse": 0.016143916717519816,
+          "r2": 0.9878841545280888
+        },
+        "noop_successor_20": {
+          "nrmse": 0.0549208017240497,
+          "r2": 0.8967380907455867
+        },
+        "observed_10": {
+          "nrmse": 0.016444820863619678,
+          "r2": 0.9874282943900966
+        },
+        "observed_20": {
+          "nrmse": 0.0566569354974076,
+          "r2": 0.8901063559671679
+        },
+        "repair_successor_10": {
+          "nrmse": 0.016790064690127365,
+          "r2": 0.9759145685707357
+        },
+        "repair_successor_20": {
+          "nrmse": 0.04339047334109651,
+          "r2": 0.8720572354241956
+        }
+      }
+    }
+  },
+  "critical": 130.80003522060863,
+  "evaluation_instantiated": false,
+  "failures": [
+    "RISK_FIDELITY_FAIL:A:observed_10",
+    "RISK_FIDELITY_FAIL:A:noop_successor_10",
+    "ACTION_FIDELITY_FAIL:A:20",
+    "RISK_FIDELITY_FAIL:B:observed_10",
+    "RISK_FIDELITY_FAIL:B:noop_successor_10",
+    "RISK_FIDELITY_FAIL:B:repair_successor_10",
+    "ACTION_FIDELITY_FAIL:B:10",
+    "RISK_FIDELITY_FAIL:B:observed_20",
+    "RISK_FIDELITY_FAIL:B:noop_successor_20",
+    "RISK_FIDELITY_FAIL:B:repair_successor_20",
+    "ACTION_FIDELITY_FAIL:B:20",
+    "RISK_FIDELITY_FAIL:C:observed_10",
+    "RISK_FIDELITY_FAIL:C:noop_successor_10",
+    "RISK_FIDELITY_FAIL:C:repair_successor_10",
+    "ACTION_FIDELITY_FAIL:C:10",
+    "RISK_FIDELITY_FAIL:C:observed_20",
+    "RISK_FIDELITY_FAIL:C:noop_successor_20",
+    "RISK_FIDELITY_FAIL:C:repair_successor_20",
+    "ACTION_FIDELITY_FAIL:C:20",
+    "ACTION_FIDELITY_FAIL:D:10",
+    "COUNTERFACTUAL_FIDELITY_FAIL:D:10",
+    "RISK_FIDELITY_FAIL:D:observed_20",
+    "RISK_FIDELITY_FAIL:D:noop_successor_20",
+    "RISK_FIDELITY_FAIL:D:repair_successor_20",
+    "ACTION_FIDELITY_FAIL:D:20",
+    "MDE_UNDERPOWERED_STOP:NO_LADDER_N"
+  ],
+  "ladder": {
+    "1200": {
+      "half_widths": {
+        "A:action": 2.6111176422710853,
+        "A:counter": 2.5951713639232703,
+        "A:risk": 8.86147130316349,
+        "B:action": 2.81360282199247,
+        "B:counter": 306.5650383697084,
+        "B:risk": 21.302481884429188,
+        "C:action": 2.088575553887991,
+        "C:counter": 0.45236857981648504,
+        "C:risk": 1.6192717677661437,
+        "D:action": 301.06206599428873,
+        "D:counter": 275.89478940256294,
+        "D:risk": 511.5857504889962
+      },
+      "pass": false
+    },
+    "1600": {
+      "half_widths": {
+        "A:action": 2.261294210476488,
+        "A:counter": 2.2474843283314625,
+        "A:risk": 7.674259263446379,
+        "B:action": 2.436651520005065,
+        "B:counter": 265.49311114031866,
+        "B:risk": 18.44849047557348,
+        "C:action": 1.8087594873901551,
+        "C:counter": 0.39176268199496456,
+        "C:risk": 1.4023304865164166,
+        "D:action": 260.7273972668812,
+        "D:counter": 238.93189639437725,
+        "D:risk": 443.0462561375981
+      },
+      "pass": false
+    },
+    "400": {
+      "half_widths": {
+        "A:action": 4.522588420952976,
+        "A:counter": 4.494968656662925,
+        "A:risk": 15.348518526892757,
+        "B:action": 4.87330304001013,
+        "B:counter": 530.9862222806373,
+        "B:risk": 36.89698095114696,
+        "C:action": 3.6175189747803103,
+        "C:counter": 0.7835253639899291,
+        "C:risk": 2.804660973032833,
+        "D:action": 521.4547945337624,
+        "D:counter": 477.8637927887545,
+        "D:risk": 886.0925122751962
+      },
+      "pass": false
+    },
+    "800": {
+      "half_widths": {
+        "A:action": 3.19795294097161,
+        "A:counter": 3.1784228183473404,
+        "A:risk": 10.853041531533227,
+        "B:action": 3.44594562636818,
+        "B:counter": 375.4639584912661,
+        "B:risk": 26.09010543586688,
+        "C:action": 2.5579721981381645,
+        "C:counter": 0.5540360981089368,
+        "C:risk": 1.983194792960777,
+        "D:action": 368.72422129706126,
+        "D:counter": 337.9007283644515,
+        "D:risk": 626.5620241884153
+      },
+      "pass": false
+    }
+  },
+  "raw_batches": 84,
+  "runner_false_flags_removed": [
+    "interventional SHAP approximation error is not the primary tree-path additivity gate"
+  ],
+  "selected_n": null,
+  "status": "CAL1_FAIL_RECONSTRUCTED"
+}

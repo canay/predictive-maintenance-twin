@@ -1,0 +1,20 @@
+{
+ "frozen_at": "2026-12-29T03:03:51+0300",
+ "files": {
+  "SPEC.md": "b18158111637c96bd69df283aee6278b98c5e05e0434206734d00a039226f83e",
+  "systems.py": "14e0bb185f173112936ac65de2b715924631eff52e337ed7e1a1940dc7cea637",
+  "checks.py": "6b44db4a15a348515814c91bae49ce86d4c05d4532960758b669b11923fd9d96",
+  "set_d.py": "49daaaf5fbd2cab449353ce2fcd4a2b275fbb50fe59e7d6233ea11d4903fd268",
+  "inject.py": "2b63461bb9a0ce0be06b6dc83fe13e637a059f5e8fc8cd84ffb57043820cd710",
+  "test_inject.py": "860d894e8bfbfbcf33f00f38e60a0e8f029e5378b4668493c1f200ee24d35e28"
+ },
+ "files_as_run": {
+  "SPEC.md": "9962c0cd1b9034c95b0a384b7c11124b44e68197a40bd71ee5a3ea98329808e9",
+  "systems.py": "14e0bb185f173112936ac65de2b715924631eff52e337ed7e1a1940dc7cea637",
+  "checks.py": "6b44db4a15a348515814c91bae49ce86d4c05d4532960758b669b11923fd9d96",
+  "set_d.py": "49daaaf5fbd2cab449353ce2fcd4a2b275fbb50fe59e7d6233ea11d4903fd268",
+  "inject.py": "7b0aaa321e0d8f764a517014a09384a4e9acccb574a9006e123efe1857479f83",
+  "test_inject.py": "860d894e8bfbfbcf33f00f38e60a0e8f029e5378b4668493c1f200ee24d35e28"
+ },
+ "note": "files: digests of the copies in this repository; files_as_run: digests of the files as they were run. They differ where folder names or headers changed."
+}

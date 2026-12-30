@@ -1,0 +1,31 @@
+{
+ "written_at": "2026-12-29 14:30+03:00",
+ "run_id": "f08-registry-41",
+ "protocol": "MD/02_design/RESS_R1_PROTOCOL_AMENDMENT_1.md",
+ "protocol_sha256": "2a50208d032ec138ffd9b01da85cd51775767949bc640dd7c85552bfb6af00ac",
+ "host": "desktop computer, Windows 11, x86_64, no GPU used",
+ "files": {
+  "freeze.json": "b24a3607017d90c4151f8bb32e46fcbe75cabfdf3e45a16a479786d693c4d547",
+  "logs/agree.log": "8585b7a6513d97a5e800cef8c6c6dd95492f029eaf47f4d88d4f06a7243dd261",
+  "logs/run.log": "5350d3c8ad9a251ffef9762129b7dd8d5cf51cef7301b7b2b3ad01831abf33e4",
+  "logs/v2_first.log": "a227f135e13264d0c5f48ee692f395f233059fc7e1b57123ec60fb18e94bba46",
+  "logs/v2_graded.log": "26003498146d702cbab98d7c5bb1861b9c55ead763f5dbf8e926acc356d55e4c",
+  "logs/v2_s8a.log": "3d11953d55bf8c62c89bac1b0d9d328d7bca4d2e34822d45c0732ae45be7504f",
+  "logs/v2_s8b.log": "08df1cf658f476fb959887336057830843ecdff633c733ef922bcc3fc9c4cb10",
+  "logs/v2_summary.log": "a65e1e019361b8eb9619fca442fcdfeca2a3e3c0337aee7c5263a38f469e54bc",
+  "results/agreement.json": "cfbca27147885e98ea689869323abb6bc0faadf58880f306d8da187a08fe0df4",
+  "results/faults_S6_0of1.json": "3f049c4fac3bb612063aa9b69184d2839fada00ad99449622ee84400ac7f4647",
+  "results/faults_S7_0of1.json": "666aec955ac90bd146ce3a9e7226e4191ad6f99108ee6045f975eafc1e44610b",
+  "results/faults_S8_0of2.json": "186cd3308ccaa1c1c024cfd411c87c8b8d158a1e39b68af5a1684b12b62ec358",
+  "results/faults_S8_1of2.json": "ae738cbf4895ae3f4b2e6e64314cb44909bbb175c2d3ef4d71547271e6315184",
+  "results/first_random_cases.json": "21691b3e48c0a351c4e17a2a34e1f02e7c7893d66a5ec763cd0413113db2e231",
+  "results/graded.json": "1d0db4993b3b36eba29bb9e6d54a0275e9cb5f899f47342a748e5c750734436a",
+  "results/summary.json": "79578e42c1dd7904766fe630500ab7c064b3766aa1e8a6a51b5023279dcdac69",
+  "results/valid.json": "c4e6a3237a22f3b7bcddb8af6e8f533021ed5f6779580bde571aa3395e93959e",
+  "SPEC.md": "c7b2e844638ffaf08291d5919711fe704db12beab764b1f7cc43c2437be26ee7",
+  "src/checks2.py": "66b2b39709e3651b6c76b50659dc8ddd7def4cc968251fd8a49a64c4e9125271",
+  "src/evaluators.py": "fd26db8b5bf9ce809eabce648833eaee6f04eb456eaa710580bb4e21821b6357",
+  "src/inject2.py": "9f4a98551c3b94913ce193a07e950f77b6f5bd2eba56cd32b44074cc58fd5ba4",
+  "src/systems2.py": "d3c388cd34289b2c250b31f04a60090422b619d6ed402536a6d6a9424ba271ef"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "edges": [
+  0,
+  50,
+  100,
+  150,
+  200,
+  null
+ ],
+ "ai4i": [
+  {
+   "rows": 2349,
+   "TWF": 0,
+   "OSF": 0,
+   "HDF": 26,
+   "PWF": 24,
+   "RNF": 4
+  },
+  {
+   "rows": 2271,
+   "TWF": 0,
+   "OSF": 0,
+   "HDF": 28,
+   "PWF": 23,
+   "RNF": 3
+  },
+  {
+   "rows": 2290,
+   "TWF": 0,
+   "OSF": 0,
+   "HDF": 27,
+   "PWF": 24,
+   "RNF": 3
+  },
+  {
+   "rows": 2289,
+   "TWF": 1,
+   "OSF": 28,
+   "HDF": 23,
+   "PWF": 16,
+   "RNF": 7
+  },
+  {
+   "rows": 801,
+   "TWF": 45,
+   "OSF": 70,
+   "HDF": 11,
+   "PWF": 8,
+   "RNF": 2
+  }
+ ],
+ "simulated": [
+  {
+   "cycles": 97410,
+   "TWF": 0,
+   "OSF": 0,
+   "HDF": 1106,
+   "PWF": 911,
+   "RNF": 110
+  },
+  {
+   "cycles": 63848,
+   "TWF": 0,
+   "OSF": 0,
+   "HDF": 709,
+   "PWF": 576,
+   "RNF": 69
+  },
+  {
+   "cycles": 39149,
+   "TWF": 0,
+   "OSF": 1,
+   "HDF": 495,
+   "PWF": 364,
+   "RNF": 55
+  },
+  {
+   "cycles": 24407,
+   "TWF": 0,
+   "OSF": 205,
+   "HDF": 258,
+   "PWF": 161,
+   "RNF": 21
+  },
+  {
+   "cycles": 5842,
+   "TWF": 592,
+   "OSF": 317,
+   "HDF": 30,
+   "PWF": 17,
+   "RNF": 3
+  }
+ ],
+ "episodes": 6000,
+ "share_wear_related": {
+  "ai4i_mode_labels": 0.38605898123324395,
+  "simulated_first_failure": 0.18583333333333332,
+  "implied_by_ai4i_row_frequencies_with_first_failure_stopping": 0.14884325360460995
+ },
+ "ai4i_labels": {
+  "TWF": 46,
+  "OSF": 98,
+  "HDF": 115,
+  "PWF": 95,
+  "RNF": 19
+ },
+ "simulated_first_failures": {
+  "TWF": 592,
+  "OSF": 523,
+  "HDF": 2598,
+  "PWF": 2029,
+  "RNF": 258
+ },
+ "implied_shares": {
+  "TWF": 0.06403285871473618,
+  "OSF": 0.0848103948898738,
+  "HDF": 0.42743679404135293,
+  "PWF": 0.3530999602950308,
+  "RNF": 0.07061999205900625
+ },
+ "unaffected_hazard_per_cycle_ai4i": 0.0229,
+ "b4_rate_ratios": {
+  "HDF": 0.9794370988756455,
+  "OSF": 0.23137202994405306,
+  "PWF": 0.9259631111630352,
+  "RNF": 0.5887099129622058,
+  "TWF": 0.5579549293056025
+ },
+ "b4_window": [
+  0.2,
+  5.0
+ ],
+ "rows_with_wear_above_200": 762,
+ "ai4i_wear_mean": 107.951
+}

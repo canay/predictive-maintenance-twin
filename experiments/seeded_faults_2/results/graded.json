@@ -1,0 +1,394 @@
+{
+ "rows": [
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 0.0,
+   "first_version": 0.0,
+   "improved": 0.0,
+   "effect_lost": -0.005009588766627493
+  },
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 0.05,
+   "first_version": 0.0,
+   "improved": 0.82,
+   "effect_lost": 0.05333012150888339
+  },
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 0.1,
+   "first_version": 0.015,
+   "improved": 1.0,
+   "effect_lost": 0.09965839146201239
+  },
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 0.2,
+   "first_version": 0.26,
+   "improved": 1.0,
+   "effect_lost": 0.18467305414424118
+  },
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 0.3,
+   "first_version": 0.775,
+   "improved": 1.0,
+   "effect_lost": 0.3092110305889413
+  },
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 0.5,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.5207984767418481
+  },
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 0.75,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.7917704031154087
+  },
+  {
+   "system": "S1",
+   "kind": "share",
+   "level": 1.0,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 1.0
+  },
+  {
+   "system": "S1",
+   "kind": "block",
+   "level": 2,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.4893347419889893
+  },
+  {
+   "system": "S1",
+   "kind": "block",
+   "level": 4,
+   "first_version": 0.42,
+   "improved": 1.0,
+   "effect_lost": 0.23633839973918558
+  },
+  {
+   "system": "S1",
+   "kind": "block",
+   "level": 8,
+   "first_version": 0.005,
+   "improved": 1.0,
+   "effect_lost": 0.11422676372674867
+  },
+  {
+   "system": "S1",
+   "kind": "block",
+   "level": 16,
+   "first_version": 0.0,
+   "improved": 0.925,
+   "effect_lost": 0.07151752723832705
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 0.0,
+   "first_version": 0.0,
+   "improved": 0.0,
+   "effect_lost": -0.01088374368770717
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 0.05,
+   "first_version": 0.0,
+   "improved": 0.84,
+   "effect_lost": 0.06707481491081901
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 0.1,
+   "first_version": 0.0,
+   "improved": 1.0,
+   "effect_lost": 0.11877866885578747
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 0.2,
+   "first_version": 0.255,
+   "improved": 1.0,
+   "effect_lost": 0.21392559967997804
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 0.3,
+   "first_version": 0.755,
+   "improved": 1.0,
+   "effect_lost": 0.32659142031779764
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 0.5,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.541463924522851
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 0.75,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.7942669857839907
+  },
+  {
+   "system": "S2",
+   "kind": "share",
+   "level": 1.0,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 1.0
+  },
+  {
+   "system": "S2",
+   "kind": "block",
+   "level": 2,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.4981938124425288
+  },
+  {
+   "system": "S2",
+   "kind": "block",
+   "level": 4,
+   "first_version": 0.485,
+   "improved": 1.0,
+   "effect_lost": 0.24197146661642766
+  },
+  {
+   "system": "S2",
+   "kind": "block",
+   "level": 8,
+   "first_version": 0.01,
+   "improved": 1.0,
+   "effect_lost": 0.10325449938328035
+  },
+  {
+   "system": "S2",
+   "kind": "block",
+   "level": 16,
+   "first_version": 0.0,
+   "improved": 0.92,
+   "effect_lost": 0.047863383756830524
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 0.0,
+   "first_version": 0.0,
+   "improved": 0.005,
+   "effect_lost": 0.014048866689561956
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 0.05,
+   "first_version": 0.0,
+   "improved": 0.865,
+   "effect_lost": 0.06596371870276263
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 0.1,
+   "first_version": 0.01,
+   "improved": 1.0,
+   "effect_lost": 0.11110138517544421
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 0.2,
+   "first_version": 0.255,
+   "improved": 1.0,
+   "effect_lost": 0.21767204664297501
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 0.3,
+   "first_version": 0.78,
+   "improved": 1.0,
+   "effect_lost": 0.32447913303224873
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 0.5,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.5319527086079958
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 0.75,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.7949682266844076
+  },
+  {
+   "system": "S4",
+   "kind": "share",
+   "level": 1.0,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 1.0
+  },
+  {
+   "system": "S4",
+   "kind": "block",
+   "level": 2,
+   "first_version": 0.995,
+   "improved": 1.0,
+   "effect_lost": 0.47498266371446685
+  },
+  {
+   "system": "S4",
+   "kind": "block",
+   "level": 4,
+   "first_version": 0.485,
+   "improved": 1.0,
+   "effect_lost": 0.20604764542346876
+  },
+  {
+   "system": "S4",
+   "kind": "block",
+   "level": 8,
+   "first_version": 0.02,
+   "improved": 1.0,
+   "effect_lost": 0.08056831370276674
+  },
+  {
+   "system": "S4",
+   "kind": "block",
+   "level": 16,
+   "first_version": 0.0,
+   "improved": 0.93,
+   "effect_lost": 0.054964176926684205
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 0.0,
+   "first_version": 0.0,
+   "improved": 0.0,
+   "effect_lost": -0.029648846375318172
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 0.05,
+   "first_version": 0.0,
+   "improved": 0.84,
+   "effect_lost": 0.036545180980299685
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 0.1,
+   "first_version": 0.005,
+   "improved": 1.0,
+   "effect_lost": 0.08544626209164963
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 0.2,
+   "first_version": 0.27,
+   "improved": 1.0,
+   "effect_lost": 0.20825927520377263
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 0.3,
+   "first_version": 0.78,
+   "improved": 1.0,
+   "effect_lost": 0.29854322158395474
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 0.5,
+   "first_version": 0.995,
+   "improved": 1.0,
+   "effect_lost": 0.5189739926460848
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 0.75,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.7786812489279069
+  },
+  {
+   "system": "S5",
+   "kind": "share",
+   "level": 1.0,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 1.0
+  },
+  {
+   "system": "S5",
+   "kind": "block",
+   "level": 2,
+   "first_version": 1.0,
+   "improved": 1.0,
+   "effect_lost": 0.457845186700368
+  },
+  {
+   "system": "S5",
+   "kind": "block",
+   "level": 4,
+   "first_version": 0.44,
+   "improved": 1.0,
+   "effect_lost": 0.21111116425206278
+  },
+  {
+   "system": "S5",
+   "kind": "block",
+   "level": 8,
+   "first_version": 0.02,
+   "improved": 1.0,
+   "effect_lost": 0.09123716738204057
+  },
+  {
+   "system": "S5",
+   "kind": "block",
+   "level": 16,
+   "first_version": 0.0,
+   "improved": 0.925,
+   "effect_lost": 0.024475619506361013
+  }
+ ],
+ "alarms_improved": {
+  "S1": 0,
+  "S2": 0,
+  "S4": 0,
+  "S5": 0
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "share_of_sum_of_squares": {
+  "A:counter": {
+   "largest": 0.5218614112425668,
+   "two_largest": 0.7493648122389964,
+   "five_largest": 0.9699674931043885,
+   "zero_differences": 86
+  },
+  "A:risk": {
+   "largest": 0.5194312317537488,
+   "two_largest": 0.6746334047006957,
+   "five_largest": 0.9026605897196514,
+   "zero_differences": 86
+  },
+  "A:action": {
+   "largest": 0.5168655753114736,
+   "two_largest": 0.7424961635469269,
+   "five_largest": 0.9716006452864034,
+   "zero_differences": 84
+  },
+  "B:counter": {
+   "largest": 0.9898505384303229,
+   "two_largest": 0.990091406188998,
+   "five_largest": 0.9904037706111978,
+   "zero_differences": 74
+  },
+  "B:risk": {
+   "largest": 0.4617269772933231,
+   "two_largest": 0.6642610913170904,
+   "five_largest": 0.9209408660336649,
+   "zero_differences": 67
+  },
+  "B:action": {
+   "largest": 0.3798949170568392,
+   "two_largest": 0.7229152801462108,
+   "five_largest": 0.9850454409028536,
+   "zero_differences": 77
+  },
+  "C:counter": {
+   "largest": 0.677645283425348,
+   "two_largest": 0.8498599175249133,
+   "five_largest": 0.9403635410635726,
+   "zero_differences": 72
+  },
+  "C:risk": {
+   "largest": 0.7689106791797216,
+   "two_largest": 0.9187222595288409,
+   "five_largest": 0.9904747368530006,
+   "zero_differences": 54
+  },
+  "C:action": {
+   "largest": 0.49028612863179516,
+   "two_largest": 0.7628737597664098,
+   "five_largest": 0.9703271616397335,
+   "zero_differences": 63
+  },
+  "D:counter": {
+   "largest": 0.8282742294876915,
+   "two_largest": 0.9271442035101086,
+   "five_largest": 0.9743464127544534,
+   "zero_differences": 39
+  },
+  "D:risk": {
+   "largest": 0.6479217362232843,
+   "two_largest": 0.867218580246535,
+   "five_largest": 0.9624047307095858,
+   "zero_differences": 37
+  },
+  "D:action": {
+   "largest": 0.6494744229708042,
+   "two_largest": 0.831848907620766,
+   "five_largest": 0.9553383731935362,
+   "zero_differences": 32
+  }
+ },
+ "probability_one_root_absent": 0.3660323412732292
+}

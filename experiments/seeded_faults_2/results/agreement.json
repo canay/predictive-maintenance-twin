@@ -1,0 +1,115 @@
+{
+ "S6_account": {
+  "inputs": 10000,
+  "differences": 0,
+  "first": null
+ },
+ "S6_accept": {
+  "inputs": 10000,
+  "differences": 0,
+  "first": null
+ },
+ "S6_studies": {
+  "significant": 0.8,
+  "positive": 0.26666666666666666,
+  "accepted_by_gate": [
+   0.66,
+   0.58,
+   0.81
+  ],
+  "above_level": null
+ },
+ "S6_account_reference": {
+  "E": [],
+  "E+": [],
+  "C1": [],
+  "C2": [],
+  "runs": 78,
+  "runs_C1": 24
+ },
+ "S6_accept_reference": {
+  "E": [],
+  "E+": [],
+  "C1": [],
+  "C2": [],
+  "runs": 110,
+  "runs_C1": 20
+ },
+ "S7_account": {
+  "inputs": 10000,
+  "differences": 0,
+  "first": null
+ },
+ "S7_accept": {
+  "inputs": 10000,
+  "differences": 0,
+  "first": null
+ },
+ "S7_studies": {
+  "significant": 0.8166666666666667,
+  "positive": 0.7666666666666667,
+  "accepted_by_gate": [
+   0.6,
+   0.66,
+   0.57
+  ],
+  "above_level": null
+ },
+ "S7_account_reference": {
+  "E": [],
+  "E+": [],
+  "C1": [],
+  "C2": [],
+  "runs": 76,
+  "runs_C1": 24
+ },
+ "S7_accept_reference": {
+  "E": [],
+  "E+": [],
+  "C1": [],
+  "C2": [],
+  "runs": 110,
+  "runs_C1": 20
+ },
+ "S8_account": {
+  "inputs": 10000,
+  "differences": 0,
+  "first": null
+ },
+ "S8_accept": {
+  "inputs": 10000,
+  "differences": 0,
+  "first": null
+ },
+ "S8_predict": {
+  "inputs": 10000,
+  "differences": 0,
+  "first": null
+ },
+ "S8_studies": {
+  "significant": 0.9,
+  "positive": 0.7833333333333333,
+  "accepted_by_gate": [
+   0.48,
+   0.46,
+   0.73
+  ],
+  "above_level": 0.59
+ },
+ "S8_account_reference": {
+  "E": [],
+  "E+": [],
+  "C1": [],
+  "C2": [],
+  "runs": 124,
+  "runs_C1": 48
+ },
+ "S8_accept_reference": {
+  "E": [],
+  "E+": [],
+  "C1": [],
+  "C2": [],
+  "runs": 180,
+  "runs_C1": 40
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "scenario": 0,
+ "replicate": 173,
+ "q": 1.0,
+ "rul_rmse": 6.949171557712174,
+ "rul_mae": 5.287211504423416,
+ "wear_mean_ev": 73.85590407153987,
+ "wear_ks_ai4i": 0.24135673734841812,
+ "cycles_ev": 14761,
+ "mode_counts_ev": [
+  41,
+  34,
+  175,
+  129,
+  21
+ ],
+ "mode_counts_val": [
+  29,
+  27,
+  127,
+  106,
+  11
+ ],
+ "perm_disagreement_same_setting": [
+  0.2025,
+  0.2025,
+  0.2025,
+  0.1275,
+  0.1275,
+  0.1275,
+  0.1275,
+  0.1275,
+  0.1275,
+  0.1075,
+  0.1075,
+  0.1075
+ ],
+ "candidates_ev": 4096,
+ "distinct": {
+  "ungated": 10,
+  "fine": 61,
+  "gate": [
+   10,
+   16,
+   20,
+   118
+  ],
+  "permuted": [
+   10,
+   10,
+   14,
+   118
+  ],
+  "wear": [
+   10,
+   44,
+   60,
+   82
+  ]
+ },
+ "seconds": {
+  "models": 8.378140400047414,
+  "pools_masks_selection": 14.405944300000556
+ },
+ "input_key": "e403fa7feb5316f32c0b9a650eed4dbf059e6ecf6f9616183f4a8462e31e1d32",
+ "npz_sha256": "76a80cc8dae210a9957932533e84e77baddd7783ef268f2daab009ce1d8f14de"
+}
