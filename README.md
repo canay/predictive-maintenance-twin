@@ -1,7 +1,5 @@
 # Evaluator reliability in explanation-gated predictive maintenance
 
-[![checks](https://github.com/canay/predictive-maintenance-twin/actions/workflows/checks.yml/badge.svg)](https://github.com/canay/predictive-maintenance-twin/actions/workflows/checks.yml)
-
 Programs, plans, and results for the article *Evaluator Reliability in Explanation-Gated Predictive Maintenance: A Case Study of Four Evaluation Errors and Candidate Checks* (Özkan Canay, Sakarya University). The article itself is not part of this repository.
 
 The program that scores a maintenance policy can pass its tests and still be wrong. The article shows this for a rule that decides which failures are charged to a replaced tool. The rule agreed with hand-scored cases and with a second program, yet it counted some failures twice. Machines that run on after every replacement show it at once.
@@ -38,7 +36,7 @@ pip install -r requirements.txt
 python run_checks.py
 ```
 
-Every line of the output starts with `ok` or `FAILED`. The badge above shows the result of the same command on clean Linux and Windows machines after the last change. `python run_checks.py all` also rebuilds the selections of all 300 replicates with a second program (about 30 minutes).
+Every check prints a line that starts with `ok` or `FAILED`. `python run_checks.py all` also rebuilds the selections of all 300 replicates with a second program (about 30 minutes).
 
 ## What is where
 
