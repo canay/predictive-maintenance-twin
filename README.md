@@ -8,11 +8,12 @@ The program that scores a maintenance policy can pass its tests and still be wro
 
 ## Try it in one minute
 
-NumPy is enough.
+NumPy is enough, and only the folder `evaluator/` is downloaded.
 
 ```bash
-git clone --depth 1 https://github.com/canay/predictive-maintenance-twin.git
+git clone --depth 1 --filter=blob:none --sparse https://github.com/canay/predictive-maintenance-twin.git
 cd predictive-maintenance-twin
+git sparse-checkout set evaluator
 python run_checks.py quick
 ```
 
@@ -29,9 +30,10 @@ The first check lets machines run on under five replacement ages and prints the 
 
 The renewal rule agrees with machines that get a new tool after every failure. The mode-aware rule, which the first version of the article had presented as a correction, does not. Both rules are in one short file, `evaluator/accounting.py`.
 
-To recompute the main results, from the scoring of the original experiment to the confirmatory comparison, the running machines, and the seeded faults, and to compare them with the stored result files (Python 3.12, about 5 minutes):
+To recompute the main results, from the scoring of the original experiment to the confirmatory comparison, the running machines, and the seeded faults, and to compare them with the stored result files (Python 3.12, about 5 minutes), fetch the other folders as well (about 160 MB):
 
 ```bash
+git sparse-checkout disable
 pip install -r requirements.txt
 python run_checks.py
 ```
