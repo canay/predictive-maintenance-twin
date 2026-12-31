@@ -1,0 +1,100 @@
+{
+ "replicates": 200,
+ "machines by type": [
+  4858,
+  2367,
+  775
+ ],
+ "saving of the mode-aware choice [%]": {
+  "a type for every tool|new_tool|5": {
+   "mean": -0.19944121698248518,
+   "ci": [
+    -0.3136811208334734,
+    -0.08466474720141165
+   ],
+   "expected by the exact computation": -0.14577692726918112
+  },
+  "a type for every tool|new_tool|10": {
+   "mean": -0.27857208568807135,
+   "ci": [
+    -0.42503167939673075,
+    -0.12797958532325346
+   ],
+   "expected by the exact computation": -0.24914849334014555
+  },
+  "a type for every tool|new_tool|20": {
+   "mean": -0.47263093872639905,
+   "ci": [
+    -0.6218769586911586,
+    -0.33142189842018377
+   ],
+   "expected by the exact computation": -0.46788690925188003
+  },
+  "a type for every tool|tool_stays|5": {
+   "mean": -2.0512976480129765,
+   "ci": [
+    -2.2905521274483833,
+    -1.8198700284985576
+   ]
+  },
+  "a type for every tool|tool_stays|10": {
+   "mean": -2.5825186795382993,
+   "ci": [
+    -2.893533000285853,
+    -2.2846039831061566
+   ]
+  },
+  "a type for every tool|tool_stays|20": {
+   "mean": -3.142015223408514,
+   "ci": [
+    -3.502709830760097,
+    -2.792492816312247
+   ]
+  },
+  "one type per machine|new_tool|5": {
+   "mean": 0.17593168238179133,
+   "ci": [
+    0.0209357624400798,
+    0.34905338790194645
+   ],
+   "expected by the exact computation": 0.21109455093690777
+  },
+  "one type per machine|new_tool|10": {
+   "mean": 0.37979375392620746,
+   "ci": [
+    0.08175807916856788,
+    0.7286019947394811
+   ],
+   "expected by the exact computation": 0.45141242939112924
+  },
+  "one type per machine|new_tool|20": {
+   "mean": 0.43348845342657816,
+   "ci": [
+    0.135649519899557,
+    0.7486157650506947
+   ],
+   "expected by the exact computation": 0.4748663482921578
+  },
+  "one type per machine|tool_stays|5": {
+   "mean": -0.679837687751109,
+   "ci": [
+    -0.9058508326320509,
+    -0.4607733723411152
+   ]
+  },
+  "one type per machine|tool_stays|10": {
+   "mean": -1.0283296622953366,
+   "ci": [
+    -1.36995054046674,
+    -0.6668321284826256
+   ]
+  },
+  "one type per machine|tool_stays|20": {
+   "mean": -1.3449204703308615,
+   "ci": [
+    -1.7355121491877359,
+    -0.9495123067071453
+   ]
+  }
+ }
+}

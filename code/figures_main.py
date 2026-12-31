@@ -31,7 +31,8 @@ def layout():
 
 def fig_rules():
     e, a = read(V2, "exact.json"), read(V2, "audit.json")
-    fig, axes = plt.subplots(1, 3, figsize=(W, 2.75), gridspec_kw={"wspace": 0.38, "width_ratios": [1, 1, 1.02]})
+    fig = plt.figure(figsize=(W, 2.2))
+    axes = B.spaced(fig, [1, 1, 1.02], [0.63, 0.74])
     for ax, kind, letter in ((axes[0], "renewal", "a"), (axes[1], "stays", "b")):
         t = e["10"]["by_wear_limit"]
         g = np.array(sorted(int(x) for x in t))
@@ -57,7 +58,7 @@ def fig_rules():
         y, on = np.minimum(q / (1 - x), 1.0), x < 1 - q
         ax.fill_between(100 * x[on], 0, 100 * y[on], color=color, alpha=shade, lw=0, zorder=1)
         ax.plot(100 * x[on], 100 * y[on], color=color, lw=1.5, zorder=3)
-    for r, at in ((5, (24, 30)), (10, (45, 22.5)), (20, (62, 9.0))):
+    for r, at in ((5, (24, 34)), (10, (45, 26)), (20, (62, 8.5))):
         note(ax, *at, f"{r}", ha="center", va="center", fontsize=7.5)
     ax.set_xlim(0, 100)
     ax.set_ylim(0, 100)
@@ -85,13 +86,16 @@ def fig_primary():
     c, run, pos = read(V2, "confirmatory.json")["cells"], read(V2, "running.json" if (V2 / "running.json").is_file() else "running_partial.json"), layout()
     a = lambda r, f, k: (c[f"{r}|{f}"][k]["percent"], *c[f"{r}|{f}"][k]["ci"])  # noqa: E731
     b = lambda v: (lambda r, f, k: run[v]["contrasts"][f"{r}|{f}"][k][:3])  # noqa: E731
-    fig, axes = plt.subplots(1, 3, figsize=(W, 4.1), sharey=True, gridspec_kw={"wspace": 0.09, "width_ratios": [1, 1, 1.35]})
-    for ax, data, title, lim, letter in ((axes[0], a, "Episodes, renewal rule", (-4.6, 0.7), "a"), (axes[1], b("new_tool"), "Running, new tool", (-4.6, 0.7), "b"), (axes[2], b("tool_stays"), "Running, tool stays", (-10.2, 0.9), "c")):
+    fig = plt.figure(figsize=(W, 4.1))
+    axes = B.spaced(fig, [1, 1, 1.35], [0.37, 0.37])
+    for ax, data, title, lim, letter in ((axes[0], a, "Episodes, renewal rule", (-4.6, 0.7), "a"), (axes[1], b("new_tool"), "Running, new tool", (-4.6, 0.7), "b"), (axes[2], b("tool_stays"), "Running, tool stays", (-12.6, 1.1), "c")):
         forest(ax, data, pos, lim)
+        assert all(lim[0] < v < lim[1] for r, f in pos for k in ("matched", "wear") for v in data(r, f, k)), f"a point of panel ({letter}) lies outside the axis"
+        ax.set_xticks([-4, -2, 0] if letter != "c" else [-12, -8, -4, 0])
         dress(ax, "Control minus gate (%)", None, letter, -0.155)
         note(ax, 0.5, 1.005, title, transform=ax.transAxes, ha="center", va="bottom", fontsize=8.5)
         if letter != "a":
-            ax.tick_params(axis="y", length=0)
+            ax.set_yticks([])
     axes[0].set_yticks(list(pos.values()), [NAME[f] for _, f in pos])
     for r in RATIOS:
         note(axes[2], 1.02, np.mean([pos[(r, f)] for f in FAM]), f"Cost ratio {r}", transform=axes[2].get_yaxis_transform(), rotation=270, ha="left", va="center")
@@ -102,7 +106,7 @@ def fig_primary():
 
 def fig_least():
     d = read(V2, "levels.json")["0"]
-    items = [("wear|1", "Wear gate, 60 candidates", TEAL), ("wear_limit", "Wear limit", TEAL), ("ungated", "Ungated threshold", TEAL), ("wear_limit_by_type", "Wear limit per product type", TEAL), ("age_limit", "Age limit", TEAL),
+    items = [("wear|1", "Wear gate, 60 candidates", TEAL), ("wear_limit", "Wear limit", TEAL), ("ungated", "Ungated policy", TEAL), ("wear_limit_by_type", "Wear limit per product type", TEAL), ("age_limit", "Age limit", TEAL),
              ("gate|3", "Wear reset gate", BLUE), ("gate|0", "Absolute top-2 gate", BLUE), ("gate|1", "Signed top-k gate", BLUE), ("gate|2", "Signed share gate", BLUE)]
     fig, ax = plt.subplots(figsize=(4.9, 2.75))
     y, at = 0.0, []
@@ -130,9 +134,10 @@ def fig_least():
 def fig_mix():
     d, o = read(V2, "levels.json"), read(V2, "outcomes.json")
     share = [100 * o[s]["share"] for s in "012"]
-    fig, axes = plt.subplots(1, 2, figsize=(W * 0.92, 2.7), gridspec_kw={"wspace": 0.52, "width_ratios": [1.05, 1]})
+    fig = plt.figure(figsize=(W, 2.7))
+    axes = B.spaced(fig, [1.05, 1], [0.76])
     ax = axes[0]
-    for key, label, color, marker, dx in (("gate|1", "Signed top-k gate", BLUE, "o", 0), ("gate|0", "Absolute top-2 gate", GRAY, "^", -0.5), ("gate|3", "Wear reset gate", VIOLET, "D", 0.5), ("ungated", "Ungated threshold", INK, "s", 0), ("wear|1", "Wear gate", TEAL, "v", 0)):
+    for key, label, color, marker, dx in (("gate|1", "Signed top-k gate", BLUE, "o", 0), ("gate|0", "Absolute top-2 gate", GRAY, "^", -0.5), ("gate|3", "Wear reset gate", VIOLET, "D", 0.5), ("ungated", "Ungated policy", INK, "s", 0), ("wear|1", "Wear gate", TEAL, "v", 0)):
         v = np.array([d[s]["10"]["policies"][key] for s in "012"])
         x = np.array(share) + dx
         ax.plot(x, v[:, 0], color=color, lw=1.4, marker=marker, ms=4.4, mec="white", mew=0.5, zorder=3, label=label)

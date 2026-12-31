@@ -110,6 +110,9 @@ def panel_a(ax, drop, wide):
     ax.set_ylim(-4.45, 2.15)
     ax.add_patch(Rectangle((-1, 0), 6, 4, fc=SOFT_T, ec="none", zorder=0))
     ax.add_patch(Rectangle((0.5, -9), 2, 12, fc=SOFT_V, ec="none", alpha=0.85, zorder=0.5))
+    for side in "xy":
+        B.declare_clip(ax, side, "colored bands behind the data reach beyond the panel")
+        assert -0.32 < x.min() and x.max() < ax.get_xlim()[1] and all(-4.45 < q < 2.15 for v in steps.values() for q in v)
     ax.axhline(0, color=INK, lw=0.9, zorder=2)
     t = np.linspace(0, 1, 60)
     s = 3 * t ** 2 - 2 * t ** 3
@@ -140,9 +143,9 @@ def panel_a(ax, drop, wide):
 
 def panel_b(ax, drop):
     rng = np.random.default_rng(5)
-    ax.set_xlim(-0.8, 50.5)
+    ax.set_xlim(-0.8, 54)
     ax.set_ylim(-0.62, 5.12)
-    note(ax, 50, 4.78, "mean", fontsize=7.5, color="#5b626d", va="center", ha="right")
+    note(ax, 53.5, 4.78, "mean", fontsize=7.5, color="#5b626d", va="center", ha="right")
     for y, (name, v, color) in zip(range(4, -1, -1), clouds):
         g = np.linspace(max(v.min() - 3, 0.0), v.max() + 3, 300)
         k = gaussian_kde(v, bw_method=0.42)(g)
@@ -153,11 +156,11 @@ def panel_b(ax, drop):
         ax.plot(v + rng.uniform(-0.28, 0.28, len(v)), y - 0.17 + rng.uniform(-0.125, 0.125, len(v)), ls="none", marker="o", ms=1.9, mfc=color, mec="none", alpha=0.55, zorder=3)
         m = float(v.mean())
         ax.plot([m, m], [y - 0.31, y + 0.06 + h[np.argmin(np.abs(g - m))]], color=INK, lw=1.0, zorder=4)
-        note(ax, 50, y + 0.12, f"{m:.1f}", fontsize=8, va="center", ha="right")
+        note(ax, 53.5, y + 0.12, f"{m:.1f}", fontsize=8, va="center", ha="right")
     ax.set_xticks([0, 10, 20, 30, 40])
-    ax.set_yticks(range(4, -1, -1), [c[0] for c in clouds])
-    note(ax, 50, -0.42, "cost ratio 10", fontsize=7.5, color="#5b626d", va="center", ha="right", zorder=5, bbox={"boxstyle": "round,pad=0.08", "fc": "white", "ec": "none"})
-    dress(ax, "Added failures per 400 tools", None, "b", drop)
+    ax.set_yticks(range(4, -1, -1), [c[0].replace(" ", "\n", 1) for c in clouds], linespacing=1.05)
+    note(ax, 53.5, -0.42, "cost ratio 10", fontsize=7.5, color="#5b626d", va="center", ha="right", zorder=5, bbox={"boxstyle": "round,pad=0.08", "fc": "white", "ec": "none"})
+    dress(ax, "Added failures\nper 400 tools", None, "b", drop)
     ax.tick_params(axis="y", length=0)
     ax.spines["left"].set_visible(False)
     ax.grid(axis="x", color="#e3e6ea", lw=0.5)
@@ -169,6 +172,9 @@ def panel_c(ax, drop):
     ax.set_ylim(0.545, 1.06)
     ax.add_patch(Rectangle((0, 0.90), 0.10, 0.2, fc=SOFT_T, ec="none", zorder=0))
     ax.add_patch(Rectangle((0, 0), 0.10, 0.90, fc=SOFT_V, ec="none", zorder=0))
+    assert all(0 < n < 0.112 and 0.545 < r < 1.06 for _, n, r in pops)
+    for side in "xy":
+        B.declare_clip(ax, side, "colored areas and curves of equal r2/v leave the panel; all 24 populations are inside")
     x = np.linspace(0, 0.112, 200)
     for ratio in (10, 40, 60, 100):
         ax.plot(x, 1 - ratio * x ** 2, color=INK, lw=0.7, alpha=0.55, zorder=1.5)
@@ -187,7 +193,7 @@ def panel_c(ax, drop):
     note(ax, 0.0025, 0.556, "17 pass\nthe NRMSE\nlimit only", fontsize=7.5, color="#5a43ad", va="bottom", linespacing=1.12)
     ax.set_xticks([0, 0.05, 0.10], ["0", "0.05", "0.10"])
     ax.set_yticks([0.6, 0.7, 0.8, 0.9, 1.0])
-    dress(ax, "NRMSE of the risk model", "R²", "c", drop)
+    dress(ax, "NRMSE of the\nrisk model", "R²", "c", drop)
     ax.legend(handles=[Line2D([], [], ls="none", marker=m, ms=4.6, mfc="#5b626d", mec="white", mew=0.5, label=c) for c, m in zip("ABCD", ("o", "s", "^", "D"))], prop=B.NOTE, frameon=False,
               loc="lower left", bbox_to_anchor=(-0.045, 0.30), ncol=1, handletextpad=0.02, labelspacing=0.22, borderpad=0.1)
 
@@ -198,6 +204,8 @@ def panel_d(ax, drop, data):
     ax.set_yscale("log")
     ax.set_xlim(1, 6000)
     ax.set_ylim(2e-4, 1.9)
+    for side in "xy":
+        B.declare_clip(ax, side, "maxima above 6,000 come from rounding residues and are labeled as off scale; below 1 and below 0.02% the curves are not drawn")
     share = lambda v: (np.sort(v), 1 - np.arange(len(v)) / len(v))      # noqa: E731
     x, y = share(own)
     keep = np.unique(np.concatenate([np.arange(0, len(x), 200), np.arange(len(x) - 1500, len(x))]))
@@ -212,20 +220,20 @@ def panel_d(ax, drop, data):
     fade(ax, p, TEAL, 0.38, 0.06)
     ax.plot(x2, y2, color=TEAL, lw=1.9, zorder=4)
     ax.axhline(0.05, color=INK, lw=0.8, ls=(0, (4, 2)), zorder=2)
-    note(ax, 5600, 0.056, "5%", fontsize=7.5, ha="right", va="bottom")
+    note(ax, 5600, 0.043, "5%", fontsize=7.5, ha="right", va="top")
     for v, color, text, ha, dx in ((q[0], VIOLET, "130.80", "left", 1.18), (q[1], TEAL, "3.09", "left", 1.22)):
         ax.plot([v, v], [2e-4, 0.05], color=color, lw=0.9, zorder=3)
         ax.plot(v, 0.05, marker="o", ms=6.2, mfc="white", mec=color, mew=1.6, zorder=6)
         note(ax, v * dx, 0.066, text, fontsize=8.5, color=color, ha=ha, va="bottom")
     note(ax, 5600, 0.30, "studentized,\nas run", fontsize=7.5, color="#5a43ad", va="center", ha="right")
-    note(ax, 6.0, 0.0011, "fixed\ndenominators", fontsize=7, color="#0b7566", va="center", ha="left", zorder=5, bbox={"boxstyle": "round,pad=0.10", "fc": "#f3f0fb", "ec": "none"})
+    note(ax, 5.8, 0.0011, "fixed\ndenominators", fontsize=6.7, color="#0b7566", va="center", ha="left", zorder=5, bbox={"boxstyle": "round,pad=0.10", "fc": "#f3f0fb", "ec": "none"})
     residue = float(np.mean(own > 1e6))                                # denominators that are rounding residues give values beyond every scale
     assert int((own > 1e6).sum()) == int((own > 6000).sum()) == 528, residue      # Section S11: 528 resamples with such a denominator
-    note(ax, 5600, residue * 0.80, "rounding\nresidues,\noff scale", fontsize=7, color="#5a43ad", va="top", ha="right")
+    note(ax, 5600, residue * 0.80, "rounding\nresidues,\noff scale", fontsize=6.7, color="#5a43ad", va="top", ha="right")
     ax.set_xticks([1, 10, 100, 1000], ["1", "10", "100", "1000"])
     ax.set_yticks([1, 0.1, 0.01, 0.001], ["100%", "10%", "1%", "0.1%"])
     ax.minorticks_off()
-    dress(ax, "Largest of 12 |t| values", "Resamples above", "d", drop)
+    dress(ax, "Largest of\n12 |t| values", "Resamples above", "d", drop)
 
 
 data = replay()
@@ -239,12 +247,12 @@ if os.environ.get("F08_LAYOUT", "hero") == "grid":
         tag(ax, f"Study {t}", BLUE if t == 1 else "#34495e")
 else:
     fig = plt.figure(figsize=(B.W, 5.75))
-    gs = fig.add_gridspec(2, 3, height_ratios=[1.02, 1], hspace=0.50, wspace=0.46, width_ratios=[1.12, 1, 1])
-    a, b, c, d = fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 1]), fig.add_subplot(gs[1, 2])
+    gs = fig.add_gridspec(2, 5, height_ratios=[1.02, 1], hspace=0.50, wspace=0, width_ratios=[1.00, 0.84, 0.95, 0.91, 1.12])
+    a, b, c, d = fig.add_subplot(gs[0, :]), fig.add_subplot(gs[1, 0]), fig.add_subplot(gs[1, 2]), fig.add_subplot(gs[1, 4])
     panel_a(a, -0.205, True)
-    panel_b(b, -0.235)
-    panel_c(c, -0.235)
-    panel_d(d, -0.235, data)
+    panel_b(b, -0.305)
+    panel_c(c, -0.305)
+    panel_d(d, -0.305, data)
     for ax, t in ((a, 1), (b, 1), (c, 2), (d, 2)):
         tag(ax, f"Study {t}", BLUE if t == 1 else "#34495e", x=0.0)
 save(fig, os.environ.get("F08_NAME", "fig_evaluation_defect_audit"))

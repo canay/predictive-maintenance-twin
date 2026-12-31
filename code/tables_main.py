@@ -103,7 +103,7 @@ def repeated():
             rows.append(line(r if i == 0 else "", t, whole(q["median_h"]) if q else "", num(e["act"], 2), num(e["fail_wear"], 2), num(e["fail_other"], 2), num(v["B"][2], 2), num(100 * v["F"][2], 1), num(lev[str(r)]["policies"][a][0], 2)))
         if r != 20:
             rows.append(r"\addlinespace")
-    head = [r"Ratio & Policy & \shortstack{$h$ or\\limit} & \shortstack{Replace-\\ments} & \shortstack{TWF,\\OSF} & \shortstack{Other\\failures} & $B_{15}$ & \shortstack{FA30\\{[}\%{]}} & \shortstack{Above least\\cost {[}\%{]}} \\"]
+    head = [r"Ratio & Policy & \shortstack{$h$ or\\limit} & \shortstack{Replace-\\ments} & \shortstack{TWF,\\OSF} & \shortstack{Other\\failures} & \shortstack{$B_{15}$\\$\times$1{,}000} & \shortstack{FA30\\{[}\%{]}} & \shortstack{Above least\\cost {[}\%{]}} \\"]
     body = "\n".join(["\\begin{scriptsize}", "\\setlength{\\tabcolsep}{3pt}", "\\begin{longtable}{@{}rlrrrrrrr@{}}", "\\caption{Median settings and mean events per 1{,}000 operating cycles of the main policies in 200 replicates.}\\label{s:tab:arms}\\\\", "\\toprule", *head, "\\midrule", "\\endfirsthead",
                       "\\toprule", *head, "\\midrule", "\\endhead", "\\bottomrule", "\\endfoot", *rows, "\\end{longtable}", "\\end{scriptsize}"])
     (B.OUT / "s_arms.tex").write_text(body + "\n", encoding="utf-8", newline="\n")
@@ -116,13 +116,13 @@ def repeated():
           "Policies count as different if their actions on the validation data differ. In the equal search the larger side is reduced to the number of different policies of the smaller one, 200 times at random in every replicate, and the costs are averaged. Negative values mean that the gate is costlier.", "scriptsize", sep="3.4pt")
     ag, rows = x["0"]["against_ungated"], []
     for r in RATIOS:
-        for i, (a, t) in enumerate((("wear_limit", "Wear limit"), ("wear_limit_by_type", "Wear limit per type"), ("age_limit", "Age limit"), ("wear|1", "Wear gate, 60 candidates"), ("fine", "Fine threshold"), ("v1_ungated|-1", "Ungated, mode-aware choice"))):
+        for i, (a, t) in enumerate((("ungated", "Ungated"), ("wear_limit", "Wear limit"), ("wear_limit_by_type", "Wear limit per type"), ("age_limit", "Age limit"), ("wear|1", "Wear gate, 60 candidates"), ("fine", "Fine threshold"), ("v1_ungated|-1", "Ungated, mode-aware choice"))):
             lim = " / ".join(whole(v) for v in x["0"]["by_type"][str(r)]) if a == "wear_limit_by_type" else whole(st[f"{r}|{a}"]["median_h"])
-            rows.append(line(r if i == 0 else "", t, lim, ci(ag[f"{r}|{a}"]), ci(lev[str(r)]["policies"][a])))
+            rows.append(line(r if i == 0 else "", t, lim, "reference" if a == "ungated" else ci(ag[f"{r}|{a}"]), ci(lev[str(r)]["policies"][a])))
         if r != 20:
             rows.append(r"\addlinespace")
     table("s_rules", "Policies without an explanation gate compared with the ungated policy and with the least possible cost.", "s:tab:rules", "rllll", [line("Ratio", "Policy", "Median limit or $h$", "Saving against ungated [\\%]", "Above the least cost [\\%]")], rows,
-          "Limits are minutes of tool wear, for types L, M, and H where three values are given, cycles for the age limit, and cycles of predicted life otherwise. Negative savings mean that the policy is costlier than the ungated one.", "scriptsize", sep="4pt")
+          "Limits are minutes of tool wear, for types L, M, and H where three values are given, cycles for the age limit, and cycles of predicted life otherwise. Negative savings mean that the policy is costlier than the ungated one. The distance to the least cost is computed as in Table~\\ref{s:tab:levels}.", "scriptsize", sep="4pt")
     aw = x["0"]["aware"]
     table("s_twobytwo", "Ungated policy minus gate for both rules of selection and of scoring in the new replicates.", "s:tab:twobytwo", "rllll",
           [r" & & \multicolumn{2}{c}{Selected with the renewal rule} & Selected with the mode-aware rule \\", r"\cmidrule(lr){3-4}\cmidrule(l){5-5}", line("Ratio", "Family", "Renewal scores [\\%]", "Mode-aware scores [\\%]", "Mode-aware scores [\\%]")],
@@ -148,7 +148,7 @@ def exact():
         rows.append(line(g, num(1000 * t["renewal"], 1), run("renewal"), num(1000 * t["mode_aware"], 1), num(1000 * t["stays"], 1), run("stays")))
     table("s_audit", "Cost per 1{,}000 cycles of common wear limits at a cost ratio of 10.", "s:tab:audit", "rrrrrr",
           [r" & \multicolumn{3}{c}{New tool after every failure} & \multicolumn{2}{c}{Tool stays after a shock} \\", r"\cmidrule(lr){2-4}\cmidrule(l){5-6}", line("Wear limit [min]", "Exact", "Running machines", "Mode-aware rule", "Exact", "Running machines")], rows,
-          "The exact cost with a new tool is also the expected value of the renewal rule. Running machines: 400 sets of 40 machines with 500 counted cycles, standard errors in parentheses. Costs above 200~min hardly differ between the rules, because few tools live that long.", "footnotesize")
+          "The exact cost with a new tool is also the long-run value of the renewal rule. Running machines: 400 sets of 40 machines with 500 counted cycles, standard errors in parentheses. Costs above 200~min hardly differ between the rules, because few tools live that long.", "footnotesize")
     rows = []
     for s, t in (("0", "Simulated mix"), ("1", "Scenario 1"), ("2", "Scenario 2")):
         for r in RATIOS:

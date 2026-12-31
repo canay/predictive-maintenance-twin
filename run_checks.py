@@ -22,7 +22,7 @@ MAIN, FIRST = "experiments/study1_main_comparison", "experiments/study1_first_re
 QUICK = [("which rule agrees with machines that run on", "evaluator", ["validate_rule.py"], []), ("tests of both accounting rules", "evaluator", ["test_accounting.py"], [])]
 MIDDLE = [
     ("original experiment under both accounting rules (Table 6)", "experiments/study1_rescored/src", ["rescore.py"], ["experiments/study1_rescored/processed/mechanism_corrected_evaluation_rows.csv"]),
-    ("exact long-run costs, least possible cost (Fig. 2, Eq. 6)", f"{MAIN}/src", ["exact.py"], [f"{MAIN}/results/exact.json"]),
+    ("exact long-run costs, least possible cost (Fig. 2, Eq. 5)", f"{MAIN}/src", ["exact.py"], [f"{MAIN}/results/exact.json"]),
     ("confirmatory comparison, 12 combinations (Fig. 3a)", f"{MAIN}/src", ["confirm.py", "test"], [f"{MAIN}/results/confirmatory.json"]),
     ("differences from all controls (Section 4.3)", f"{MAIN}/src", ["contrasts.py"], [f"{MAIN}/results/contrasts.json"]),
     ("running machines, summary (Fig. 3b and 3c)", f"{MAIN}/src", ["running_summary.py"], [f"{MAIN}/results/running.json"]),
@@ -30,6 +30,7 @@ MIDDLE = [
     ("seeded faults, first experiment (Tables 7 and 8)", "experiments/seeded_faults_1/src", ["inject.py", "summary"], ["experiments/seeded_faults_1/results/summary.json"]),
     ("seeded faults, second experiment (Tables 7 and 8)", "experiments/seeded_faults_2/src", ["inject2.py", "summary"], ["experiments/seeded_faults_2/results/summary.json"]),
     ("critical value of the bootstrap in Study 2 (Fig. 5d)", "experiments/study2_calibration/src", ["independent_bootstrap_replay.py"], ["experiments/study2_calibration/metrics/independent_bootstrap_replay.json"]),
+    ("thresholds in fleets with fixed and changing product types (Section S6)", "experiments/study1_product_types/src", ["fleet_types.py"], ["experiments/study1_product_types/results/fleet_types.json"]),
     ("published evaluator of another group (Section 5.1)", "experiments/external_evaluator/src", ["analyze_external.py"], ["experiments/external_evaluator/results/external.json"]),
 ]
 LONG = [

@@ -22,6 +22,18 @@ def data_roles(size):
     return {k: FontProperties(family="DejaVu Sans", size=size) for k in ("D1", "D2")}
 
 
+try:
+    from figure_axis_guard import assert_within_axes, declare_clip, panel_gap_advisories
+except ImportError:                                                    # copy without the local helper
+    def assert_within_axes(fig):
+        return None
+
+    def declare_clip(ax, axis, reason):
+        return None
+
+    def panel_gap_advisories(fig, printed_width_mm=None):
+        return []
+
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
 ap.add_argument("--nested", default=str(ROOT / "experiments/study1_first_replicates/results"))
@@ -71,7 +83,19 @@ def note(ax, x, y, s, **k):
     return ax.text(x, y, s, fontproperties=NOTE, fontsize=k.pop("fontsize", 8), color=k.pop("color", INK), **k)
 
 
-def save(fig, name):
+def spaced(fig, widths, gaps, **kw):
+    """Panels in one row with their own room between them; widths and gaps share one unit."""
+    cols = [widths[0]]
+    for g, w in zip(gaps, widths[1:]):
+        cols += [g, w]
+    gs = fig.add_gridspec(1, len(cols), width_ratios=cols, wspace=0, **kw)
+    return [fig.add_subplot(gs[0, 2 * i]) for i in range(len(widths))]
+
+
+def save(fig, name, printed_width_mm=180):
+    assert_within_axes(fig)                                            # no plotted value may lie outside its axes unless the clip is declared
+    for line in panel_gap_advisories(fig, printed_width_mm=printed_width_mm):
+        print(line)
     for ext, dpi in (("png", 600), ("pdf", 600)):
         fig.savefig(OUT / f"{name}.{ext}", dpi=dpi, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)

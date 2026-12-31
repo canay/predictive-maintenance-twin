@@ -1,0 +1,758 @@
+{
+ "type_shares": [
+  0.6,
+  0.2997,
+  0.1003
+ ],
+ "ages_at_threshold": {
+  "2": [
+   116,
+   77,
+   45
+  ],
+  "3": [
+   112,
+   74,
+   43
+  ],
+  "5": [
+   104,
+   69,
+   40
+  ],
+  "8": [
+   97,
+   65,
+   37
+  ],
+  "12": [
+   92,
+   60,
+   33
+  ],
+  "16": [
+   87,
+   56,
+   29
+  ],
+  "20": [
+   82,
+   52,
+   25
+  ],
+  "24": [
+   78,
+   48,
+   21
+  ],
+  "32": [
+   70,
+   40,
+   13
+  ],
+  "40": [
+   62,
+   32,
+   5
+  ]
+ },
+ "replicates": {
+  "earlier": 100,
+  "present": 200
+ },
+ "largest_gap_between_methods": 1.1657341758564144e-15,
+ "5": {
+  "cost": {
+   "2": {
+    "one type per machine": {
+     "long run": 0.14152673288344936,
+     "cycles 1 to 500": 0.13937891386494491,
+     "cycles 151 to 650": 0.14147041147486858
+    },
+    "a type for every tool": {
+     "long run": 0.14025125344842193,
+     "cycles 1 to 500": 0.13823358616856796,
+     "cycles 151 to 650": 0.14023652076762616
+    }
+   },
+   "3": {
+    "one type per machine": {
+     "long run": 0.13852999563915477,
+     "cycles 1 to 500": 0.1366252415023166,
+     "cycles 151 to 650": 0.1384733061907629
+    },
+    "a type for every tool": {
+     "long run": 0.13764702876514445,
+     "cycles 1 to 500": 0.13581841559753685,
+     "cycles 151 to 650": 0.1376310533920651
+    }
+   },
+   "5": {
+    "one type per machine": {
+     "long run": 0.1312382683310308,
+     "cycles 1 to 500": 0.13001662142726553,
+     "cycles 151 to 650": 0.1312070584922222
+    },
+    "a type for every tool": {
+     "long run": 0.13096841909973556,
+     "cycles 1 to 500": 0.12974882830368847,
+     "cycles 151 to 650": 0.13096151704937148
+    }
+   },
+   "8": {
+    "one type per machine": {
+     "long run": 0.12721358098862548,
+     "cycles 1 to 500": 0.12649578460580946,
+     "cycles 151 to 650": 0.12719823679196915
+    },
+    "a type for every tool": {
+     "long run": 0.12676090900875958,
+     "cycles 1 to 500": 0.12607150354008828,
+     "cycles 151 to 650": 0.12676757077425901
+    }
+   },
+   "12": {
+    "one type per machine": {
+     "long run": 0.1269441807507089,
+     "cycles 1 to 500": 0.1263391673804939,
+     "cycles 151 to 650": 0.12694108666223453
+    },
+    "a type for every tool": {
+     "long run": 0.12623480266196457,
+     "cycles 1 to 500": 0.1256821533530702,
+     "cycles 151 to 650": 0.12625219883551078
+    }
+   },
+   "16": {
+    "one type per machine": {
+     "long run": 0.12751332679475044,
+     "cycles 1 to 500": 0.12693982799153825,
+     "cycles 151 to 650": 0.12751900277585776
+    },
+    "a type for every tool": {
+     "long run": 0.12650668346616437,
+     "cycles 1 to 500": 0.1260040601323155,
+     "cycles 151 to 650": 0.12650035550991356
+    }
+   },
+   "20": {
+    "one type per machine": {
+     "long run": 0.12872664283929783,
+     "cycles 1 to 500": 0.12813858704369893,
+     "cycles 151 to 650": 0.12874923225657875
+    },
+    "a type for every tool": {
+     "long run": 0.12734235825493861,
+     "cycles 1 to 500": 0.12683885521688665,
+     "cycles 151 to 650": 0.1273475309600921
+    }
+   },
+   "24": {
+    "one type per machine": {
+     "long run": 0.13031600603250895,
+     "cycles 1 to 500": 0.1297052979569299,
+     "cycles 151 to 650": 0.13033258417181634
+    },
+    "a type for every tool": {
+     "long run": 0.12835105043957068,
+     "cycles 1 to 500": 0.12784140889720116,
+     "cycles 151 to 650": 0.1283592097840125
+    }
+   },
+   "32": {
+    "one type per machine": {
+     "long run": 0.13550231045234318,
+     "cycles 1 to 500": 0.13484363268234353,
+     "cycles 151 to 650": 0.13549623444212167
+    },
+    "a type for every tool": {
+     "long run": 0.13095651810306302,
+     "cycles 1 to 500": 0.1304436246756705,
+     "cycles 151 to 650": 0.1309498212472387
+    }
+   },
+   "40": {
+    "one type per machine": {
+     "long run": 0.1518119053577638,
+     "cycles 1 to 500": 0.15111426290700888,
+     "cycles 151 to 650": 0.15180532827528564
+    },
+    "a type for every tool": {
+     "long run": 0.13465513653068906,
+     "cycles 1 to 500": 0.1341685138705689,
+     "cycles 151 to 650": 0.13466435401759405
+    }
+   }
+  },
+  "best_threshold": {
+   "one type per machine": {
+    "long run": 12,
+    "cycles 1 to 500": 12,
+    "cycles 151 to 650": 12
+   },
+   "a type for every tool": {
+    "long run": 12,
+    "cycles 1 to 500": 12,
+    "cycles 151 to 650": 12
+   }
+  },
+  "expected_saving_of_the_mode_aware_choice": {
+   "earlier": {
+    "one type per machine": {
+     "long run": 0.32282051389496136,
+     "cycles 1 to 500": 0.41575015018623374,
+     "cycles 151 to 650": 0.3352611222509849
+    },
+    "a type for every tool": {
+     "long run": -0.10342126975835253,
+     "cycles 1 to 500": 0.014375716494885449,
+     "cycles 151 to 650": -0.10333774940847196
+    }
+   },
+   "present": {
+    "one type per machine": {
+     "long run": 0.1993031915838217,
+     "cycles 1 to 500": 0.2848245440944752,
+     "cycles 151 to 650": 0.21109455093690777
+    },
+    "a type for every tool": {
+     "long run": -0.14572760826250253,
+     "cycles 1 to 500": -0.03762772856958918,
+     "cycles 151 to 650": -0.14577692726918112
+    }
+   }
+  },
+  "simulated_saving_of_the_mode_aware_choice": {
+   "earlier": {
+    "mean": 0.4789185321211675,
+    "ci": [
+     0.2072066087730328,
+     0.7939079855496387
+    ]
+   },
+   "present": {
+    "mean": -0.19944121698248518,
+    "ci": [
+     -0.3172629521965795,
+     -0.08557291233210594
+    ]
+   }
+  },
+  "mean_threshold": {
+   "earlier": {
+    "renewal rule": 14.49,
+    "mode-aware rule": 8.14,
+    "share of renewal choices of 32 or 40": 0.03
+   },
+   "present": {
+    "renewal rule": 13.92,
+    "mode-aware rule": 8.27,
+    "share of renewal choices of 32 or 40": 0.01
+   }
+  }
+ },
+ "10": {
+  "cost": {
+   "2": {
+    "one type per machine": {
+     "long run": 0.26953567648261473,
+     "cycles 1 to 500": 0.2654795652709502,
+     "cycles 151 to 650": 0.26942836535220627
+    },
+    "a type for every tool": {
+     "long run": 0.2672277520040487,
+     "cycles 1 to 500": 0.26340387375729213,
+     "cycles 151 to 650": 0.26719949025969547
+    }
+   },
+   "3": {
+    "one type per machine": {
+     "long run": 0.2630212769691518,
+     "cycles 1 to 500": 0.25948763838097394,
+     "cycles 151 to 650": 0.2629155929441595
+    },
+    "a type for every tool": {
+     "long run": 0.2615854201166925,
+     "cycles 1 to 500": 0.2581659421523024,
+     "cycles 151 to 650": 0.26155535242877165
+    }
+   },
+   "5": {
+    "one type per machine": {
+     "long run": 0.2470142523909561,
+     "cycles 1 to 500": 0.24495451346242333,
+     "cycles 151 to 650": 0.2469598342231903
+    },
+    "a type for every tool": {
+     "long run": 0.24697979207793833,
+     "cycles 1 to 500": 0.24486944521774087,
+     "cycles 151 to 650": 0.24696885184663706
+    }
+   },
+   "8": {
+    "one type per machine": {
+     "long run": 0.23768453240413948,
+     "cycles 1 to 500": 0.23672756438732084,
+     "cycles 151 to 650": 0.23766585630244022
+    },
+    "a type for every tool": {
+     "long run": 0.23737129817027142,
+     "cycles 1 to 500": 0.23641443808792126,
+     "cycles 151 to 650": 0.23738082040408717
+    }
+   },
+   "12": {
+    "one type per machine": {
+     "long run": 0.2360547691144476,
+     "cycles 1 to 500": 0.23536838923948192,
+     "cycles 151 to 650": 0.23605180422613814
+    },
+    "a type for every tool": {
+     "long run": 0.23541119116136977,
+     "cycles 1 to 500": 0.23476465942280117,
+     "cycles 151 to 650": 0.235429127067984
+    }
+   },
+   "16": {
+    "one type per machine": {
+     "long run": 0.2360561744352724,
+     "cycles 1 to 500": 0.23546680748520707,
+     "cycles 151 to 650": 0.23606223369701362
+    },
+    "a type for every tool": {
+     "long run": 0.23506502350124378,
+     "cycles 1 to 500": 0.23454379066062786,
+     "cycles 151 to 650": 0.23505865950018645
+    }
+   },
+   "20": {
+    "one type per machine": {
+     "long run": 0.23713926651674072,
+     "cycles 1 to 500": 0.23654955612304007,
+     "cycles 151 to 650": 0.23716194514624686
+    },
+    "a type for every tool": {
+     "long run": 0.23575687269720436,
+     "cycles 1 to 500": 0.23525140398319325,
+     "cycles 151 to 650": 0.23576208210418043
+    }
+   },
+   "24": {
+    "one type per machine": {
+     "long run": 0.23871250603250985,
+     "cycles 1 to 500": 0.23810179795693076,
+     "cycles 151 to 650": 0.2387290841718172
+    },
+    "a type for every tool": {
+     "long run": 0.2367475504395716,
+     "cycles 1 to 500": 0.2362379088972021,
+     "cycles 151 to 650": 0.23675570978401342
+    }
+   },
+   "32": {
+    "one type per machine": {
+     "long run": 0.24389881045234413,
+     "cycles 1 to 500": 0.24324013268234437,
+     "cycles 151 to 650": 0.24389273444212262
+    },
+    "a type for every tool": {
+     "long run": 0.23935301810306395,
+     "cycles 1 to 500": 0.2388401246756714,
+     "cycles 151 to 650": 0.23934632124723965
+    }
+   },
+   "40": {
+    "one type per machine": {
+     "long run": 0.2602084053577647,
+     "cycles 1 to 500": 0.2595107629070098,
+     "cycles 151 to 650": 0.26020182827528654
+    },
+    "a type for every tool": {
+     "long run": 0.24305163653069,
+     "cycles 1 to 500": 0.2425650138705699,
+     "cycles 151 to 650": 0.243060854017595
+    }
+   }
+  },
+  "best_threshold": {
+   "one type per machine": {
+    "long run": 12,
+    "cycles 1 to 500": 12,
+    "cycles 151 to 650": 12
+   },
+   "a type for every tool": {
+    "long run": 16,
+    "cycles 1 to 500": 16,
+    "cycles 151 to 650": 16
+   }
+  },
+  "expected_saving_of_the_mode_aware_choice": {
+   "earlier": {
+    "one type per machine": {
+     "long run": 0.415991093656809,
+     "cycles 1 to 500": 0.546273050561108,
+     "cycles 151 to 650": 0.42470066774762394
+    },
+    "a type for every tool": {
+     "long run": -0.41952509740941224,
+     "cycles 1 to 500": -0.25902890904114795,
+     "cycles 151 to 650": -0.4213392957713724
+    }
+   },
+   "present": {
+    "one type per machine": {
+     "long run": 0.44359370532377485,
+     "cycles 1 to 500": 0.5445238521280538,
+     "cycles 151 to 650": 0.45141242939112924
+    },
+    "a type for every tool": {
+     "long run": -0.24638544867543466,
+     "cycles 1 to 500": -0.11919178266854846,
+     "cycles 151 to 650": -0.24914849334014555
+    }
+   }
+  },
+  "simulated_saving_of_the_mode_aware_choice": {
+   "earlier": {
+    "mean": 0.6138544474619214,
+    "ci": [
+     0.16144153921124568,
+     1.1425608519600283
+    ]
+   },
+   "present": {
+    "mean": -0.27857208568807135,
+    "ci": [
+     -0.4265677717625848,
+     -0.13181531549312706
+    ]
+   }
+  },
+  "mean_threshold": {
+   "earlier": {
+    "renewal rule": 18.84,
+    "mode-aware rule": 8.53,
+    "share of renewal choices of 32 or 40": 0.16
+   },
+   "present": {
+    "renewal rule": 18.16,
+    "mode-aware rule": 8.965,
+    "share of renewal choices of 32 or 40": 0.13
+   }
+  }
+ },
+ "20": {
+  "cost": {
+   "2": {
+    "one type per machine": {
+     "long run": 0.5255535636809455,
+     "cycles 1 to 500": 0.5176808680829607,
+     "cycles 151 to 650": 0.5253442731068815
+    },
+    "a type for every tool": {
+     "long run": 0.5211807491153023,
+     "cycles 1 to 500": 0.5137444489347405,
+     "cycles 151 to 650": 0.5211254292438343
+    }
+   },
+   "3": {
+    "one type per machine": {
+     "long run": 0.5120038396291458,
+     "cycles 1 to 500": 0.5052124321382885,
+     "cycles 151 to 650": 0.5118001664509528
+    },
+    "a type for every tool": {
+     "long run": 0.5094622028197888,
+     "cycles 1 to 500": 0.5028609952618334,
+     "cycles 151 to 650": 0.5094039505021847
+    }
+   },
+   "5": {
+    "one type per machine": {
+     "long run": 0.4785662205108066,
+     "cycles 1 to 500": 0.4748302975327391,
+     "cycles 151 to 650": 0.4784653856851265
+    },
+    "a type for every tool": {
+     "long run": 0.4790025380343436,
+     "cycles 1 to 500": 0.4751106790458456,
+     "cycles 151 to 650": 0.47898352144116824
+    }
+   },
+   "8": {
+    "one type per machine": {
+     "long run": 0.45862643523516755,
+     "cycles 1 to 500": 0.45719112395034367,
+     "cycles 151 to 650": 0.45860109532338245
+    },
+    "a type for every tool": {
+     "long run": 0.45859207649329503,
+     "cycles 1 to 500": 0.4571003071835872,
+     "cycles 151 to 650": 0.4586073196637434
+    }
+   },
+   "12": {
+    "one type per machine": {
+     "long run": 0.4542759458419251,
+     "cycles 1 to 500": 0.45342683295745806,
+     "cycles 151 to 650": 0.4542732393539454
+    },
+    "a type for every tool": {
+     "long run": 0.45376396816018033,
+     "cycles 1 to 500": 0.45292967156226316,
+     "cycles 151 to 650": 0.4537829835329304
+    }
+   },
+   "16": {
+    "one type per machine": {
+     "long run": 0.4531418697163164,
+     "cycles 1 to 500": 0.4525207664725447,
+     "cycles 151 to 650": 0.45314869553932535
+    },
+    "a type for every tool": {
+     "long run": 0.45218170357140264,
+     "cycles 1 to 500": 0.45162325171725254,
+     "cycles 151 to 650": 0.4521752674807323
+    }
+   },
+   "20": {
+    "one type per machine": {
+     "long run": 0.4539645138716265,
+     "cycles 1 to 500": 0.45337149428172246,
+     "cycles 151 to 650": 0.453987370925583
+    },
+    "a type for every tool": {
+     "long run": 0.45258590158173573,
+     "cycles 1 to 500": 0.4520765015158064,
+     "cycles 151 to 650": 0.452591184392357
+    }
+   },
+   "24": {
+    "one type per machine": {
+     "long run": 0.4555055060325117,
+     "cycles 1 to 500": 0.4548947979569325,
+     "cycles 151 to 650": 0.45552208417181894
+    },
+    "a type for every tool": {
+     "long run": 0.4535405504395734,
+     "cycles 1 to 500": 0.453030908897204,
+     "cycles 151 to 650": 0.4535487097840153
+    }
+   },
+   "32": {
+    "one type per machine": {
+     "long run": 0.46069181045234586,
+     "cycles 1 to 500": 0.46003313268234636,
+     "cycles 151 to 650": 0.46068573444212463
+    },
+    "a type for every tool": {
+     "long run": 0.45614601810306576,
+     "cycles 1 to 500": 0.45563312467567324,
+     "cycles 151 to 650": 0.4561393212472415
+    }
+   },
+   "40": {
+    "one type per machine": {
+     "long run": 0.47700140535776653,
+     "cycles 1 to 500": 0.4763037629070116,
+     "cycles 151 to 650": 0.47699482827528833
+    },
+    "a type for every tool": {
+     "long run": 0.45984463653069185,
+     "cycles 1 to 500": 0.45935801387057174,
+     "cycles 151 to 650": 0.4598538540175969
+    }
+   }
+  },
+  "best_threshold": {
+   "one type per machine": {
+    "long run": 16,
+    "cycles 1 to 500": 16,
+    "cycles 151 to 650": 16
+   },
+   "a type for every tool": {
+    "long run": 16,
+    "cycles 1 to 500": 16,
+    "cycles 151 to 650": 16
+   }
+  },
+  "expected_saving_of_the_mode_aware_choice": {
+   "earlier": {
+    "one type per machine": {
+     "long run": 0.3166241745905185,
+     "cycles 1 to 500": 0.45123389234018596,
+     "cycles 151 to 650": 0.32165143131919205
+    },
+    "a type for every tool": {
+     "long run": -0.6109537148273558,
+     "cycles 1 to 500": -0.44683468319013375,
+     "cycles 151 to 650": -0.6132879322851226
+    }
+   },
+   "present": {
+    "one type per machine": {
+     "long run": 0.4703299911785641,
+     "cycles 1 to 500": 0.5865879130046658,
+     "cycles 151 to 650": 0.4748663482921578
+    },
+    "a type for every tool": {
+     "long run": -0.46534303887137973,
+     "cycles 1 to 500": -0.321482105559312,
+     "cycles 151 to 650": -0.46788690925188003
+    }
+   }
+  },
+  "simulated_saving_of_the_mode_aware_choice": {
+   "earlier": {
+    "mean": 0.46072435769034836,
+    "ci": [
+     0.08221413316901684,
+     0.8581748857297085
+    ]
+   },
+   "present": {
+    "mean": -0.47263093872639905,
+    "ci": [
+     -0.6237976015446747,
+     -0.3330033703772873
+    ]
+   }
+  },
+  "mean_threshold": {
+   "earlier": {
+    "renewal rule": 23.36,
+    "mode-aware rule": 9.11,
+    "share of renewal choices of 32 or 40": 0.34
+   },
+   "present": {
+    "renewal rule": 22.94,
+    "mode-aware rule": 9.425,
+    "share of renewal choices of 32 or 40": 0.32
+   }
+  }
+ },
+ "share of the operating time with tools of type H at a threshold of 40 cycles": {
+  "one type per machine": 0.1,
+  "a type for every tool": 0.017142272827246195
+ },
+ "level_of_the_earlier_machines": {
+  "start with new tools, thresholds 8 to 20 [%]": [
+   -0.5642450886436445,
+   -0.13063126561292382
+  ],
+  "reference from single replicates too high by [%]": {
+   "5|mode-aware choice": {
+    "bias [%]": 0.5299951037496919,
+    "replicates": 86,
+    "by threshold": {
+     "8": 0.5299951037496919
+    },
+    "mean reference": 0.12916634197584406
+   },
+   "5|renewal choice": {
+    "bias [%]": 0.48371036504655196,
+    "replicates": 89,
+    "by threshold": {
+     "8": 0.593409319461724,
+     "12": 0.5662063251820504,
+     "16": 0.34582717605946556,
+     "20": 0.33669506250713077
+    },
+    "mean reference": 0.12982155745979804
+   },
+   "10|mode-aware choice": {
+    "bias [%]": 0.511238646381858,
+    "replicates": 95,
+    "by threshold": {
+     "8": 0.576254281551547,
+     "12": 0.21293161442681452
+    },
+    "mean reference": 0.24124307087998711
+   },
+   "10|renewal choice": {
+    "bias [%]": 0.41049480237801916,
+    "replicates": 87,
+    "by threshold": {
+     "12": 0.3614315013528602,
+     "16": 0.49501628291228617,
+     "20": 0.3562005132566881,
+     "24": 0.4210304552999089,
+     "32": 0.38259571314780416
+    },
+    "mean reference": 0.24267802001279115
+   },
+   "20|mode-aware choice": {
+    "bias [%]": 0.5312255275700266,
+    "replicates": 97,
+    "by threshold": {
+     "8": 0.6114582223734066,
+     "12": 0.3520391758424779
+    },
+    "mean reference": 0.46483694900998657
+   },
+   "20|renewal choice": {
+    "bias [%]": 0.43262308687873635,
+    "replicates": 95,
+    "by threshold": {
+     "12": 0.4982010228014033,
+     "16": 0.3540617889230768,
+     "20": 0.6874620986053959,
+     "24": 0.4540097058512105,
+     "32": 0.2979861845118892,
+     "40": 0.42918878821598394
+    },
+    "mean reference": 0.46611780993286706
+   }
+  },
+  "parts": {
+   "5|renewal choice": {
+    "renewal rule above the machines [%]": 1.749365414172277,
+    "start with new tools [%]": 0.4871375627155783,
+    "small samples [%]": 0.48371036504655196,
+    "rest [%]": 0.7785174864101467
+   },
+   "5|mode-aware choice": {
+    "renewal rule above the machines [%]": 1.7230019064991886,
+    "start with new tools [%]": 0.5799140052300755,
+    "small samples [%]": 0.5299951037496919,
+    "rest [%]": 0.6130927975194211
+   },
+   "10|renewal choice": {
+    "renewal rule above the machines [%]": 1.595159166681448,
+    "start with new tools [%]": 0.2756766959037038,
+    "small samples [%]": 0.41049480237801916,
+    "rest [%]": 0.908987668399725
+   },
+   "10|mode-aware choice": {
+    "renewal rule above the machines [%]": 1.6182174494283164,
+    "start with new tools [%]": 0.40614222077761664,
+    "small samples [%]": 0.511238646381858,
+    "rest [%]": 0.7008365822688417
+   },
+   "20|renewal choice": {
+    "renewal rule above the machines [%]": 1.3745414413484536,
+    "start with new tools [%]": 0.15528239024573676,
+    "small samples [%]": 0.43262308687873635,
+    "rest [%]": 0.7866359642239804
+   },
+   "20|mode-aware choice": {
+    "renewal rule above the machines [%]": 1.563900532531548,
+    "start with new tools [%]": 0.2901099795499351,
+    "small samples [%]": 0.5312255275700266,
+    "rest [%]": 0.7425650254115863
+   }
+  },
+  "shocks per 1000 cycles": {
+   "evaluation pools": [
+    21.61086186837316,
+    0.1353813111875593
+   ],
+   "earlier machines": [
+    21.454,
+    0.10634582428771873
+   ]
+  },
+  "standard error of the ratio of both shock rates [%]": 0.7988434384688492,
+  "shock rate of the pools above that of the machines [%]": 0.7311544158346228
+ }
+}

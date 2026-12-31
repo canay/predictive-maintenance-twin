@@ -550,7 +550,7 @@ def faults2():
         if (kind, level) == ("share", 1.0):
             rows.append(r"\addlinespace")
     table("s_graded", "Graded faults in the construction of the shuffled control.", "s:tab:graded", "llll", [line("Fault", "Effect lost [\\%]", "Found by first version [\\%]", "Found by improved version [\\%]")], rows,
-          "Ranges over the four systems with a control. Effect lost is the part of the difference between treatment and control that disappears. The first version builds the control 40 times and the improved one 200 times; both detection rates are shares of 200 repetitions.", "footnotesize")
+          "Ranges over the four systems with a control. Effect lost is the part of the difference between treatment and control that disappears. The first version builds the control 40 times and fails below 30 changes of the best candidate, the improved one 200 times and below 190; both detection rates are shares of 200 repetitions.", "footnotesize")
 
 
 if __name__ == "__main__":

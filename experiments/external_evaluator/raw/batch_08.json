@@ -1,0 +1,2510 @@
+{
+ "batch": 8,
+ "fresh": false,
+ "seed": 2026123008,
+ "n": 100000,
+ "excluded": 0,
+ "too_short_for_foresight": 0,
+ "life": 22512409.329058208,
+ "external": null,
+ "replacement": {
+  "0.01": {
+   "rh1": {
+    "cost_program": 112969.0,
+    "time_program": 20217643.60606157,
+    "cost_machine": 112969.0,
+    "time_machine": 20217643.60606157,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.005587644247825701
+   },
+   "doa": {
+    "cost_program": 101287.0,
+    "time_program": 19190318.958371103,
+    "cost_machine": 101287.0,
+    "time_machine": 19190318.958371103,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.00527802587438585
+   },
+   "first": {
+    "cost_program": 100000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 100000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.1
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.004542873367404884,
+    "cost_program": 100000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.02": {
+   "rh1": {
+    "cost_program": 226166.0,
+    "time_program": 20520473.257644758,
+    "cost_machine": 226166.0,
+    "time_machine": 20520473.257644758,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.011021480701754452
+   },
+   "doa": {
+    "cost_program": 201862.0,
+    "time_program": 19493473.37937634,
+    "cost_machine": 201862.0,
+    "time_machine": 19493473.379376348,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.010355363360414028
+   },
+   "first": {
+    "cost_program": 200000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 200000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.2
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.009085746734809767,
+    "cost_program": 200000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.03": {
+   "rh1": {
+    "cost_program": 338606.0,
+    "time_program": 20693803.214819323,
+    "cost_machine": 338606.0,
+    "time_machine": 20693803.214819312,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.016362676134733717
+   },
+   "doa": {
+    "cost_program": 302813.0,
+    "time_program": 19664830.102897435,
+    "cost_machine": 302813.0,
+    "time_machine": 19664830.10289744,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.015398709188714691
+   },
+   "first": {
+    "cost_program": 300000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 300000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.3
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.013628620102214651,
+    "cost_program": 300000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.04": {
+   "rh1": {
+    "cost_program": 453952.0,
+    "time_program": 20813478.03912235,
+    "cost_machine": 453952.0,
+    "time_machine": 20813478.03912235,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.02181048257031923
+   },
+   "doa": {
+    "cost_program": 404224.0,
+    "time_program": 19789792.73561988,
+    "cost_machine": 404224.0,
+    "time_machine": 19789792.735619884,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.020425883454172435
+   },
+   "first": {
+    "cost_program": 400000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 400000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.4
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.018171493469619535,
+    "cost_program": 400000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.05": {
+   "rh1": {
+    "cost_program": 566975.0,
+    "time_program": 20907603.475811154,
+    "cost_machine": 566975.0,
+    "time_machine": 20907603.475811157,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.027118124784409465
+   },
+   "doa": {
+    "cost_program": 505415.0,
+    "time_program": 19885162.53143573,
+    "cost_machine": 505415.0,
+    "time_machine": 19885162.531435736,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.02541668941357697
+   },
+   "first": {
+    "cost_program": 500000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 500000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.5
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.022714366837024418,
+    "cost_program": 500000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.06": {
+   "rh1": {
+    "cost_program": 682720.0,
+    "time_program": 20982690.06994198,
+    "cost_machine": 682720.0,
+    "time_machine": 20982690.069941975,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.85582393896766e-09,
+    "value_program": 0.03253729611047378
+   },
+   "doa": {
+    "cost_program": 606674.0,
+    "time_program": 19962521.02849081,
+    "cost_machine": 606674.0,
+    "time_machine": 19962521.028490815,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.030390650516242197
+   },
+   "first": {
+    "cost_program": 600000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 600000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.6
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.027257240204429302,
+    "cost_program": 600000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.07": {
+   "rh1": {
+    "cost_program": 797557.0,
+    "time_program": 21046633.92745746,
+    "cost_machine": 797557.0,
+    "time_machine": 21046633.927457444,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.85582393896766e-09,
+    "value_program": 0.03789475327736406
+   },
+   "doa": {
+    "cost_program": 707347.0,
+    "time_program": 20027725.220097475,
+    "cost_machine": 707347.0,
+    "time_machine": 20027725.220097475,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.03531838949388968
+   },
+   "first": {
+    "cost_program": 700000.0000000001,
+    "time_program": 1000000.0,
+    "cost_machine": 700000.0000000001,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.7000000000000001
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.03180011357183419,
+    "cost_program": 700000.0000000001,
+    "time_program": 22012500.0
+   }
+  },
+  "0.08": {
+   "rh1": {
+    "cost_program": 914172.0,
+    "time_program": 21102773.363911852,
+    "cost_machine": 914172.0,
+    "time_machine": 21102773.36391184,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.85582393896766e-09,
+    "value_program": 0.04331999326511928
+   },
+   "doa": {
+    "cost_program": 808004.0,
+    "time_program": 20083230.718968745,
+    "cost_machine": 808004.0,
+    "time_machine": 20083230.71896875,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.04023276988183156
+   },
+   "first": {
+    "cost_program": 800000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 800000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.8
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.03634298693923907,
+    "cost_program": 800000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.09": {
+   "rh1": {
+    "cost_program": 1029220.0,
+    "time_program": 21150852.979496956,
+    "cost_machine": 1029220.0,
+    "time_machine": 21150852.97949695,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.04866092166579272
+   },
+   "doa": {
+    "cost_program": 909009.0,
+    "time_program": 20131858.221103985,
+    "cost_machine": 909009.0,
+    "time_machine": 20131858.22110399,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.04515276185717902
+   },
+   "first": {
+    "cost_program": 900000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 900000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 0.9
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.04088586030664395,
+    "cost_program": 900000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.1": {
+   "rh1": {
+    "cost_program": 1145170.0,
+    "time_program": 21195178.289514408,
+    "cost_machine": 1145170.0,
+    "time_machine": 21195178.2895144,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.85582393896766e-09,
+    "value_program": 0.05402974130991547
+   },
+   "doa": {
+    "cost_program": 1010260.0,
+    "time_program": 20178279.183620438,
+    "cost_machine": 1010260.0,
+    "time_machine": 20178279.183620445,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.050066707413785355
+   },
+   "first": {
+    "cost_program": 1000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 1000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 1.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.045428733674048836,
+    "cost_program": 1000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.2": {
+   "rh1": {
+    "cost_program": 2299440.0,
+    "time_program": 21487752.88580949,
+    "cost_machine": 2299440.0,
+    "time_machine": 21487752.885809485,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.1070116550678759
+   },
+   "doa": {
+    "cost_program": 2019280.0,
+    "time_program": 20491396.805341188,
+    "cost_machine": 2019280.0,
+    "time_machine": 20491396.80534118,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.0985428186854331
+   },
+   "first": {
+    "cost_program": 2000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 2000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 2.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.09085746734809767,
+    "cost_program": 2000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.3": {
+   "rh1": {
+    "cost_program": 3432110.0,
+    "time_program": 21667129.483219795,
+    "cost_machine": 3432110.0,
+    "time_machine": 21667129.483219802,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.15840169334188975
+   },
+   "doa": {
+    "cost_program": 3027860.0,
+    "time_program": 20694693.214819323,
+    "cost_machine": 3027860.0,
+    "time_machine": 20694693.214819312,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.14631093916539778
+   },
+   "first": {
+    "cost_program": 3000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 3000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 3.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.1362862010221465,
+    "cost_program": 3000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.4": {
+   "rh1": {
+    "cost_program": 4547740.0,
+    "time_program": 21797943.906590782,
+    "cost_machine": 4547740.0,
+    "time_machine": 21797943.906590838,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.20863160394797395
+   },
+   "doa": {
+    "cost_program": 4037440.0,
+    "time_program": 20856630.486870028,
+    "cost_machine": 4037440.0,
+    "time_machine": 20856630.486870028,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8372645627096063e-09,
+    "value_program": 0.19358064585464602
+   },
+   "first": {
+    "cost_program": 4000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 4000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 4.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.18171493469619535,
+    "cost_program": 4000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.5": {
+   "rh1": {
+    "cost_program": 5633200.0,
+    "time_program": 21908789.55855982,
+    "cost_machine": 5633200.0,
+    "time_machine": 21908789.558559906,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8620482933329185e-09,
+    "value_program": 0.25712054903549403
+   },
+   "doa": {
+    "cost_program": 5046650.0,
+    "time_program": 21003908.09638662,
+    "cost_machine": 5046650.0,
+    "time_machine": 21003908.096386615,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.85582393896766e-09,
+    "value_program": 0.24027195209772387
+   },
+   "first": {
+    "cost_program": 5000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 5000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 5.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.2271436683702442,
+    "cost_program": 5000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.6": {
+   "rh1": {
+    "cost_program": 6673640.0,
+    "time_program": 22003574.203291625,
+    "cost_machine": 6673640.0,
+    "time_machine": 22003574.203291755,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.3032979977862713
+   },
+   "doa": {
+    "cost_program": 6056720.0,
+    "time_program": 21149227.24778217,
+    "cost_machine": 6056720.0,
+    "time_machine": 21149227.247782163,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.2863802033540087
+   },
+   "first": {
+    "cost_program": 6000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 6000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 6.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.272572402044293,
+    "cost_program": 6000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.7": {
+   "rh1": {
+    "cost_program": 7652770.0,
+    "time_program": 22090454.38893577,
+    "cost_machine": 7652770.0,
+    "time_machine": 22090454.388935797,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.34642881786229657
+   },
+   "doa": {
+    "cost_program": 7067020.0,
+    "time_program": 21309330.23202301,
+    "cost_machine": 7067020.0,
+    "time_machine": 21309330.232023012,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.85582393896766e-09,
+    "value_program": 0.3316397053803173
+   },
+   "first": {
+    "cost_program": 7000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 7000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 7.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.3180011357183419,
+    "cost_program": 7000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.8": {
+   "rh1": {
+    "cost_program": 8564220.0,
+    "time_program": 22177045.772453398,
+    "cost_machine": 8564220.0,
+    "time_machine": 22177045.772453386,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.3861749706373339
+   },
+   "doa": {
+    "cost_program": 8077620.0,
+    "time_program": 21502274.88702306,
+    "cost_machine": 8077620.0,
+    "time_machine": 21502274.887023058,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.862645149230957e-09,
+    "value_program": 0.3756635073470743
+   },
+   "first": {
+    "cost_program": 8000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 8000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 8.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.3634298693923907,
+    "cost_program": 8000000.0,
+    "time_program": 22012500.0
+   }
+  },
+  "0.9": {
+   "rh1": {
+    "cost_program": 9374010.0,
+    "time_program": 22271280.67647486,
+    "cost_machine": 9374010.0,
+    "time_machine": 22271280.676474746,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.42090125557538144
+   },
+   "doa": {
+    "cost_program": 9092220.0,
+    "time_program": 21801042.55395899,
+    "cost_machine": 9092220.0,
+    "time_machine": 21801042.553959053,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8620482933329185e-09,
+    "value_program": 0.41705436689535225
+   },
+   "first": {
+    "cost_program": 9000000.0,
+    "time_program": 1000000.0,
+    "cost_machine": 9000000.0,
+    "time_machine": 1000000.0,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 0.0,
+    "value_program": 9.0
+   },
+   "never": {
+    "cost_program": 10000000.0,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10000000.0,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.4441994570120205
+   },
+   "perfect": {
+    "value_program": 0.40886110170887063,
+    "cost_program": 9000090.0,
+    "time_program": 22012585.600301273
+   }
+  }
+ },
+ "ordering": {
+  "0.01": {
+   "oh1": {
+    "cost_program": 43612.236540644735,
+    "time_program": 22512409.329058208,
+    "cost_machine": 43612.2365406333,
+    "time_machine": 22513045.510493614,
+    "differ_cost": 0,
+    "differ_time": 287,
+    "largest_time_gap": 9.073592469414905,
+    "value_program": 0.0019372531790434189,
+    "stock": 4297605.510493614,
+    "down": 636.1814356971618,
+    "waited": 287
+   },
+   "doa": {
+    "cost_program": 35807.546006633514,
+    "time_program": 22512409.329058208,
+    "cost_machine": 35807.546006624165,
+    "time_machine": 22514444.331747066,
+    "differ_cost": 0,
+    "differ_time": 870,
+    "largest_time_gap": 9.073592469414905,
+    "value_program": 0.0015905692493079552,
+    "stock": 3377254.331747068,
+    "down": 2035.0026891534899,
+    "waited": 870
+   },
+   "first": {
+    "cost_program": 204124.09329058212,
+    "time_program": 22512409.329058208,
+    "cost_machine": 204124.09329057924,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.00906718114027476,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 4955.059901086965,
+    "time_program": 22512409.329058208,
+    "cost_machine": 4955.059901086965,
+    "time_machine": 22512460.979167625,
+    "differ_cost": 0,
+    "differ_time": 1061,
+    "largest_time_gap": 0.09892827079576705,
+    "value_program": 0.00022010349175248655
+   }
+  },
+  "0.02": {
+   "oh1": {
+    "cost_program": 74078.56094145976,
+    "time_program": 22512409.329058208,
+    "cost_machine": 74078.56094143545,
+    "time_machine": 22513942.441175833,
+    "differ_cost": 0,
+    "differ_time": 658,
+    "largest_time_gap": 9.073592469414905,
+    "value_program": 0.0032905656546428296,
+    "stock": 3627272.4411758324,
+    "down": 1533.1121179188003,
+    "waited": 658
+   },
+   "doa": {
+    "cost_program": 60135.08845629676,
+    "time_program": 22512409.329058208,
+    "cost_machine": 60135.0884562733,
+    "time_machine": 22516717.664229594,
+    "differ_cost": 0,
+    "differ_time": 1743,
+    "largest_time_gap": 11.428367270943113,
+    "value_program": 0.002671197363965684,
+    "stock": 2791337.6642295923,
+    "down": 4308.335171681444,
+    "waited": 1743
+   },
+   "first": {
+    "cost_program": 408248.18658116425,
+    "time_program": 22512409.329058208,
+    "cost_machine": 408248.1865811585,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.01813436228054952,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 9810.203666459412,
+    "time_program": 22512409.329058208,
+    "cost_machine": 9810.203666459412,
+    "time_machine": 22512602.483063404,
+    "differ_cost": 0,
+    "differ_time": 2024,
+    "largest_time_gap": 0.19601177109746004,
+    "value_program": 0.00043576871418186036
+   }
+  },
+  "0.03": {
+   "oh1": {
+    "cost_program": 99759.00271027641,
+    "time_program": 22512409.329058208,
+    "cost_machine": 99759.0027102661,
+    "time_machine": 22514766.535697263,
+    "differ_cost": 0,
+    "differ_time": 1000,
+    "largest_time_gap": 9.073592469414905,
+    "value_program": 0.004431289483596546,
+    "stock": 3246726.5356972627,
+    "down": 2357.2066393482173,
+    "waited": 1000
+   },
+   "doa": {
+    "cost_program": 80720.68505581189,
+    "time_program": 22512409.329058208,
+    "cost_machine": 80720.68505578181,
+    "time_machine": 22519404.868071545,
+    "differ_cost": 0,
+    "differ_time": 2677,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.003585608447142996,
+    "stock": 2457504.868071542,
+    "down": 6995.539013635559,
+    "waited": 2677
+   },
+   "first": {
+    "cost_program": 612372.2798717462,
+    "time_program": 22512409.329058208,
+    "cost_machine": 612372.2798717377,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.02720154342082427,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 14569.14400675966,
+    "time_program": 22512409.329058208,
+    "cost_machine": 14569.14400675966,
+    "time_machine": 22512843.566082496,
+    "differ_cost": 0,
+    "differ_time": 3017,
+    "largest_time_gap": 0.29112292210234614,
+    "value_program": 0.0006471605856932574
+   }
+  },
+  "0.04": {
+   "oh1": {
+    "cost_program": 122486.16730912599,
+    "time_program": 22512409.329058208,
+    "cost_machine": 122486.16730909783,
+    "time_machine": 22515703.36189136,
+    "differ_cost": 0,
+    "differ_time": 1372,
+    "largest_time_gap": 10.43279425026742,
+    "value_program": 0.005440828901019726,
+    "stock": 2979803.3618913596,
+    "down": 3294.0328334434535,
+    "waited": 1372
+   },
+   "doa": {
+    "cost_program": 99095.6843999754,
+    "time_program": 22512409.329058208,
+    "cost_machine": 99095.68439994333,
+    "time_machine": 22522153.282171015,
+    "differ_cost": 0,
+    "differ_time": 3567,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.004401824920270362,
+    "stock": 2233793.2821710133,
+    "down": 9743.953113102796,
+    "waited": 3567
+   },
+   "first": {
+    "cost_program": 816496.3731623285,
+    "time_program": 22512409.329058208,
+    "cost_machine": 816496.373162317,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.03626872456109904,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 19237.12618889234,
+    "time_program": 22512409.329058208,
+    "cost_machine": 19237.12618889234,
+    "time_machine": 22513148.899276063,
+    "differ_cost": 0,
+    "differ_time": 3920,
+    "largest_time_gap": 0.3845042940236567,
+    "value_program": 0.0008545121007577696
+   }
+  },
+  "0.05": {
+   "oh1": {
+    "cost_program": 143287.8694607043,
+    "time_program": 22512409.329058208,
+    "cost_machine": 143287.86946067621,
+    "time_machine": 22516824.474779606,
+    "differ_cost": 0,
+    "differ_time": 1777,
+    "largest_time_gap": 11.428367270943113,
+    "value_program": 0.006364839381085413,
+    "stock": 2777454.474779606,
+    "down": 4415.1457216959325,
+    "waited": 1777
+   },
+   "doa": {
+    "cost_program": 115555.21325245434,
+    "time_program": 22512409.329058208,
+    "cost_machine": 115555.21325239926,
+    "time_machine": 22525033.849819344,
+    "differ_cost": 0,
+    "differ_time": 4494,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.005132956298164845,
+    "stock": 2058613.8498193454,
+    "down": 12624.520761432,
+    "waited": 4494
+   },
+   "first": {
+    "cost_program": 1020620.4664529106,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1020620.4664528962,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.045335905701373795,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 23819.24901391618,
+    "time_program": 22512409.329058208,
+    "cost_machine": 23819.24901391618,
+    "time_machine": 22513534.360068694,
+    "differ_cost": 0,
+    "differ_time": 4814,
+    "largest_time_gap": 0.4759521657596224,
+    "value_program": 0.001058049747841567
+   }
+  },
+  "0.06": {
+   "oh1": {
+    "cost_program": 162188.03898251284,
+    "time_program": 22512409.329058208,
+    "cost_machine": 162188.03898248868,
+    "time_machine": 22517922.800038114,
+    "differ_cost": 0,
+    "differ_time": 2166,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.007204383884987661,
+    "stock": 2611242.800038114,
+    "down": 5513.470980201858,
+    "waited": 2166
+   },
+   "doa": {
+    "cost_program": 130451.42804316588,
+    "time_program": 22512409.329058208,
+    "cost_machine": 130451.42804311114,
+    "time_machine": 22527767.12934059,
+    "differ_cost": 0,
+    "differ_time": 5407,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.005794645350321695,
+    "stock": 1918227.1293405895,
+    "down": 15357.800282675767,
+    "waited": 5407
+   },
+   "first": {
+    "cost_program": 1224744.5597434924,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1224744.5597434754,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.05440308684164854,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 28313.481305121266,
+    "time_program": 22512409.329058208,
+    "cost_machine": 28313.481305121266,
+    "time_machine": 22514003.406003144,
+    "differ_cost": 0,
+    "differ_time": 5717,
+    "largest_time_gap": 0.5660297753039458,
+    "value_program": 0.0012576833021854862
+   }
+  },
+  "0.07": {
+   "oh1": {
+    "cost_program": 179711.13563313114,
+    "time_program": 22512409.329058208,
+    "cost_machine": 179711.1356330922,
+    "time_machine": 22519275.387561683,
+    "differ_cost": 0,
+    "differ_time": 2637,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.007982758886725042,
+    "stock": 2469215.387561682,
+    "down": 6866.0585037744195,
+    "waited": 2637
+   },
+   "doa": {
+    "cost_program": 144573.4405343848,
+    "time_program": 22512409.329058208,
+    "cost_machine": 144573.44053433632,
+    "time_machine": 22530788.289338555,
+    "differ_cost": 0,
+    "differ_time": 6282,
+    "largest_time_gap": 13.821242090791515,
+    "value_program": 0.006421944378373337,
+    "stock": 1802778.2893385564,
+    "down": 18378.96028063736,
+    "waited": 6282
+   },
+   "first": {
+    "cost_program": 1428868.6530340747,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1428868.6530340547,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.06347026798192332,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 32724.512073014714,
+    "time_program": 22512409.329058208,
+    "cost_machine": 32724.512073014714,
+    "time_machine": 22514560.59918806,
+    "differ_cost": 0,
+    "differ_time": 6629,
+    "largest_time_gap": 0.6540773457974467,
+    "value_program": 0.0014536210493816444
+   }
+  },
+  "0.08": {
+   "oh1": {
+    "cost_program": 196135.7359722086,
+    "time_program": 22512409.329058208,
+    "cost_machine": 196135.7359721604,
+    "time_machine": 22520576.54169451,
+    "differ_cost": 0,
+    "differ_time": 3060,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.008712338741950808,
+    "stock": 2349606.5416945117,
+    "down": 8167.212636599473,
+    "waited": 3060
+   },
+   "doa": {
+    "cost_program": 157925.40273681865,
+    "time_program": 22512409.329058208,
+    "cost_machine": 157925.402736772,
+    "time_machine": 22534054.381291382,
+    "differ_cost": 0,
+    "differ_time": 7207,
+    "largest_time_gap": 13.821242090791515,
+    "value_program": 0.00701503781440995,
+    "stock": 1703504.3812913815,
+    "down": 21645.05223346146,
+    "waited": 7207
+   },
+   "first": {
+    "cost_program": 1632992.746324657,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1632992.746324634,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.07253744912219807,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 37052.048666765455,
+    "time_program": 22512409.329058208,
+    "cost_machine": 37052.048666765455,
+    "time_machine": 22515149.423819423,
+    "differ_cost": 0,
+    "differ_time": 7474,
+    "largest_time_gap": 0.7407039438032825,
+    "value_program": 0.0016458499898960172
+   }
+  },
+  "0.09": {
+   "oh1": {
+    "cost_program": 211796.31799062638,
+    "time_program": 22512409.329058208,
+    "cost_machine": 211796.31799058462,
+    "time_machine": 22521994.171604123,
+    "differ_cost": 0,
+    "differ_time": 3518,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.009407980944858146,
+    "stock": 2246794.171604121,
+    "down": 9584.842546213744,
+    "waited": 3518
+   },
+   "doa": {
+    "cost_program": 170409.79489679245,
+    "time_program": 22512409.329058208,
+    "cost_machine": 170409.7948967672,
+    "time_machine": 22537304.884362098,
+    "differ_cost": 0,
+    "differ_time": 8161,
+    "largest_time_gap": 13.821242090791515,
+    "value_program": 0.007569593836268498,
+    "stock": 1616824.884362098,
+    "down": 24895.55530417841,
+    "waited": 8161
+   },
+   "first": {
+    "cost_program": 1837116.8396152388,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1837116.8396152132,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.08160463026247282,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 41303.50708016395,
+    "time_program": 22512409.329058208,
+    "cost_machine": 41303.50708016395,
+    "time_machine": 22515803.611136124,
+    "differ_cost": 0,
+    "differ_time": 8308,
+    "largest_time_gap": 0.8255662869772777,
+    "value_program": 0.0018346995417700973
+   }
+  },
+  "0.1": {
+   "oh1": {
+    "cost_program": 226157.65734325378,
+    "time_program": 22512409.329058208,
+    "cost_machine": 226157.65734319808,
+    "time_machine": 22523405.442182824,
+    "differ_cost": 0,
+    "differ_time": 3980,
+    "largest_time_gap": 13.346498685871211,
+    "value_program": 0.010045910859098391,
+    "stock": 2151615.4421828254,
+    "down": 10996.113124915542,
+    "waited": 3980
+   },
+   "doa": {
+    "cost_program": 182214.13605534556,
+    "time_program": 22512409.329058208,
+    "cost_machine": 182214.1360553029,
+    "time_machine": 22540589.513739288,
+    "differ_cost": 0,
+    "differ_time": 9071,
+    "largest_time_gap": 13.821242090791515,
+    "value_program": 0.008093942029569891,
+    "stock": 1540339.513739291,
+    "down": 28180.184681373805,
+    "waited": 9071
+   },
+   "first": {
+    "cost_program": 2041240.9329058211,
+    "time_program": 22512409.329058208,
+    "cost_machine": 2041240.9329057925,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.09067181140274759,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 45476.74430072482,
+    "time_program": 22512409.329058208,
+    "cost_machine": 45476.74430072482,
+    "time_machine": 22516526.430326305,
+    "differ_cost": 0,
+    "differ_time": 9142,
+    "largest_time_gap": 0.909070422230343,
+    "value_program": 0.002020074512505646
+   }
+  },
+  "0.2": {
+   "oh1": {
+    "cost_program": 334248.40363763174,
+    "time_program": 22512409.329058208,
+    "cost_machine": 334248.40363756265,
+    "time_machine": 22541273.110579565,
+    "differ_cost": 0,
+    "differ_time": 9255,
+    "largest_time_gap": 13.821242090791515,
+    "value_program": 0.014847295940297068,
+    "stock": 1526923.1105795635,
+    "down": 28863.781521649908,
+    "waited": 9255
+   },
+   "doa": {
+    "cost_program": 275060.24985135114,
+    "time_program": 22512409.329058208,
+    "cost_machine": 275060.2498511878,
+    "time_machine": 22572501.315757595,
+    "differ_cost": 0,
+    "differ_time": 17245,
+    "largest_time_gap": 15.265744108987576,
+    "value_program": 0.012218161362956087,
+    "stock": 1074841.3157575962,
+    "down": 60091.98669966856,
+    "waited": 17245
+   },
+   "first": {
+    "cost_program": 4082481.8658116423,
+    "time_program": 22512409.329058208,
+    "cost_machine": 4082481.865811585,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.18134362280549518,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 83338.90409704852,
+    "time_program": 22512409.329058208,
+    "cost_machine": 83338.90409704852,
+    "time_machine": 22526356.860962715,
+    "differ_cost": 0,
+    "differ_time": 16789,
+    "largest_time_gap": 1.6666627405504073,
+    "value_program": 0.0037019095947885806
+   }
+  },
+  "0.3": {
+   "oh1": {
+    "cost_program": 401644.6886335689,
+    "time_program": 22512409.329058208,
+    "cost_machine": 401644.6886333687,
+    "time_machine": 22564172.321300995,
+    "differ_cost": 0,
+    "differ_time": 15191,
+    "largest_time_gap": 14.6111727793608,
+    "value_program": 0.01784103526027933,
+    "stock": 1166272.3213009948,
+    "down": 51762.9922430703,
+    "waited": 15191
+   },
+   "doa": {
+    "cost_program": 339780.53661954217,
+    "time_program": 22512409.329058208,
+    "cost_machine": 339780.5366194195,
+    "time_machine": 22603351.435136434,
+    "differ_cost": 0,
+    "differ_time": 24167,
+    "largest_time_gap": 15.514225381972892,
+    "value_program": 0.015093032986965358,
+    "stock": 829461.4351364347,
+    "down": 90942.10607848912,
+    "waited": 24167
+   },
+   "first": {
+    "cost_program": 6123722.798717463,
+    "time_program": 22512409.329058208,
+    "cost_machine": 6123722.798717378,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.27201543420824276,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 115402.85772624731,
+    "time_program": 22512409.329058208,
+    "cost_machine": 115402.85772624731,
+    "time_machine": 22539000.143680356,
+    "differ_cost": 0,
+    "differ_time": 23145,
+    "largest_time_gap": 2.3076170326387455,
+    "value_program": 0.005126188673963451
+   }
+  },
+  "0.4": {
+   "oh1": {
+    "cost_program": 441425.063672933,
+    "time_program": 22512409.329058208,
+    "cost_machine": 441425.06367271685,
+    "time_machine": 22592610.280521907,
+    "differ_cost": 0,
+    "differ_time": 21802,
+    "largest_time_gap": 15.514225381972892,
+    "value_program": 0.019608077359501343,
+    "stock": 903060.280521907,
+    "down": 80200.95146395403,
+    "waited": 21802
+   },
+   "doa": {
+    "cost_program": 390544.6423330016,
+    "time_program": 22512409.329058208,
+    "cost_machine": 390544.6423328922,
+    "time_machine": 22632758.55099345,
+    "differ_cost": 0,
+    "differ_time": 30089,
+    "largest_time_gap": 15.73200564593563,
+    "value_program": 0.017347971806327307,
+    "stock": 675488.5509934522,
+    "down": 120349.22193551136,
+    "waited": 30089
+   },
+   "first": {
+    "cost_program": 8164963.7316232845,
+    "time_program": 22512409.329058208,
+    "cost_machine": 8164963.73162317,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.36268724561099036,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 142851.0010454223,
+    "time_program": 22512409.329058208,
+    "cost_machine": 142851.0010454223,
+    "time_machine": 22553420.235788308,
+    "differ_cost": 0,
+    "differ_time": 28731,
+    "largest_time_gap": 2.856918327610231,
+    "value_program": 0.006345433709800016
+   }
+  },
+  "0.5": {
+   "oh1": {
+    "cost_program": 464404.23566590715,
+    "time_program": 22512409.329058208,
+    "cost_machine": 464404.2356658082,
+    "time_machine": 22628139.043149166,
+    "differ_cost": 0,
+    "differ_time": 29179,
+    "largest_time_gap": 15.73200564593563,
+    "value_program": 0.02062881093168784,
+    "stock": 697349.0431491644,
+    "down": 115729.71409122601,
+    "waited": 29179
+   },
+   "doa": {
+    "cost_program": 432717.0460919967,
+    "time_program": 22512409.329058208,
+    "cost_machine": 432717.0460919088,
+    "time_machine": 22661050.916766558,
+    "differ_cost": 0,
+    "differ_time": 35383,
+    "largest_time_gap": 16.357027905083328,
+    "value_program": 0.01922126769139104,
+    "stock": 568150.9167665567,
+    "down": 148641.58770863048,
+    "waited": 35383
+   },
+   "first": {
+    "cost_program": 10206204.664529104,
+    "time_program": 22512409.329058208,
+    "cost_machine": 10206204.664528962,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.45335905701373785,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 166628.0321870764,
+    "time_program": 22512409.329058208,
+    "cost_machine": 166628.0321870764,
+    "time_machine": 22568061.574163526,
+    "differ_cost": 0,
+    "differ_time": 33460,
+    "largest_time_gap": 3.3333080339705248,
+    "value_program": 0.007401608142048081
+   }
+  },
+  "0.6": {
+   "oh1": {
+    "cost_program": 477997.27381739207,
+    "time_program": 22512409.329058208,
+    "cost_machine": 477997.27381734777,
+    "time_machine": 22673296.626797047,
+    "differ_cost": 0,
+    "differ_time": 37624,
+    "largest_time_gap": 16.515153702013833,
+    "value_program": 0.021232612948291166,
+    "stock": 528516.6267970498,
+    "down": 160887.29773911787,
+    "waited": 37624
+   },
+   "doa": {
+    "cost_program": 468227.3893318222,
+    "time_program": 22512409.329058208,
+    "cost_machine": 468227.3893317961,
+    "time_machine": 22687815.448993575,
+    "differ_cost": 0,
+    "differ_time": 40060,
+    "largest_time_gap": 16.515153702013833,
+    "value_program": 0.020798635209935135,
+    "stock": 488035.44899357355,
+    "down": 175406.11993565192,
+    "waited": 40060
+   },
+   "first": {
+    "cost_program": 12247445.597434927,
+    "time_program": 22512409.329058208,
+    "cost_machine": 12247445.597434755,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.5440308684164855,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 187433.94613588438,
+    "time_program": 22512409.329058208,
+    "cost_machine": 187433.94613588438,
+    "time_machine": 22582767.04699631,
+    "differ_cost": 0,
+    "differ_time": 37613,
+    "largest_time_gap": 3.7499944128039715,
+    "value_program": 0.008325805709918014
+   }
+  },
+  "0.7": {
+   "oh1": {
+    "cost_program": 487267.3989108979,
+    "time_program": 22512409.329058208,
+    "cost_machine": 487267.39891095925,
+    "time_machine": 22732422.192922868,
+    "differ_cost": 0,
+    "differ_time": 47317,
+    "largest_time_gap": 17.091070688373122,
+    "value_program": 0.021644391401588046,
+    "stock": 381792.19292286737,
+    "down": 220012.86386495215,
+    "waited": 47317
+   },
+   "doa": {
+    "cost_program": 498158.9795457228,
+    "time_program": 22512409.329058208,
+    "cost_machine": 498158.97954577784,
+    "time_machine": 22712035.47564924,
+    "differ_cost": 0,
+    "differ_time": 44079,
+    "largest_time_gap": 16.592457754563043,
+    "value_program": 0.02212819482198723,
+    "stock": 426475.47564924037,
+    "down": 199626.14659130963,
+    "waited": 44079
+   },
+   "first": {
+    "cost_program": 14288686.530340746,
+    "time_program": 22512409.329058208,
+    "cost_machine": 14288686.530340547,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.634702679819233,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 205811.2229062702,
+    "time_program": 22512409.329058208,
+    "cost_machine": 205811.2229062702,
+    "time_machine": 22597066.795273222,
+    "differ_cost": 0,
+    "differ_time": 41248,
+    "largest_time_gap": 4.11741553359505,
+    "value_program": 0.009142123346194514
+   }
+  },
+  "0.8": {
+   "oh1": {
+    "cost_program": 502642.42199129745,
+    "time_program": 22512409.329058208,
+    "cost_machine": 502642.42199142405,
+    "time_machine": 22813913.195027426,
+    "differ_cost": 0,
+    "differ_time": 58694,
+    "largest_time_gap": 17.820029490525883,
+    "value_program": 0.02232734909197412,
+    "stock": 251423.1950274234,
+    "down": 301503.8659694853,
+    "waited": 58694
+   },
+   "doa": {
+    "cost_program": 523911.0195349513,
+    "time_program": 22512409.329058208,
+    "cost_machine": 523911.0195350086,
+    "time_machine": 22734937.971440513,
+    "differ_cost": 0,
+    "differ_time": 47702,
+    "largest_time_gap": 17.091070688373122,
+    "value_program": 0.023272099040003942,
+    "stock": 376727.9714405114,
+    "down": 222528.6423825995,
+    "waited": 47702
+   },
+   "first": {
+    "cost_program": 16329927.463246569,
+    "time_program": 22512409.329058208,
+    "cost_machine": 16329927.46324634,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.7253744912219807,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 222120.125561415,
+    "time_program": 22512409.329058208,
+    "cost_machine": 222120.125561415,
+    "time_machine": 22611418.585899793,
+    "differ_cost": 0,
+    "differ_time": 44602,
+    "largest_time_gap": 4.444416634140339,
+    "value_program": 0.009866563916582236
+   }
+  },
+  "0.9": {
+   "oh1": {
+    "cost_program": 547841.9574939695,
+    "time_program": 22512409.329058208,
+    "cost_machine": 547841.957494159,
+    "time_machine": 22943534.887659002,
+    "differ_cost": 0,
+    "differ_time": 73138,
+    "largest_time_gap": 18.147156563125236,
+    "value_program": 0.024335110004722365,
+    "stock": 129684.8876590028,
+    "down": 431125.5586010564,
+    "waited": 73138
+   },
+   "doa": {
+    "cost_program": 547320.8259676851,
+    "time_program": 22512409.329058208,
+    "cost_machine": 547320.8259678573,
+    "time_machine": 22756851.660539877,
+    "differ_cost": 0,
+    "differ_time": 50934,
+    "largest_time_gap": 17.091070688373122,
+    "value_program": 0.02431196137062163,
+    "stock": 336531.66053987574,
+    "down": 244442.33148196916,
+    "waited": 50934
+   },
+   "first": {
+    "cost_program": 18371168.39615239,
+    "time_program": 22512409.329058208,
+    "cost_machine": 18371168.39615213,
+    "time_machine": 22512409.329057924,
+    "differ_cost": 0,
+    "differ_time": 0,
+    "largest_time_gap": 1.8625883058120962e-09,
+    "value_program": 0.8160463026247282,
+    "stock": 20412409.329057924,
+    "down": 0.0,
+    "waited": 0
+   },
+   "never": {
+    "cost_program": 1600090.6709417892,
+    "time_program": 22512409.329058208,
+    "cost_machine": 1600090.6709421023,
+    "time_machine": 24112500.0,
+    "differ_cost": 0,
+    "differ_time": 100000,
+    "largest_time_gap": 20.999975857491677,
+    "value_program": 0.07107594072023422,
+    "stock": 0.0,
+    "down": 1600090.6709421023,
+    "waited": 100000
+   },
+   "perfect": {
+    "cost_program": 236681.41180608113,
+    "time_program": 22512409.329058208,
+    "cost_machine": 236681.41180608113,
+    "time_machine": 22625004.074139103,
+    "differ_cost": 0,
+    "differ_time": 47562,
+    "largest_time_gap": 4.736837054071486,
+    "value_program": 0.010513375460909965
+   }
+  }
+ },
+ "threshold": {
+  "0.01": {
+   "stock": 4297605.510493614,
+   "down": 636.1814356971618,
+   "time_machine": 22513045.510493614
+  },
+  "0.02": {
+   "stock": 3627272.4411758324,
+   "down": 1533.1121179188003,
+   "time_machine": 22513942.441175833
+  },
+  "0.03": {
+   "stock": 3246726.5356972627,
+   "down": 2357.2066393482173,
+   "time_machine": 22514766.535697263
+  },
+  "0.04": {
+   "stock": 2979803.3618913596,
+   "down": 3294.0328334434535,
+   "time_machine": 22515703.36189136
+  },
+  "0.05": {
+   "stock": 2777454.474779606,
+   "down": 4415.1457216959325,
+   "time_machine": 22516824.474779606
+  },
+  "0.06": {
+   "stock": 2611242.800038114,
+   "down": 5513.470980201858,
+   "time_machine": 22517922.800038114
+  },
+  "0.07": {
+   "stock": 2469215.387561682,
+   "down": 6866.0585037744195,
+   "time_machine": 22519275.387561683
+  },
+  "0.08": {
+   "stock": 2349606.5416945117,
+   "down": 8167.212636599473,
+   "time_machine": 22520576.54169451
+  },
+  "0.09": {
+   "stock": 2246794.171604121,
+   "down": 9584.842546213744,
+   "time_machine": 22521994.171604123
+  },
+  "0.10": {
+   "stock": 2151615.4421828254,
+   "down": 10996.113124915542,
+   "time_machine": 22523405.442182824
+  },
+  "0.11": {
+   "stock": 2064505.1934576046,
+   "down": 12505.864399690056,
+   "time_machine": 22524915.193457603
+  },
+  "0.12": {
+   "stock": 1986559.225696243,
+   "down": 13879.896638334847,
+   "time_machine": 22526289.225696243
+  },
+  "0.13": {
+   "stock": 1913959.4897917986,
+   "down": 15480.160733887255,
+   "time_machine": 22527889.4897918
+  },
+  "0.14": {
+   "stock": 1848210.3247750446,
+   "down": 17110.99571712964,
+   "time_machine": 22529520.324775044
+  },
+  "0.15": {
+   "stock": 1787475.6655089103,
+   "down": 18906.336450993273,
+   "time_machine": 22531315.66550891
+  },
+  "0.16": {
+   "stock": 1728406.752920018,
+   "down": 20847.423862094944,
+   "time_machine": 22533256.752920017
+  },
+  "0.17": {
+   "stock": 1673069.9218118577,
+   "down": 22800.592753942783,
+   "time_machine": 22535209.92181186
+  },
+  "0.18": {
+   "stock": 1621597.9231685481,
+   "down": 24728.594110625676,
+   "time_machine": 22537137.923168547
+  },
+  "0.19": {
+   "stock": 1571563.86414775,
+   "down": 26714.53508983063,
+   "time_machine": 22539123.864147753
+  },
+  "0.20": {
+   "stock": 1526923.1105795635,
+   "down": 28863.781521649908,
+   "time_machine": 22541273.110579565
+  },
+  "0.21": {
+   "stock": 1483221.5111574782,
+   "down": 30982.18209956286,
+   "time_machine": 22543391.51115748
+  },
+  "0.22": {
+   "stock": 1441221.5125720308,
+   "down": 32982.18351410588,
+   "time_machine": 22545391.51257203
+  },
+  "0.23": {
+   "stock": 1403335.0997442545,
+   "down": 35115.77068632551,
+   "time_machine": 22547525.099744253
+  },
+  "0.24": {
+   "stock": 1365526.7647230842,
+   "down": 37307.43566515226,
+   "time_machine": 22549716.76472308
+  },
+  "0.25": {
+   "stock": 1330703.9812188996,
+   "down": 39464.65216097164,
+   "time_machine": 22551873.9812189
+  },
+  "0.26": {
+   "stock": 1295622.1159894855,
+   "down": 41912.78693156265,
+   "time_machine": 22554322.115989488
+  },
+  "0.27": {
+   "stock": 1261128.4322984153,
+   "down": 44319.1032404924,
+   "time_machine": 22556728.432298414
+  },
+  "0.28": {
+   "stock": 1229430.3969616715,
+   "down": 46671.06790374024,
+   "time_machine": 22559080.39696167
+  },
+  "0.29": {
+   "stock": 1198136.6575981285,
+   "down": 49017.32854019781,
+   "time_machine": 22561426.657598127
+  },
+  "0.30": {
+   "stock": 1166272.3213009948,
+   "down": 51762.9922430703,
+   "time_machine": 22564172.321300995
+  },
+  "0.31": {
+   "stock": 1136786.303631337,
+   "down": 54396.97457341447,
+   "time_machine": 22566806.30363134
+  },
+  "0.32": {
+   "stock": 1107231.7847219657,
+   "down": 57042.45566403733,
+   "time_machine": 22569451.784721967
+  },
+  "0.33": {
+   "stock": 1079051.8058569375,
+   "down": 59652.47679900976,
+   "time_machine": 22572061.805856936
+  },
+  "0.34": {
+   "stock": 1051337.6446440509,
+   "down": 62328.31558611245,
+   "time_machine": 22574737.644644048
+  },
+  "0.35": {
+   "stock": 1024291.0039810662,
+   "down": 65211.6749231291,
+   "time_machine": 22577621.003981065
+  },
+  "0.36": {
+   "stock": 999214.7552436391,
+   "down": 67885.42618570545,
+   "time_machine": 22580294.75524364
+  },
+  "0.37": {
+   "stock": 974115.4721749993,
+   "down": 70876.14311705889,
+   "time_machine": 22583285.472175
+  },
+  "0.38": {
+   "stock": 949919.0121707385,
+   "down": 73839.68311279688,
+   "time_machine": 22586249.01217074
+  },
+  "0.39": {
+   "stock": 927164.029530445,
+   "down": 76944.70047249056,
+   "time_machine": 22589354.029530443
+  },
+  "0.40": {
+   "stock": 903060.280521907,
+   "down": 80200.95146395403,
+   "time_machine": 22592610.280521907
+  },
+  "0.41": {
+   "stock": 880378.687791279,
+   "down": 83629.35873332858,
+   "time_machine": 22596038.68779128
+  },
+  "0.42": {
+   "stock": 857599.6623313724,
+   "down": 86960.33327342643,
+   "time_machine": 22599369.662331372
+  },
+  "0.43": {
+   "stock": 835673.9898728273,
+   "down": 90144.66081487971,
+   "time_machine": 22602553.989872828
+  },
+  "0.44": {
+   "stock": 814692.011481999,
+   "down": 93392.68242405611,
+   "time_machine": 22605802.011482
+  },
+  "0.45": {
+   "stock": 793869.9336233977,
+   "down": 96830.60456546083,
+   "time_machine": 22609239.9336234
+  },
+  "0.46": {
+   "stock": 774424.2367864859,
+   "down": 100454.9077285605,
+   "time_machine": 22612864.236786485
+  },
+  "0.47": {
+   "stock": 755693.41864657,
+   "down": 104144.08958864337,
+   "time_machine": 22616553.41864657
+  },
+  "0.48": {
+   "stock": 735957.0564413198,
+   "down": 107767.72738338908,
+   "time_machine": 22620177.056441322
+  },
+  "0.49": {
+   "stock": 716618.3196582467,
+   "down": 111588.99060030887,
+   "time_machine": 22623998.319658246
+  },
+  "0.50": {
+   "stock": 697349.0431491644,
+   "down": 115729.71409122601,
+   "time_machine": 22628139.043149166
+  },
+  "0.51": {
+   "stock": 679146.1143959521,
+   "down": 119696.78533800921,
+   "time_machine": 22632106.114395954
+  },
+  "0.52": {
+   "stock": 660520.9734771122,
+   "down": 123751.64441917423,
+   "time_machine": 22636160.97347711
+  },
+  "0.53": {
+   "stock": 642888.9082182241,
+   "down": 128009.57916029508,
+   "time_machine": 22640418.908218224
+  },
+  "0.54": {
+   "stock": 625566.4393911472,
+   "down": 132337.11033320954,
+   "time_machine": 22644746.439391147
+  },
+  "0.55": {
+   "stock": 609154.4362902881,
+   "down": 136575.10723234637,
+   "time_machine": 22648984.436290286
+  },
+  "0.56": {
+   "stock": 592493.8992815625,
+   "down": 141414.57022362642,
+   "time_machine": 22653823.89928156
+  },
+  "0.57": {
+   "stock": 576484.6253497831,
+   "down": 146185.2962918469,
+   "time_machine": 22658594.625349782
+  },
+  "0.58": {
+   "stock": 559943.7176966127,
+   "down": 151084.3886386903,
+   "time_machine": 22663493.717696615
+  },
+  "0.59": {
+   "stock": 544266.2336396719,
+   "down": 156056.904581748,
+   "time_machine": 22668466.233639672
+  },
+  "0.60": {
+   "stock": 528516.6267970498,
+   "down": 160887.29773911787,
+   "time_machine": 22673296.626797047
+  },
+  "0.61": {
+   "stock": 512307.9636057497,
+   "down": 166508.63454783097,
+   "time_machine": 22678917.96360575
+  },
+  "0.62": {
+   "stock": 497239.1026181385,
+   "down": 171979.77356021752,
+   "time_machine": 22684389.10261814
+  },
+  "0.63": {
+   "stock": 482471.5855598562,
+   "down": 177422.2565019322,
+   "time_machine": 22689831.58555986
+  },
+  "0.64": {
+   "stock": 467770.2588788181,
+   "down": 183010.92982089065,
+   "time_machine": 22695420.25887882
+  },
+  "0.65": {
+   "stock": 453563.06411278364,
+   "down": 188503.73505485212,
+   "time_machine": 22700913.064112782
+  },
+  "0.66": {
+   "stock": 439157.6364969291,
+   "down": 194478.30743900395,
+   "time_machine": 22706887.63649693
+  },
+  "0.67": {
+   "stock": 424285.9654993887,
+   "down": 200566.636441455,
+   "time_machine": 22712975.965499386
+  },
+  "0.68": {
+   "stock": 409568.6920212515,
+   "down": 206929.36296332034,
+   "time_machine": 22719338.69202125
+  },
+  "0.69": {
+   "stock": 395463.94251101324,
+   "down": 213524.6134530941,
+   "time_machine": 22725933.94251101
+  },
+  "0.70": {
+   "stock": 381792.19292286737,
+   "down": 220012.86386495215,
+   "time_machine": 22732422.192922868
+  },
+  "0.71": {
+   "stock": 368170.13352124917,
+   "down": 226920.80446333464,
+   "time_machine": 22739330.133521248
+  },
+  "0.72": {
+   "stock": 354679.4395140452,
+   "down": 234200.11045613073,
+   "time_machine": 22746609.439514045
+  },
+  "0.73": {
+   "stock": 341007.79024983005,
+   "down": 241898.46119191818,
+   "time_machine": 22754307.790249832
+  },
+  "0.74": {
+   "stock": 327400.3205677232,
+   "down": 249300.99150981056,
+   "time_machine": 22761710.320567723
+  },
+  "0.75": {
+   "stock": 314250.351158894,
+   "down": 257131.02210098703,
+   "time_machine": 22769540.351158895
+  },
+  "0.76": {
+   "stock": 301246.4845980039,
+   "down": 265317.15554008854,
+   "time_machine": 22777726.484598003
+  },
+  "0.77": {
+   "stock": 288411.72205182386,
+   "down": 274302.3929939037,
+   "time_machine": 22786711.722051825
+  },
+  "0.78": {
+   "stock": 276143.6628420446,
+   "down": 282834.3337841247,
+   "time_machine": 22795243.662842046
+  },
+  "0.79": {
+   "stock": 263639.8825348364,
+   "down": 291990.55347690184,
+   "time_machine": 22804399.882534835
+  },
+  "0.80": {
+   "stock": 251423.1950274234,
+   "down": 301503.8659694853,
+   "time_machine": 22813913.195027426
+  },
+  "0.81": {
+   "stock": 238905.77113368348,
+   "down": 311226.4420757516,
+   "time_machine": 22823635.771133684
+  },
+  "0.82": {
+   "stock": 226432.59025430208,
+   "down": 321873.26119637175,
+   "time_machine": 22834282.590254303
+  },
+  "0.83": {
+   "stock": 213667.62373336387,
+   "down": 332778.29467541905,
+   "time_machine": 22845187.623733364
+  },
+  "0.84": {
+   "stock": 201574.74745959588,
+   "down": 344685.4184016398,
+   "time_machine": 22857094.747459598
+  },
+  "0.85": {
+   "stock": 188893.81901591466,
+   "down": 356824.4899579621,
+   "time_machine": 22869233.819015916
+  },
+  "0.86": {
+   "stock": 177007.38623553622,
+   "down": 370198.057177595,
+   "time_machine": 22882607.38623554
+  },
+  "0.87": {
+   "stock": 164667.9402121318,
+   "down": 383578.6111541847,
+   "time_machine": 22895987.940212134
+  },
+  "0.88": {
+   "stock": 152854.91464152848,
+   "down": 398925.5855835857,
+   "time_machine": 22911334.91464153
+  },
+  "0.89": {
+   "stock": 141171.56706536986,
+   "down": 414592.2380074233,
+   "time_machine": 22927001.56706537
+  },
+  "0.90": {
+   "stock": 129684.8876590028,
+   "down": 431125.5586010564,
+   "time_machine": 22943534.887659002
+  },
+  "0.91": {
+   "stock": 117286.35391985919,
+   "down": 449437.024861922,
+   "time_machine": 22961846.35391986
+  },
+  "0.92": {
+   "stock": 105587.46867680275,
+   "down": 470098.13961886696,
+   "time_machine": 22982507.4686768
+  },
+  "0.93": {
+   "stock": 93789.34773149778,
+   "down": 492460.01867353794,
+   "time_machine": 23004869.347731497
+  },
+  "0.94": {
+   "stock": 81585.33414860768,
+   "down": 518396.0050906358,
+   "time_machine": 23030805.33414861
+  },
+  "0.95": {
+   "stock": 68897.28569531665,
+   "down": 548137.9566373383,
+   "time_machine": 23060547.285695314
+  },
+  "0.96": {
+   "stock": 56621.170830892566,
+   "down": 582951.8417728839,
+   "time_machine": 23095361.17083089
+  },
+  "0.97": {
+   "stock": 43994.25024763699,
+   "down": 625514.9211896532,
+   "time_machine": 23137924.25024764
+  },
+  "0.98": {
+   "stock": 31456.985852995174,
+   "down": 680497.6567950196,
+   "time_machine": 23192906.985852994
+  },
+  "0.99": {
+   "stock": 17875.86628553502,
+   "down": 764756.5372275582,
+   "time_machine": 23277165.866285536
+  }
+ },
+ "seconds": 354.3
+}

@@ -1,0 +1,39 @@
+{
+ "frozen_at": "2026-12-30T19:32:57+03:00",
+ "plan": {
+  "RESS_R1_EXTERNAL_EVALUATOR_PLAN.md": "8c84c57ec9274654849a988e95eade5fd1988399284cf4371c54d43759a97a17"
+ },
+ "files": {
+  "analyze_external.py": "690050ea0cd59dd72bf3b6813f49191ba34c4d1c9b34cdd6bebf79f3bb796d8a",
+  "boundaries.py": "7eb4fb58b1baa3f92f91311c3bac370225d5a4a098de344eb7829740675381ab",
+  "external.py": "e9673871e9586cbd79e67fd4a47283b3c4da7a7cd0fef2ac41e29438db1f0de7",
+  "freeze.py": "7838fb8e0f36f57e26c513b7f06d397aa699b3c1c355eabd652f1640f501b06b",
+  "machine.py": "e82855e227c798868c556795fa2c796ccd589ea3d721fda6715b97ac0ea6eca7",
+  "plain_machine.py": "7600774fd404b61dfd3c11f8c2b0f4d460def81639b4523884b4158ade4f9382",
+  "run_external.py": "5ffbf661674404dafc2a75e45d46067f03adb7d2e9d5b15bc39a0f421e6d5d17",
+  "test_machines.py": "301f860467891147f3e9368ec681790d91c34e5ff7d5aa95056f28e6b8fa0de0"
+ },
+ "external_commit": "6101479d16121a85d23d202881aed8773f63df1e",
+ "external": {
+  "basic_agent.py": "d71ddb2dc8f16281605640d9e26e040eb7acb55cbac2d40b5e944d0b106492de",
+  "config.py": "f5e2294010da7bcf20f05e6b8008488de9f165653306ba2ffb27a3fd2e430ece",
+  "low_data_script.py": "6f1a1b855663a6117495744cf6c5ff508ff7ea9e793b2c1c6183de6f158e9112",
+  "my_utils.py": "ae47670f195fd94d18dacd1964f0b631db5306e7beb5fdc66e2d8199cabe7e57",
+  "order_agent.py": "2452d08157bd8a603d6037a19169306354c775fd016d47171469eadebf0a2fbf",
+  "parallelizer.py": "e4f5548a58a4f314f9962fcb8aaef8d210de4d82abdd4f6fb8b13dcf0facf4f4",
+  "replacement_agent.py": "a02c5fe3def63e0c68d5684a62b72dd926f8f427df35a0f9968aa788c7dcd683",
+  "saver.py": "0ff6b796f63615169adbef88271cdab9569ba405772fe1323165400d4e9416d4",
+  "simulator.py": "d9382d6858319ff5a8f46394e2fe8495602cb353b1f155c01127732c3b770be7"
+ },
+ "files_as_run": {
+  "analyze_external.py": "bfa4013201c1bfbbf1b2b133592f1d7edb198c83ac0214cb52f4bec70d8f8ce1",
+  "boundaries.py": "3bb8c41f7117e045a54dbb64fa72f81d49718f0265e9251b97a6bd82a681fc6b",
+  "external.py": "e9673871e9586cbd79e67fd4a47283b3c4da7a7cd0fef2ac41e29438db1f0de7",
+  "freeze.py": "7838fb8e0f36f57e26c513b7f06d397aa699b3c1c355eabd652f1640f501b06b",
+  "machine.py": "e82855e227c798868c556795fa2c796ccd589ea3d721fda6715b97ac0ea6eca7",
+  "plain_machine.py": "7600774fd404b61dfd3c11f8c2b0f4d460def81639b4523884b4158ade4f9382",
+  "run_external.py": "b43b1336a650a77d09fdf67af47aa59c0dce46219e698328aa2f3b5c32ec8b03",
+  "test_machines.py": "301f860467891147f3e9368ec681790d91c34e5ff7d5aa95056f28e6b8fa0de0"
+ },
+ "note": "files: digests of the copies in this repository; files_as_run: digests of the files as they were run. They differ where folder names or headers changed."
+}

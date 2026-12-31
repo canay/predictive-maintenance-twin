@@ -1,6 +1,6 @@
 {
   "run_id": "cmapss_external_20260614_121237",
-  "base_dir": "<controlled-workspace>/codex/predictive_maintenance_twin/cmapss_external_20260614_121237/fh8",
+  "base_dir": "<controlled-workspace>/predictive_maintenance_twin/cmapss_external_20260614_121237/fh8",
   "created_at": "2026-06-14T12:13:21+03:00",
   "datasets": [
     "FD001",
