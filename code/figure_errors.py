@@ -1,8 +1,8 @@
 """Four-panel figure with the consequences of the four evaluation errors, drawn from the single records and not from counts.
 
     python code/figure_errors.py OUT_DIR
-Study 1: (a) the 12 cost comparisons with the ungated policy in four steps, (b) failures that the mode-aware rule adds, 75 pool records per policy.
-Study 2: (c) the 24 test populations in the plane of the two acceptance limits, (d) distribution of the largest of 12 bootstrap statistics.
+Tool replacement: (a) the 12 cost comparisons with the ungated policy in four steps, (b) failures that the mode-aware rule adds, 75 pool records per policy.
+Multi-component repair: (c) the 24 test populations in the plane of the two acceptance limits, (d) distribution of the largest of 12 bootstrap statistics.
 Every value is read from result files; the 100,000 bootstrap resamples are replayed and compared with the stored ones.
 F08_LAYOUT=grid gives two rows of two panels; the default has panel (a) in full width.
 """
@@ -25,12 +25,13 @@ import figures_base as B  # noqa: E402  (fonts, axes, and saving of the other fi
 plt, note, dress, save, ROOT, INK = B.plt, B.note, B.dress, B.save, B.ROOT, B.INK
 E = ROOT / "experiments"
 BLUE, TEAL, VIOLET, GRAY = "#1f5fa8", "#0a9c86", "#7a5fd0", "#8a8f98"
+TAG = {1: "Tool replacement", 2: "Multi-component repair"}
 SOFT_T, SOFT_V = "#e6f5f2", "#efecfa"
 
 # ------------------------------------------------------------------ data
 REACH = [p for p in (ROOT / "q1-audit/ress_r1_build/gen/m_reach.json", ROOT / "code/reach.json") if p.is_file()][0]                # project folder or public archive
 reach = json.loads(REACH.read_text(encoding="utf-8"))
-new = json.loads((E / "study1_main_comparison/results/contrasts.json").read_text(encoding="utf-8"))["0"]["gates"]
+new = json.loads((E / "tool_renewal_plan/results/contrasts.json").read_text(encoding="utf-8"))["0"]["gates"]
 SAME = {"abs_existing": "abs_top2", "counterfactual_reset": "wear_reset"}                                      # names of the two families in the later files
 later = lambda k: "|".join([k.split("|")[0], SAME.get(k.split("|")[1], k.split("|")[1])])      # noqa: E731
 assert len(reach) == 12 and {later(k) for k in reach} == set(new)
@@ -38,7 +39,7 @@ steps = {k: [-v[0], -v[2], -v[4], new[later(k)]["ungated"]["percent"]] for k, v 
 cheaper = [sum(v[i] > 0 for v in steps.values()) for i in range(4)]
 assert cheaper == [0, 6, 0, 0], cheaper
 
-rows = list(csv.DictReader((E / "study1_rescored/processed/mechanism_corrected_evaluation_rows.csv").open(encoding="utf-8")))
+rows = list(csv.DictReader((E / "tool_shared_pools_rescored/processed/mechanism_corrected_evaluation_rows.csv").open(encoding="utf-8")))
 
 
 def added(family, arm):
@@ -51,7 +52,7 @@ clouds = [("Ungated policy", added("signed_top", "ungated"), GRAY), ("Absolute t
           ("Signed top-k", added("signed_top", "gate"), TEAL), ("Signed share", added("signed_share", "gate"), TEAL)]
 assert [round(float(v.mean()), 1) for _, v, _ in clouds] == [19.5, 21.4, 20.5, 3.0, 3.0]
 
-cal = E / "study2_calibration"
+cal = E / "multi_component_repair"
 pops = [(s, float(m["nrmse"]), float(m["r2"])) for s, c in json.loads((cal / "metrics/cal1_decision.json").read_text(encoding="utf-8"))["cells"].items() for m in c["risk_metrics"].values()]
 assert len(pops) == 24 and sum(n <= 0.10 for _, n, _ in pops) == 24 and sum(r >= 0.90 for _, _, r in pops) == 7
 
@@ -124,7 +125,7 @@ def panel_a(ax, drop, wide):
                 ax.plot(x[i] + t, v[i] + (v[i + 1] - v[i]) * s, color=color, lw=6, alpha=0.07, solid_capstyle="butt", zorder=2.5)
             ax.plot(x[i] + t, v[i] + (v[i + 1] - v[i]) * s, color=color, lw=lw, alpha=al, ls="-" if i < 2 else (0, (3.2, 1.6)), solid_capstyle="round", zorder=z)
         ax.plot(x, v, ls="none", marker="o", ms=5.2 if signed else 3.6, mfc=color, mec="white", mew=0.7, zorder=z + 1)
-    ax.set_xticks(x, ["Renewal rule,\noriginal pools", "Mode-aware rule,\nscores only", "Mode-aware rule,\nscores and selection", "Renewal rule,\n200 new replicates"] if wide else
+    ax.set_xticks(x, ["Renewal rule,\nshared pools", "Mode-aware rule,\nscores only", "Mode-aware rule,\nscores and selection", "Renewal rule,\n200 replicates"] if wide else
                   ["Renewal\nrule", "Mode-aware\nscores", "Mode-aware\nthresholds", "Renewal rule,\nnew data"])
     ax.set_yticks([-4, -3, -2, -1, 0, 1, 2])
     dress(ax, None, "Ungated minus gate (% of ungated)", "a", drop)
@@ -244,7 +245,7 @@ if os.environ.get("F08_LAYOUT", "hero") == "grid":
     panel_c(axes[1, 0], -0.235)
     panel_d(axes[1, 1], -0.235, data)
     for ax, t in ((axes[0, 0], 1), (axes[0, 1], 1), (axes[1, 0], 2), (axes[1, 1], 2)):
-        tag(ax, f"Study {t}", BLUE if t == 1 else "#34495e")
+        tag(ax, TAG[t], BLUE if t == 1 else "#34495e")
 else:
     fig = plt.figure(figsize=(B.W, 5.75))
     gs = fig.add_gridspec(2, 5, height_ratios=[1.02, 1], hspace=0.50, wspace=0, width_ratios=[1.00, 0.84, 0.95, 0.91, 1.12])
@@ -254,5 +255,5 @@ else:
     panel_c(c, -0.305)
     panel_d(d, -0.305, data)
     for ax, t in ((a, 1), (b, 1), (c, 2), (d, 2)):
-        tag(ax, f"Study {t}", BLUE if t == 1 else "#34495e", x=0.0)
+        tag(ax, TAG[t], BLUE if t == 1 else "#34495e", x=0.0)
 save(fig, os.environ.get("F08_NAME", "fig_evaluation_defect_audit"))

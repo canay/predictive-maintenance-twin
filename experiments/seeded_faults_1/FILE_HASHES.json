@@ -1,7 +1,7 @@
 {
  "written_at": "2026-12-29 06:59+03:00",
  "run_id": "f08-registry-36",
- "protocol": "plans/1_first_replicates_and_seeded_faults.md (public version)",
+ "protocol": "plans/1_mode_aware_plan_and_seeded_faults.md (public version)",
  "protocol_sha256": "367ff4307356edc64020fc99460c18d39019308e45624e9ed29ab3d4d14ff764",
  "host": "desktop computer, Windows 11, x86_64, no GPU used",
  "environment": "Python 3.12.12, NumPy 2.3.5, SciPy 1.18.0, scikit-learn 1.7.2, SHAP 0.52.0, .venv-sklearn172",

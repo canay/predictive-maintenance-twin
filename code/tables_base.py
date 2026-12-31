@@ -17,11 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 EXP = ROOT / "experiments"
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
-ap.add_argument("--nested", default=str(EXP / "study1_first_replicates/results"))
+ap.add_argument("--nested", default=str(EXP / "tool_mode_aware_plan/results"))
 ap.add_argument("--faults", default=str(EXP / "seeded_faults_1/results"))
-ap.add_argument("--side", default=str(EXP / "study1_side_analyses/results"))
+ap.add_argument("--side", default=str(EXP / "tool_side_analyses/results"))
 ap.add_argument("--old", default=str(ROOT / "old_tables"))
-ap.add_argument("--extra", default=str(EXP / "study1_rule_audit/results"))
+ap.add_argument("--extra", default=str(EXP / "tool_rule_audit/results"))
 ap.add_argument("--faults2", default=str(EXP / "seeded_faults_2/results"))
 ap.add_argument("--only", nargs="*")
 A = ap.parse_args()
@@ -107,7 +107,7 @@ def old_body(label):
 def carried():
     table("s_risk", "Discrimination and calibration of the failure-risk models over five splits.", "tab:risk", "llllll", [line("Target", "Model", "AUROC", "Average precision", "F$_1$ at 0.5", "ECE")], old_body("tab:risk"),
           "Values are means $\\pm$ population standard deviations over five stratified splits. AUROC denotes the area under the receiver operating characteristic curve; ECE, expected calibration error; LR, logistic regression; RF, random forest; HGB, histogram gradient boosting. RNF occurs at random and serves as a check.", "footnotesize")
-    table("s_rul", "Tool-life prediction in the earlier simulator version over five seeds.", "tab:rul", "lcccccc", [line("Model", "RMSE [cycles]", "MAE [cycles]", "Accuracy at 0.3", "at 0.5", "at 0.9", "Horizon")], old_body("tab:rul"),
+    table("s_rul", "Tool-life prediction in the simpler simulator over five seeds.", "tab:rul", "lcccccc", [line("Model", "RMSE [cycles]", "MAE [cycles]", "Accuracy at 0.3", "at 0.5", "at 0.9", "Horizon")], old_body("tab:rul"),
           "Accuracy is the $\\alpha$--$\\lambda$ accuracy at the given share of the life with $\\alpha=0.3$; horizon, the relative prognostic horizon; HGBR, histogram gradient boosting regressor; MLP, multilayer perceptron. Values are means $\\pm$ population standard deviations.", "footnotesize", sep="4pt")
     table("s_cmapss", "Prediction errors on the official C-MAPSS test engines.", "tab:cmapss", "llrrrrrrrrr", [r"Subset & \shortstack{Train/\\test} & \shortstack{Const.\\RMSE} & \shortstack{Ridge\\RMSE} & \shortstack{HGBR\\RMSE} & \shortstack{RF\\RMSE} & \shortstack{HGBR\\MAE} & \shortstack{HGBR/RF\\score} & \shortstack{HGBR\\over} & \shortstack{HGBR\\W10/W20} & \shortstack{Time\\{}[s]} \\"],
           old_body("tab:cmapss"), "Const. predicts the median life; over, share of overestimated lives; W10/W20, shares within 10 and 20 cycles; score, asymmetric score. MAE, over, W10/W20, and time refer to HGBR. Values with $\\pm$ are means and sample standard deviations over three seeds.", "tiny", sep="2.4pt")
@@ -122,19 +122,19 @@ def carried():
         e5.append((OUT / "tmp.tex").read_text(encoding="utf-8"))
         (OUT / "tmp.tex").unlink()
     assert len([r for r in rows if "&" in r]) == 48
-    add("The 48 tests of the original plan under the mode-aware rule.", "tab:e5-all-tests", "llllrrr", [line("Family", "Ratio", "Control", "Outcome", "Gate minus control", "Raw $p$", "Holm $p$")],
+    add("The 48 planned tests of the shared pools under the mode-aware rule.", "tab:e5-all-tests", "llllrrr", [line("Family", "Ratio", "Control", "Outcome", "Gate minus control", "Raw $p$", "Holm $p$")],
         "Matched denotes the threshold with the closest action count in each evaluation pool. Tests are two-sided Wilcoxon signed-rank tests over 15 pools. The table holds 38 different vectors of differences, because some selections coincide. Negative differences favor the gate.")
-    add("Paired location estimates of gate minus matched threshold in the original experiment.", "tab:e5r1-hl", "llrrl", [line("Family", "Ratio", "Outcome", "Pseudomedian", "Interval of Walsh averages")],
+    add("Paired location estimates of gate minus matched threshold in the shared pools.", "tab:e5r1-hl", "llrrl", [line("Family", "Ratio", "Outcome", "Pseudomedian", "Interval of Walsh averages")],
         "Intervals run from the 26th to the 95th of 120 ordered Walsh averages, an unadjusted 95\\% interval if the differences are independent, continuous, and symmetric. Rows marked a contain eight zero differences; for them the limits only describe the spread.")
-    add("False-action share and number of actions in the original experiment.", "tab:e5r1-fa30", "llrrrrr", [line("Family", "Ratio", "FA30, gate", "FA30, ungated", "FA30, matched", "Actions, gate", "Actions, matched")],
+    add("False-action share and number of actions in the shared pools.", "tab:e5r1-fa30", "llrrrrr", [line("Family", "Ratio", "FA30, gate", "FA30, ungated", "FA30, matched", "Actions, gate", "Actions, matched")],
         "Actions are means per pool of 400 episodes; the ungated policy has 89.03 at ratio 5 and 93.08 at ratios 10 and 20.")
-    add("Relative cost advantage of the gates in the original experiment with simultaneous intervals.", "tab:e5r1-precision", "llrrrr", [line("Family", "Ratio", "Control", "Mean", "Simultaneous 95\\% interval", "One-sided bound")],
+    add("Relative cost advantage of the gates in the shared pools with simultaneous intervals.", "tab:e5r1-precision", "llrrrr", [line("Family", "Ratio", "Control", "Mean", "Simultaneous 95\\% interval", "One-sided bound")],
         "Positive values favor the gate. The 24 comparisons share one bootstrap maximum over 100{,}000 resamples of the 15 pools.")
     add("Separate Holm adjustment of the 24 tests against the ungated policy.", "tab:e5-ungated-holm24", "llrcrrr", [line("Family", "Outcome", "Ratio", "Direction", "Gate minus control", "Raw $p$", "Holm $p$")],
         "This family was formed after the results were known. The ungated thresholds were chosen with the renewal rule, and the costs follow the mode-aware rule. With thresholds chosen under the mode-aware rule as well, no cost comparison favors a gate (Table~\\ref{s:tab:a1}).")
     add("Cost advantage of the signed top-$k$ gate over the ungated policy for different shares of TWF and OSF, scored with the mode-aware rule.", "tab:e5r1-mode-standardization", "lrrr", [line("Mix of failure modes", "Share", "Ratio 5", "Ratio 10")],
         "Values are relative cost differences; positive values favor the gate. The row with the AI4I labels also changes the weights inside the two groups of failure modes and is therefore not a point on the path of the other rows.")
-    add("Variants of the mode-aware rule applied to the original selections.", "tab:e5r1-semantics-sensitivity", "p{0.19\\textwidth}p{0.42\\textwidth}ccc", [r"Rule & Meaning & \shortstack{Gate cheaper/\\costlier} & \shortstack{Cost and\\burden met} & \shortstack{All\\criteria} \\"],
+    add("Variants of the mode-aware rule applied to the selections of the shared pools.", "tab:e5r1-semantics-sensitivity", "p{0.19\\textwidth}p{0.42\\textwidth}ccc", [r"Rule & Meaning & \shortstack{Gate cheaper/\\costlier} & \shortstack{Cost and\\burden met} & \shortstack{All\\criteria} \\"],
         "Counts refer to 24 cost comparisons and 12 combinations of gate family and cost ratio. All criteria add both cost tests with the Holm adjustment over 48 tests.")
     add("Gate configurations that dominate a point of the threshold frontier at all three cost ratios.", "tab:e5r1-frontier-configs", "llll", [line("Family", "Configuration", "Dominating points (5/10/20)", "Nondominated points (5/10/20)")],
         "Counts are out of 61 thresholds. Thresholds of 40 and above give the same outcome and are counted separately.")
@@ -150,11 +150,11 @@ def carried():
           [r.replace("All pass", "All").replace("No action", "None").replace("Two-cycle delay", "All, two cycles later").replace("Affectable only", "Only before wear-related failures").replace("Unaffected only", "Only before shocks") for r in old_body("tab:semantic-grid")])
     leg = []
     for caption, label, spec, head, notes in (
-        ("False-action shares of the gate and of simple alternatives in the earlier simulator version.", "tab:gate-controls", "lcccccc", [line("Cost ratio", "Ungated", "Gate", "Random filter", "Stricter threshold", "Actions, gate", "Break-even")],
+        ("False-action shares of the gate and of simple alternatives in the simpler simulator.", "tab:gate-controls", "lcccccc", [line("Cost ratio", "Ungated", "Gate", "Random filter", "Stricter threshold", "Actions, gate", "Break-even")],
          "Shares refer to a lead of more than 30 cycles before the wear limit. The random filter has the action count of the gate. The stricter threshold is half the selected one. Break-even is the cost ratio minus 0.6."),
-        ("Effect of the life model and of the gate on cost in the earlier simulator version.", "tab:ablation", "lcccccc", [line("Cost ratio", "Saving by life model [\\%]", "$p$", "Extra cost of gate [\\%]", "False actions, ungated", "Gate")],
+        ("Effect of the life model and of the gate on cost in the simpler simulator.", "tab:ablation", "lcccccc", [line("Cost ratio", "Saving by life model [\\%]", "$p$", "Extra cost of gate [\\%]", "False actions, ungated", "Gate")],
          "Values are means $\\pm$ population standard deviations over 15 pools; $p$ is a two-sided Wilcoxon value."),
-        ("Holm-adjusted Wilcoxon values of further policies against the ungated policy in the earlier simulator version.", "tab:holm", "lcccccc", [line("Cost ratio", "Gate", "Reselected threshold", "Raw wear", "Wear and torque", "Fine periodic", "Known wear")],
+        ("Holm-adjusted Wilcoxon values of further policies against the ungated policy in the simpler simulator.", "tab:holm", "lcccccc", [line("Cost ratio", "Gate", "Reselected threshold", "Raw wear", "Wear and torque", "Fine periodic", "Known wear")],
          "The six columns form one family per cost ratio. The reselected threshold is a stricter rule whose setting was chosen again on validation data; at ratios 2, 10, and 20 it is the same policy as the ungated one, so the value 1.000 compares a policy with itself.")):
         table("tmp", caption, label, spec.replace("lcccccc", "lccccc") if label == "tab:ablation" else spec, head, old_body(label), notes, "scriptsize", sep="4pt")
         leg.append((OUT / "tmp.tex").read_text(encoding="utf-8"))
@@ -201,7 +201,7 @@ def side():
         if ctrl == "ungated":
             rows.append(r"\addlinespace")
     table("s_decomp", "Control minus gate cost under the renewal rule, and the two parts of the change to the mode-aware rule.", "s:tab:decomp", "lrlrrrrc", [line("Control", "Ratio", "Family", "Renewal", "Failures", "Cycles", "Mode-aware", "Reversed")], rows,
-          "Cost rates are multiplied by 1{,}000. The columns Failures and Cycles give the change caused by the added failures and the added operating cycles, in this order. Settings are those of the original selection.", "footnotesize", sep="4.5pt")
+          "Cost rates are multiplied by 1{,}000. The columns Failures and Cycles give the change caused by the added failures and the added operating cycles, in this order. Settings are those selected with the renewal rule.", "footnotesize", sep="4.5pt")
     a, rows = read(A.side, "a1_selection_replay.json")["cells"], []
 
     def span(v):
@@ -214,7 +214,7 @@ def side():
             rows.append(r"\addlinespace")
     table("s_a1", "Settings and gate costs after selection with the renewal rule and with the mode-aware rule.", "s:tab:a1", "rlcccccc",
           [r" & & \multicolumn{3}{c}{Selected with the renewal rule} & \multicolumn{3}{c}{Selected with the mode-aware rule} \\", r"\cmidrule(lr){3-5}\cmidrule(l){6-8}", line("Ratio", "Family", "$h$, gate", "$h$, ungated", "Difference [\\%]", "$h$, gate", "$h$, ungated", "Difference [\\%]")], rows,
-          "Selections on the five original validation pools; costs on the 15 original evaluation pools, always under the mode-aware rule. The difference is ungated minus gate cost in percent of the ungated cost; positive values favor the gate. Ranges show the five selections.", "footnotesize", sep="4.5pt")
+          "Selections on the five validation pools; costs on the 15 shared evaluation pools, always under the mode-aware rule. The difference is ungated minus gate cost in percent of the ungated cost; positive values favor the gate. Ranges show the five selections.", "footnotesize", sep="4.5pt")
     i, share, rows = read(A.side, "i1_denominators.json"), read(A.side, "i1_variance_share.json")["share_of_sum_of_squares"], []
     who = {"counter": "Counterfactual query", "risk": "Component risk", "action": "Action value"}
     for s in "ABCD":
@@ -222,16 +222,16 @@ def side():
             v, w = i["contrasts"][f"{s}:{k}"], share[f"{s}:{k}"]
             rows.append(line(s if k == "counter" else "", who[k], w["zero_differences"], num(100 * w["largest"], 1), f"{v['full_sample_se']:.3g}", f"{v['smallest_above_rounding']:.2g}", num(100 * v["ratio_smallest_above_rounding_to_full"], 2), f"{v['replicates_below_5_percent']:,}".replace(",", "{,}"),
                              v["replicates_at_rounding_level"]))
-    table("s_den", "Paired differences and resampled standard errors of the 12 planned comparisons of Study 2.", "s:tab:den", "llrrrrrrr",
+    table("s_den", "Paired differences and resampled standard errors of the 12 planned comparisons of the multi-component repair experiment.", "s:tab:den", "llrrrrrrr",
           [r"System & Comparator & \shortstack{Zero\\differences} & \shortstack{Largest\\share [\%]} & \shortstack{Standard\\error} & \shortstack{Smallest\\resampled} & \shortstack{In \% of\\full} & \shortstack{Resamples\\below 5\%} & \shortstack{Rounding\\level} \\"], rows,
           "Zero differences are out of 100 episodes. Largest share is the part of the sum of squares carried by one episode. The smallest resampled standard error excludes rounding residues below $10^{-9}$, which the last column counts. Resamples are out of 100{,}000.", "scriptsize", sep="3.6pt")
     # main table: how far the error reached
     old = {}
-    for row in csv.DictReader(open(EXP / "study1_original/processed/family_evaluation_rows.csv", encoding="utf-8")):
+    for row in csv.DictReader(open(EXP / "tool_shared_pools/processed/family_evaluation_rows.csv", encoding="utf-8")):
         if row["ratio"] != "2":
             old.setdefault((int(row["ratio"]), row["family"]), []).append((float(row["gate_cost_rate"]), float(row["ungated_cost_rate"]), float(row["matched_cost_rate"])))
     cor = {}
-    for row in csv.DictReader(open(EXP / "study1_rescored/processed/mechanism_corrected_evaluation_rows.csv", encoding="utf-8")):
+    for row in csv.DictReader(open(EXP / "tool_shared_pools_rescored/processed/mechanism_corrected_evaluation_rows.csv", encoding="utf-8")):
         if row["ratio"] != "2":
             cor.setdefault((int(row["ratio"]), row["family"]), []).append((float(row["gate_cost_rate"]), float(row["ungated_cost_rate"]), float(row["matched_cost_rate"])))
     diff = lambda v, k: 100 * (np.mean([x[0] for x in v]) / np.mean([x[k] for x in v]) - 1)   # noqa: E731
@@ -243,10 +243,10 @@ def side():
         assert abs(x[2] - a[f"original|{r}|{fam}"]["difference_percent"]) < 1e-9
         cells[(r, fam)] = x
         return [num(-v, 2, True) for v in x]                          # shown as control minus gate, like every other table of the article
-    table("m_reach", "Cost advantage of the gates in the original pools under the renewal rule and in two steps of the change to the mode-aware rule.", "tab:reach", "clccccc",
+    table("m_reach", "Cost advantage of the gates in the shared pools under the renewal rule and in two steps of the change to the mode-aware rule.", "tab:reach", "clccccc",
           [r" & & \multicolumn{2}{c}{Renewal rule} & \multicolumn{2}{c}{Mode-aware scores} & Mode-aware scores \\", r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}", r" & & & & & & and selection \\", r"\cmidrule(l){7-7}",
-           line("Ratio", "Gate family", "Ungated", "Matched afterwards", "Ungated", "Matched afterwards", "Ungated")], by_ratio(reach),
-          "Entries are control minus gate cost in percent of the control cost, both averaged over 15 evaluation pools, so positive values favor the gate. Settings come from five validation pools. The threshold matched afterwards uses the evaluation data, so its columns are descriptive only.",
+           line("Ratio", "Gate family", "Ungated", "Evaluation-matched", "Ungated", "Evaluation-matched", "Ungated")], by_ratio(reach),
+          "Entries are control minus gate cost in percent of the control cost, both averaged over 15 evaluation pools, so positive values favor the gate. Settings come from five validation pools. The evaluation-matched threshold uses the evaluation data, so its columns are descriptive only.",
           star=True, place="t", full=True)
     (OUT / "m_reach.json").write_text(json.dumps({f"{k[0]}|{k[1]}": v for k, v in cells.items()}, indent=1), encoding="utf-8")
 
@@ -268,7 +268,7 @@ def nested():
           [r" & & \multicolumn{2}{c}{Gate} & \multicolumn{2}{c}{Matched} & \multicolumn{2}{c}{Wear gate} & \multicolumn{2}{c}{Shuffled} & \multicolumn{2}{c}{Ungated} & \\",
            r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(lr){9-10}\cmidrule(lr){11-12}", line("Ratio", "Gate family", *["$h$", "Actions"] * 5, "Holm $p$")], rows,
           "Medians of the threshold $h$ and mean numbers of actions over 200 replicates. The $p$-value tests whether the gate is cheaper than both the matched threshold and the wear gate.", star=True, place="t", full=True)
-    table("s_v1primary", "The earlier comparison, selected and scored with the mode-aware rule.", "s:tab:v1primary", "rlrllrr",
+    table("s_v1primary", "Comparison under the mode-aware plan, selected and scored with the mode-aware rule.", "s:tab:v1primary", "rlrllrr",
           [line("Ratio", "Family", "Gate cost", "Matched minus gate [\\%]", "Wear gate minus gate [\\%]", "$p$", "Holm $p$")],
           by_ratio(lambda r, f: [num(prim["cells"][f"{r}|{f}"]["gate_rate"], 5), ci(prim["cells"][f"{r}|{f}"]["matched"]), ci(prim["cells"][f"{r}|{f}"]["raw_wear"]), pv(prim["cells"][f"{r}|{f}"]["p_cell"]), pv(prim["cells"][f"{r}|{f}"]["p_holm"])]),
           "Positive differences favor the gate. Intervals are 95\\% percentile bootstrap intervals over 200 replicates. $p$ is the larger of the two one-sided sign-flip values.", "scriptsize", sep="4pt")
@@ -320,9 +320,9 @@ def nested():
                              num(v["gate_against_ungated_corrected"]["percent"], 2, True)))
         if r != 20:
             rows.append(r"\addlinespace")
-    table("s_propagation", "Selection with either rule inside the 200 earlier replicates, scored with the mode-aware rule.", "s:tab:propagation", "rlrrrrrrr",
+    table("s_propagation", "Selection with either rule in the 200 replicates of the mode-aware plan, scored with the mode-aware rule.", "s:tab:propagation", "rlrrrrrrr",
           [r" & & \multicolumn{2}{c}{Mean $h$} & \multicolumn{2}{c}{Actions} & \shortstack{Saving by new\\selection [\%]} & \multicolumn{2}{c}{Ungated minus gate [\%]} \\", r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){8-9}", line("Ratio", "Policy", "Renewal", "Mode-aware", "Renewal", "Mode-aware", "", "Renewal", "Mode-aware")],
-          rows, "Costs are always scored with the mode-aware rule on the evaluation pools; the saving is given in percent of the cost of the selection with the renewal rule. The two last columns compare gate and ungated policy when both were selected with the same rule; positive values favor the gate. Secondary selection keys are those of the original experiment.", "footnotesize", sep="3.2pt")
+          rows, "Costs are always scored with the mode-aware rule on the evaluation pools; the saving is given in percent of the cost of the selection with the renewal rule. The two last columns compare gate and ungated policy when both were selected with the same rule; positive values favor the gate. Secondary selection keys are those of the shared pools.", "footnotesize", sep="3.2pt")
     b, rows = read(A.nested, "burden.json"), []
     for den, t in (("own_cycles", "Cycles of the policy"), ("common_cycles", "Cycles without actions"), ("per_action", "Number of actions")):
         for only, t2 in (("all", "All"), ("affectable", "TWF, OSF")):
@@ -388,7 +388,7 @@ def faults():
     table("m_faults", "Seeded faults and correct evaluators in the five systems.", "tab:faults", "lrrrrrrrrrrr",
           [r" & \multicolumn{5}{c}{Faults} & \multicolumn{4}{c}{Relevant faults found by} & \multicolumn{2}{c}{False alarms} \\", r"\cmidrule(lr){2-6}\cmidrule(lr){7-10}\cmidrule(l){11-12}",
            line("System", "All", "Crash", "Unresolved", "Minor", "Relevant", "Tests", "Checks", "Either", "Only checks", "Tests", "Checks")], rows,
-          "The first two systems resemble Studies 1 and 2. Unresolved faults agree with the correct program on 10{,}000 random inputs, and minor faults change fewer than 10 of 200 study decisions. Both procedures had the same number of runs, and false alarms are counted on 40 correct evaluators per system.", star=True, place="t", full=True, size="small", sep="4pt")
+          "The first two systems resemble the two experiments of the article. Unresolved faults agree with the correct program on 10{,}000 random inputs, and minor faults change fewer than 10 of 200 study decisions. Both procedures had the same number of runs, and false alarms are counted on 40 correct evaluators per system.", star=True, place="t", full=True, size="small", sep="4pt")
     rows = []
     for r in d["table"]:
         rows.append(line(SYSTEM[r["system"]] if r["stage"] == "account" else "", STAGE[r["stage"]], r["mutants"], r["crash"] + r["timeout"], r["unresolved"], r["irrelevant"], r["relevant"], r["p1"], r["p2"], r["p2_not_p1"], r["p1_not_p2"], r["alarm_p1"], r["alarm_p2"], r["executions"]))
@@ -405,7 +405,7 @@ def faults():
         if x["number"] in (6, 12, 18):
             rows.append(r"\addlinespace")
     table("s_setd", "Twenty-four typical faults of maintenance evaluators, as an illustration.", "s:tab:setd", "rllrccc", [line("No.", "Part", "Fault", "Changed studies", "Tests", "Checks", "Warning")], rows,
-          "Changed studies are out of 200; faults marked setting change a threshold or the data and leave the code correct. Warnings of the checks are shown but not counted as findings. The faults 7, 13, 14, and 19 occurred in the two studies. Fault 1 turns the mode-aware rule into the renewal rule, which is valid; it counts here as a deviation from the specification of that program.", "footnotesize", sep="4pt")
+          "Changed studies are out of 200; faults marked setting change a threshold or the data and leave the code correct. Warnings of the checks are shown but not counted as findings. The faults 7, 13, 14, and 19 occurred in the multi-component repair experiment. Fault 1 turns the mode-aware rule into the renewal rule, which is valid; it counts here as a deviation from the specification of that program.", "footnotesize", sep="4pt")
 
 
 # ------------------------------------------------------------------ analyses added after the main results
@@ -472,7 +472,7 @@ def extra():
 
 
 SYSTEM2 = {"S6": "Cold standby", "S7": "Imperfect repair", "S8": "Group replacement"}
-SETS = (("any_v1", "Any failure, original"), ("any_tuned", "Any failure, tuned"), ("wear_labels", "TWF or OSF"), ("cause_forecast", "Forecast of the cause"))
+SETS = (("any_v1", "Any failure, standard"), ("any_tuned", "Any failure, tuned"), ("wear_labels", "TWF or OSF"), ("cause_forecast", "Forecast of the cause"))
 FAMS5 = (("abs_top2", "Absolute top-2"), ("signed_top", "Signed top-$k$"), ("signed_share", "Signed share"), ("wear_reset", "Wear reset"), ("direct", "No explanation"))
 
 
@@ -512,7 +512,7 @@ def better():
             rows.append(r"\addlinespace")
     table("s_better", "Cost advantage of gates with better models over their controls.", "s:tab:better", "llrrrrrr",
           [r" & & \multicolumn{3}{c}{Against matched threshold [\%]} & \multicolumn{3}{c}{Against wear gate [\%]} \\", r"\cmidrule(lr){3-5}\cmidrule(l){6-8}", line("Forests", "Gate", *["5", "10", "20"] * 2)], rows,
-          f"Means over {d['replicates']} new replicates at cost ratios of 5, 10, and 20; positive values favor the gate. The letter a marks values whose 95\\% interval contains zero. All policies use the tuned life model. The gate without an explanation passes an action when the mean forest probability is high enough.", "footnotesize", sep="5pt")
+          f"Means over {d['replicates']} separate replicates at cost ratios of 5, 10, and 20; positive values favor the gate. The letter a marks values whose 95\\% interval contains zero. All policies use the tuned life model. The gate without an explanation passes an action when the mean forest probability is high enough.", "footnotesize", sep="5pt")
 
 
 def faults2():
@@ -530,17 +530,17 @@ def faults2():
     table("m_faults2", "Improved checks in three evaluators written by another programmer.", "tab:faults2", "llrrrrrrrr",
           [r" & & & \multicolumn{4}{c}{Relevant faults found by} & \multicolumn{3}{c}{False alarms} \\", r"\cmidrule(lr){4-7}\cmidrule(l){8-10}",
            r"System & Part & \shortstack{Relevant\\faults} & \shortstack{Established\\tests} & \shortstack{Tests with\\expected values} & \shortstack{First\\version} & \shortstack{Improved\\checks} & Tests & \shortstack{With exp.\\values} & Improved \\"], rows,
-          "Tests with expected values spend half of their runs on random cases scored by a separate program. All procedures except the first version have the same number of runs. False alarms are counted on 40 correct evaluators per system.", star=True, place="t", full=True, sep="4pt")
-    table("s_faults2", "Seeded faults in the three further evaluators.", "s:tab:faults2", "llrrrrrrrrrrrrr",
+          "Tests with expected values spend half of their runs on random cases scored by a separate program. All procedures except the basic checks have the same number of runs. False alarms are counted on 40 correct evaluators per system.", star=True, place="t", full=True, sep="4pt")
+    table("s_faults2", "Seeded faults in the three evaluators of the second series.", "s:tab:faults2", "llrrrrrrrrrrrrr",
           [r" & & \multicolumn{5}{c}{Faults} & \multicolumn{6}{c}{Relevant faults found by} & \multicolumn{2}{c}{Runs} \\", r"\cmidrule(lr){3-7}\cmidrule(lr){8-13}\cmidrule(l){14-15}",
            line("System", "Part", "All", "Crash", "Unres.", "Minor", "Rel.", "E", "E+", "C1", "C2", "Only C2", "Only E+", "C2", "C1")], full,
-          "E, established tests; E+, established tests with random cases and expected values; C1, first version of the checks; C2, improved checks; only C2 and only E+, found by one of these two alone. E and E+ have the runs of C2.", "scriptsize", sep="3pt")
+          "E, established tests; E+, established tests with random cases and expected values; C1, basic checks; C2, improved checks; only C2 and only E+, found by one of these two alone. E and E+ have the runs of C2.", "scriptsize", sep="3pt")
     x, rows = read(A.faults2, "first_random_cases.json"), []
     for s in ("S1", "S2", "S3", "S4", "S5"):
         q = [v for v in x["rows"] if v["system"] == s]
         rows.append(line(SYSTEM[s], len(q), sum(v["established"] for v in q), sum(v["hand_scored"] for v in q), num(x["by_system"][s], 0)))
     rows += [r"\midrule", line("All systems", x["faults"], x["established"], x["hand_scored"], f"{num(x['median'], 0)} ({x['range'][0]} to {x['range'][1]})")]
-    table("s_random", "Accounting faults of the first experiment found by random cases with expected values.", "s:tab:random", "lrrrr", [line("System", "Relevant faults", "Established tests", "Hand-scored cases", "Random cases")], rows,
+    table("s_random", "Accounting faults of the first series found by random cases with expected values.", "s:tab:random", "lrrrr", [line("System", "Relevant faults", "Established tests", "Hand-scored cases", "Random cases")], rows,
           "The last column is the median over 200 sets of random cases, with the range in the last row. Every set has as many cases as the mechanism check.", "footnotesize")
     g, rows = read(A.faults2, "graded.json")["rows"], []
     for kind, level in [("share", v) for v in (0.0, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0)] + [("block", v) for v in (2, 4, 8, 16)]:
@@ -549,8 +549,8 @@ def faults2():
         rows.append(line({"share": f"{100 * level:.0f}\\% of the scores stay in place", "block": f"Shuffle only within blocks of {level}"}[kind], rng("effect_lost"), rng("first_version"), rng("improved")))
         if (kind, level) == ("share", 1.0):
             rows.append(r"\addlinespace")
-    table("s_graded", "Graded faults in the construction of the shuffled control.", "s:tab:graded", "llll", [line("Fault", "Effect lost [\\%]", "Found by first version [\\%]", "Found by improved version [\\%]")], rows,
-          "Ranges over the four systems with a control. Effect lost is the part of the difference between treatment and control that disappears. The first version builds the control 40 times and fails below 30 changes of the best candidate, the improved one 200 times and below 190; both detection rates are shares of 200 repetitions.", "footnotesize")
+    table("s_graded", "Graded faults in the construction of the shuffled control.", "s:tab:graded", "llll", [line("Fault", "Effect lost [\\%]", "Found by basic check [\\%]", "Found by improved check [\\%]")], rows,
+          "Ranges over the four systems with a control. Effect lost is the part of the difference between treatment and control that disappears. The basic check builds the control 40 times and fails below 30 changes of the best candidate, the improved one 200 times and below 190; both detection rates are shares of 200 repetitions.", "footnotesize")
 
 
 if __name__ == "__main__":

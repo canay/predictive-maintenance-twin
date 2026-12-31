@@ -44,7 +44,7 @@ def test_closed_form():
 
 
 def test_break_even_share():
-    """Around the share of Eq. (4) the mode-aware gain from dropping every second action changes its sign; the renewal rule sees a loss on both sides."""
+    """Around the share of Eq. (8) the mode-aware gain from dropping every second action changes its sign; the renewal rule sees a loss on both sides."""
     life, lead, n = 40, 8, 400
     for ratio in (5, 10, 20):
         limit = break_even_share(ratio, F(lead, life))

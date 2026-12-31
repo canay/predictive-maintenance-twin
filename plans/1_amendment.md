@@ -1,6 +1,6 @@
 # Amendment to the first plan
 
-Fixed on 2026-12-29 08:12 (UTC+3), before the runs that it plans. Lines about people and tools were removed for the archive.
+Fixed on 2026-12-29 08:12 (UTC+3), before the runs that it plans. The plans use the names of their time: the original evaluator or rule is the renewal rule, and the corrected one is the mode-aware rule. Statements about people and tools were left out or put in general terms for the archive.
 
 ## 1. Status
 
@@ -11,7 +11,6 @@ Fixed on 2026-12-29 08:12 (UTC+3), before the runs that it plans. Lines about pe
 - Items on stored replicates (N1 to N6) describe. Items that could be fitted to known results (N8 to N10, N12, N13) use new
   random numbers or new programs.
 - Every item is reported, whatever its outcome.
-  morning to consult, to decide on that basis, to look for ways to improve weak results, tuning included, and to do what
 - Seen before this text was written: a first computation of N1 at 07:59 (veto oracle 0.33%, 0.18%, 0.10% below the ungated
   policy at ratios 5, 10, 20 in the main scenario). Nothing else.
 
@@ -97,7 +96,9 @@ has runs in that system, 200 repetitions. Reported: median and range of the shar
 the hand-scored cases and the 25 found by established tests. Question: do the expected values or the choice of the cases find
 the faults?
 
+**N12. Improved checks on three new evaluators.** Specification: `SPEC.md` of the second seeded-fault series
 (cold standby with one workshop place; imperfect repair with overhauls; group replacement). The programs are written by a
+second programmer, an AI system, from that text, without knowledge of the checks. Before the freeze they have to agree with
 separate programs, written from the same text by the author of the checks, on 10,000 random inputs; a disagreement is settled
 by the words of the text and recorded.
 - Parts: accounting and acceptance (with the predictor of the third system). The statistical part is not repeated.

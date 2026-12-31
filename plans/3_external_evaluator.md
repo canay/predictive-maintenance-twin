@@ -1,6 +1,6 @@
 # Plan of the test of a published evaluator of another group
 
-Fixed on 2026-12-30 19:32 (UTC+3), before the runs that it plans. Lines about people and tools were removed for the archive.
+Fixed on 2026-12-30 19:32 (UTC+3), before the runs that it plans.
 
 ## 1. Purpose and what is known before the run
 

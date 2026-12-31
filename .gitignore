@@ -8,6 +8,6 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-/experiments/study2_calibration/external/
-/experiments/study2_calibration/raw/
-/experiments/study2_calibration/models/
+/experiments/multi_component_repair/external/
+/experiments/multi_component_repair/raw/
+/experiments/multi_component_repair/models/

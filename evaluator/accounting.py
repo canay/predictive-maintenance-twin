@@ -6,7 +6,7 @@ most once, after `a` complete cycles (a = None: never). An action counts only if
 renewal rule     the account of a tool closes when the tool leaves the machine, by replacement or failure. This rule gives the long-run cost per
                  cycle if every failure brings a new tool.
 mode-aware rule  the account of a replaced tool stays open if a failure that does not depend on tool wear would have come next. This rule is wrong:
-                 the failure is counted again in the account of the next tool. The first version of the article called it the corrected rule.
+                 the failure is counted again in the account of the next tool. Older result files call it `corrected` and the renewal rule `original`.
 """
 from fractions import Fraction
 
@@ -37,7 +37,7 @@ def cost_rate(episodes, ratio, rule):
 
 
 def mode_aware_from_renewal(episodes, ratio):
-    """Eq. (3) of the article: the mode-aware rate from the renewal totals, the added failures, and the cycles that lead to them."""
+    """Eq. (7) of the article: the mode-aware rate from the renewal totals, the added failures, and the cycles that lead to them."""
     cost, cycles, _, _ = account(episodes, ratio, "renewal")
     added = [(life, a) for life, mode, a in episodes if a is not None and a < life and mode not in WEAR_RELATED]
     failure = Fraction(ratio) + DOWNTIME * CORRECTIVE_DOWN
@@ -45,6 +45,6 @@ def mode_aware_from_renewal(episodes, ratio):
 
 
 def break_even_share(ratio, lead_over_life):
-    """Eq. (4): share of actions before a wear-related failure below which the mode-aware rule favors removing actions."""
+    """Eq. (8) of the article: share of actions before a wear-related failure below which the mode-aware rule favors removing actions."""
     p, k = PREVENTIVE + DOWNTIME * PREVENTIVE_DOWN, Fraction(ratio) + DOWNTIME * CORRECTIVE_DOWN
     return (p / k) / (1 - Fraction(lead_over_life))

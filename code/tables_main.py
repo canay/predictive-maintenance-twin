@@ -12,7 +12,7 @@ import tables_base as B  # noqa: E402  (number format and table layout)
 
 num, table, line, read, pv = B.num, B.table, B.line, B.read, B.pv
 RATIOS = B.RATIOS
-V2 = B.EXP / "study1_main_comparison/results"
+V2 = B.EXP / "tool_renewal_plan/results"
 FAM = ["abs_top2", "signed_top", "signed_share", "wear_reset"]
 NAME = {"abs_top2": "Absolute top-2", "signed_top": "Signed top-$k$", "signed_share": "Signed share", "wear_reset": "Wear reset"}
 SYSTEM = {**B.SYSTEM, **B.SYSTEM2}
@@ -52,18 +52,18 @@ def article():
     for name, qs in (("First, five systems", first), ("First, three unrelated", apart)):
         rows.append(line(name, *[some(d1, k, qs) for k in ("mutants", "relevant", "p1")], "", some(d1, "p2", qs), "", some(d1, "p3", qs), *[f"{some(d1, k, qs)} of {40 * len(qs)}" for k in ("alarm_p1", "alarm_p2")]))
     rows.append(line("Second, three systems", *[some(d2, k, second) for k in ("faults", "relevant", "E", "E+", "C1", "C2")], "", *[f"{some(d2, k, second)} of {40 * len(second)}" for k in ("alarm_E", "alarm_C2")]))
-    table("m_faults", "Relevant seeded faults found by tests and checks, and false alarms on correct evaluators, in both experiments.", "tab:faults", "lrrrrrrrrr",
+    table("m_faults", "Relevant seeded faults found by tests and checks, and false alarms on correct evaluators, in both series.", "tab:faults", "lrrrrrrrrr",
           [r" & \multicolumn{2}{c}{Faults} & \multicolumn{5}{c}{Relevant faults found by} & \multicolumn{2}{c}{False alarms} \\", r"\cmidrule(lr){2-3}\cmidrule(lr){4-8}\cmidrule(l){9-10}",
-           r"Experiment & Seeded & Relevant & \shortstack{Established\\tests} & \shortstack{Tests with\\expected values} & \shortstack{Checks, first\\version} & \shortstack{Checks,\\improved} & \shortstack{Tests or\\checks} & Tests & Checks \\"], rows,
-          "All procedures have the same number of runs within an experiment, except for the first version of the checks in the second one, which has fewer.", star=True, place="pos=!ht", full=True, size="footnotesize", sep="3pt")
+           r"Series & Seeded & Relevant & \shortstack{Established\\tests} & \shortstack{Tests with\\expected values} & \shortstack{Checks,\\basic} & \shortstack{Checks,\\improved} & \shortstack{Tests or\\checks} & Tests & Checks \\"], rows,
+          "All procedures have the same number of runs within a series, except for the basic checks in the second one, which have fewer.", star=True, place="pos=!ht", full=True, size="footnotesize", sep="3pt")
 
 
 
 def original_arms():
-    """Thresholds and actions of all arms of the original experiment, with the original selection."""
+    """Thresholds and actions of all arms in the shared evaluation pools, selected with the renewal rule."""
     import csv
     import statistics as st
-    rows = list(csv.DictReader(open(B.ROOT / "experiments/study1_original/processed/family_evaluation_rows.csv", encoding="utf-8")))
+    rows = list(csv.DictReader(open(B.ROOT / "experiments/tool_shared_pools/processed/family_evaluation_rows.csv", encoding="utf-8")))
     key = dict(zip(FAM, ("abs_existing", "signed_top", "signed_share", "counterfactual_reset")))
     assert set(key.values()) <= {r["family"] for r in rows}
 
@@ -75,7 +75,7 @@ def original_arms():
             v = sorted(float(x[h]) for x in q)
             out += [f"{v[0]:.0f}--{v[-1]:.0f}" if v[0] != v[-1] else f"{v[0]:.0f}", num(st.mean(float(x[n]) for x in q), 1)]
         return out
-    table("s_origarms", "Thresholds and actions per 400 episodes in the original pools.", "s:tab:origarms", "clrrrrrr",
+    table("s_origarms", "Thresholds and actions per 400 episodes in the shared pools.", "s:tab:origarms", "clrrrrrr",
           [r" & & \multicolumn{2}{c}{Gate} & \multicolumn{2}{c}{Ungated} & \multicolumn{2}{c}{Evaluation-matched} \\", r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}", line("Ratio", "Gate family", *["$h$", "Actions"] * 3)],
           by_ratio(cells), "Range of the threshold $h$ and mean number of actions over five validation selections and 15 evaluation pools.", "footnotesize", sep="5pt")
 
@@ -124,9 +124,9 @@ def repeated():
     table("s_rules", "Policies without an explanation gate compared with the ungated policy and with the least possible cost.", "s:tab:rules", "rllll", [line("Ratio", "Policy", "Median limit or $h$", "Saving against ungated [\\%]", "Above the least cost [\\%]")], rows,
           "Limits are minutes of tool wear, for types L, M, and H where three values are given, cycles for the age limit, and cycles of predicted life otherwise. Negative savings mean that the policy is costlier than the ungated one. The distance to the least cost is computed as in Table~\\ref{s:tab:levels}.", "scriptsize", sep="4pt")
     aw = x["0"]["aware"]
-    table("s_twobytwo", "Ungated policy minus gate for both rules of selection and of scoring in the new replicates.", "s:tab:twobytwo", "rllll",
+    table("s_twobytwo", "Ungated policy minus gate for both rules of selection and of scoring in the replicates of the renewal plan.", "s:tab:twobytwo", "rllll",
           [r" & & \multicolumn{2}{c}{Selected with the renewal rule} & Selected with the mode-aware rule \\", r"\cmidrule(lr){3-4}\cmidrule(l){5-5}", line("Ratio", "Family", "Renewal scores [\\%]", "Mode-aware scores [\\%]", "Mode-aware scores [\\%]")],
-          by_ratio(lambda r, f: [ci(k(r, f)["ungated"]), ci(aw[f"{r}|{f}"]["ungated"]), ci(aw[f"{r}|{f}"]["ungated, chosen by the rule"])]), "In percent of the cost of the ungated policy; positive values favor the gate. The columns repeat the three steps of Table~5 of the article in 200 new replicates.", "scriptsize", sep="4pt")
+          by_ratio(lambda r, f: [ci(k(r, f)["ungated"]), ci(aw[f"{r}|{f}"]["ungated"]), ci(aw[f"{r}|{f}"]["ungated, chosen by the rule"])]), "In percent of the cost of the ungated policy; positive values favor the gate. The columns repeat the three steps of Table~5 of the article in 200 replicates.", "scriptsize", sep="4pt")
 
 
 def exact():
@@ -241,7 +241,7 @@ def better():
             rows.append(r"\addlinespace")
     table("s_better", "Cost advantage of gates with better models over their controls.", "s:tab:better", "llrrrrrr",
           [r" & & \multicolumn{3}{c}{Against matched threshold [\%]} & \multicolumn{3}{c}{Against wear gate [\%]} \\", r"\cmidrule(lr){3-5}\cmidrule(l){6-8}", line("Forests", "Gate", *["5", "10", "20"] * 2)], rows,
-          f"Means over {d['replicates']} further replicates at cost ratios of 5, 10, and 20; positive values favor the gate. The letter a marks values whose 95\\% interval contains zero. All policies use the tuned life model and the renewal rule. The gate without an explanation passes an action when the mean forest probability is high enough.", "footnotesize", sep="4pt")
+          f"Means over {d['replicates']} separate replicates at cost ratios of 5, 10, and 20; positive values favor the gate. The letter a marks values whose 95\\% interval contains zero. All policies use the tuned life model and the renewal rule. The gate without an explanation passes an action when the mean forest probability is high enough.", "footnotesize", sep="4pt")
 
 
 def external():

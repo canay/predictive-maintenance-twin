@@ -12,7 +12,7 @@ import figures_base as B  # noqa: E402  (fonts, colors, axes, and saving of the 
 
 plt, Line2D, note, dress, save, read = B.plt, B.Line2D, B.note, B.dress, B.save, B.read
 INK, BLUE, TEAL, VIOLET, GRAY, NOTE, W, RATIOS = B.INK, B.BLUE, B.TEAL, B.VIOLET, B.GRAY, B.NOTE, B.W, B.RATIOS
-V2 = B.ROOT / "experiments/study1_main_comparison/results"
+V2 = B.ROOT / "experiments/tool_renewal_plan/results"
 F1, F2 = B.A.faults, B.A.faults2
 FAM = ["abs_top2", "signed_top", "signed_share", "wear_reset"]
 NAME = {"abs_top2": "Absolute top-2", "signed_top": "Signed top-k", "signed_share": "Signed share", "wear_reset": "Wear reset"}
@@ -66,6 +66,8 @@ def fig_rules():
     ax.set_yticks([0, 50, 100])
     dress(ax, "Mean lead (% of mean life)", "Actions before TWF or OSF (%)", "c", -0.27)
     note(ax, 0.5, 1.02, "Rules disagree below a curve", transform=ax.transAxes, ha="center", va="bottom", fontsize=8)
+    for t in fig.findobj(plt.Text):                                       # printed at 7.0 to 8.6 pt in the full text width
+        t.set_fontsize(t.get_fontsize() - 0.93)
     save(fig, "fig_rules")
 
 
@@ -207,7 +209,7 @@ def fig_faults():
         if letter != "a":
             ax.tick_params(axis="y", length=0)
     axes[0].set_yticks(list(y.values()), [names[s] for s in y])
-    fig.legend(handles=[Line2D([], [], ls="none", label=t, **marks[k]) for k, t in (("tests", "Established tests"), ("expected", "Random cases with expected values"), ("first", "Checks, first version"), ("improved", "Checks, improved version"))],
+    fig.legend(handles=[Line2D([], [], ls="none", label=t, **marks[k]) for k, t in (("tests", "Established tests"), ("expected", "Random cases with expected values"), ("first", "Checks, basic"), ("improved", "Checks, improved"))],
                prop=NOTE, frameon=False, loc="lower center", bbox_to_anchor=(0.5, 0.955), ncol=4, handletextpad=0.3, columnspacing=1.3)
     save(fig, "fig_faults")
 

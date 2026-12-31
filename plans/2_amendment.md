@@ -1,11 +1,13 @@
 # Amendment to the second plan
 
-Fixed on 2026-12-29 12:14 (UTC+3), before the runs that it plans. Lines about people and tools were removed for the archive.
+Fixed on 2026-12-29 12:14 (UTC+3), before the runs that it plans. The plans use the names of their time: the original evaluator or rule is the renewal rule, and the corrected one is the mode-aware rule. Statements about people and tools were left out or put in general terms for the archive.
 
 ## 1. What was known when this text was written
 
 - The confirmatory result of V2: none of the 12 combinations passes; a separately written program reproduced all 11,700 selections and costs of the 300 replicates without a difference
   (`results/confirmatory.json`, `results/recompute.json`).
+- The first closed loop (Amendment 1 of V1, item N9): policies of V1, one product type per machine for the whole run, no run-in. It lies 1.3% to 1.9% below the renewal rule for all policies. An AI system that was
+  asked about it named candidates for this gap (type weighting, start with new tools, shared noise, persistent air temperature) and asked for policies and
   controls chosen with the renewal rule, a run-in, and an exact benchmark.
 - Item E2 below has been computed. It uses no simulated data.
 

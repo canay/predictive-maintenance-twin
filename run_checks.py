@@ -2,7 +2,7 @@
 
     python run_checks.py quick        which accounting rule is right, and tests of both rules (about 1 minute, NumPy only)
     python run_checks.py              the same, and the main results from the stored simulations (about 5 minutes, needs requirements.txt)
-    python run_checks.py all          also the rebuilt selections of all 300 replicates and the earlier comparison (about 30 minutes)
+    python run_checks.py all          also the rebuilt selections of all 300 replicates and the comparison under the mode-aware plan (about 30 minutes)
 
 The AI4I table is fetched from OpenML when it is needed and missing. Every program writes its result file again; numbers are compared with the stored
 file to a relative difference of 1e-6, and the stored file is put back.
@@ -18,24 +18,24 @@ import time
 from pathlib import Path
 
 R = Path(__file__).resolve().parent
-MAIN, FIRST = "experiments/study1_main_comparison", "experiments/study1_first_replicates"
+MAIN, MODE = "experiments/tool_renewal_plan", "experiments/tool_mode_aware_plan"
 QUICK = [("which rule agrees with machines that run on", "evaluator", ["validate_rule.py"], []), ("tests of both accounting rules", "evaluator", ["test_accounting.py"], [])]
 MIDDLE = [
-    ("original experiment under both accounting rules (Table 6)", "experiments/study1_rescored/src", ["rescore.py"], ["experiments/study1_rescored/processed/mechanism_corrected_evaluation_rows.csv"]),
+    ("15 shared evaluation pools under both accounting rules (Table 6)", "experiments/tool_shared_pools_rescored/src", ["rescore.py"], ["experiments/tool_shared_pools_rescored/processed/mechanism_corrected_evaluation_rows.csv"]),
     ("exact long-run costs, least possible cost (Fig. 2, Eq. 5)", f"{MAIN}/src", ["exact.py"], [f"{MAIN}/results/exact.json"]),
     ("confirmatory comparison, 12 combinations (Fig. 3a)", f"{MAIN}/src", ["confirm.py", "test"], [f"{MAIN}/results/confirmatory.json"]),
     ("differences from all controls (Section 4.3)", f"{MAIN}/src", ["contrasts.py"], [f"{MAIN}/results/contrasts.json"]),
     ("running machines, summary (Fig. 3b and 3c)", f"{MAIN}/src", ["running_summary.py"], [f"{MAIN}/results/running.json"]),
     ("order of the rows of AI4I (Section 3.2)", f"{MAIN}/src", ["table_order.py"], [f"{MAIN}/results/table_order.json"]),
-    ("seeded faults, first experiment (Tables 7 and 8)", "experiments/seeded_faults_1/src", ["inject.py", "summary"], ["experiments/seeded_faults_1/results/summary.json"]),
-    ("seeded faults, second experiment (Tables 7 and 8)", "experiments/seeded_faults_2/src", ["inject2.py", "summary"], ["experiments/seeded_faults_2/results/summary.json"]),
-    ("critical value of the bootstrap in Study 2 (Fig. 5d)", "experiments/study2_calibration/src", ["independent_bootstrap_replay.py"], ["experiments/study2_calibration/metrics/independent_bootstrap_replay.json"]),
-    ("thresholds in fleets with fixed and changing product types (Section S6)", "experiments/study1_product_types/src", ["fleet_types.py"], ["experiments/study1_product_types/results/fleet_types.json"]),
+    ("seeded faults, first series (Tables 7 and 8)", "experiments/seeded_faults_1/src", ["inject.py", "summary"], ["experiments/seeded_faults_1/results/summary.json"]),
+    ("seeded faults, second series (Tables 7 and 8)", "experiments/seeded_faults_2/src", ["inject2.py", "summary"], ["experiments/seeded_faults_2/results/summary.json"]),
+    ("critical value of the bootstrap, multi-component repair (Fig. 5d)", "experiments/multi_component_repair/src", ["independent_bootstrap_replay.py"], ["experiments/multi_component_repair/metrics/independent_bootstrap_replay.json"]),
+    ("thresholds in fleets with fixed and changing product types (Section S6)", "experiments/tool_product_types/src", ["fleet_types.py"], ["experiments/tool_product_types/results/fleet_types.json"]),
     ("published evaluator of another group (Section 5.1)", "experiments/external_evaluator/src", ["analyze_external.py"], ["experiments/external_evaluator/results/external.json"]),
 ]
 LONG = [
     ("selections and costs of 300 replicates with a second program", f"{MAIN}/src", ["confirm.py", "recompute"], [f"{MAIN}/results/recompute.json"]),
-    ("earlier comparison with the withdrawn rule", f"{FIRST}/src", ["analyze.py"], [f"{FIRST}/results/primary.json", f"{FIRST}/results/secondary.json"]),
+    ("comparison under the mode-aware plan (Section S7)", f"{MODE}/src", ["analyze.py"], [f"{MODE}/results/primary.json", f"{MODE}/results/secondary.json"]),
 ]
 
 

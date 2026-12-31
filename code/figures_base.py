@@ -36,10 +36,10 @@ except ImportError:                                                    # copy wi
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out")
-ap.add_argument("--nested", default=str(ROOT / "experiments/study1_first_replicates/results"))
+ap.add_argument("--nested", default=str(ROOT / "experiments/tool_mode_aware_plan/results"))
 ap.add_argument("--faults", default=str(ROOT / "experiments/seeded_faults_1/results"))
-ap.add_argument("--side", default=str(ROOT / "experiments/study1_side_analyses/results"))
-ap.add_argument("--extra", default=str(ROOT / "experiments/study1_rule_audit/results"))
+ap.add_argument("--side", default=str(ROOT / "experiments/tool_side_analyses/results"))
+ap.add_argument("--extra", default=str(ROOT / "experiments/tool_rule_audit/results"))
 ap.add_argument("--faults2", default=str(ROOT / "experiments/seeded_faults_2/results"))
 ap.add_argument("--only", nargs="*")
 A = ap.parse_args()
@@ -268,11 +268,11 @@ def fig_faults():
 
 
 def fig_frontier():
-    """Supplement: all thresholds and configurations of the original experiment; saturated thresholds are drawn once, as rings."""
+    """Supplement: all thresholds and configurations in the shared evaluation pools; saturated thresholds are drawn once, as rings."""
     import csv
     base = ROOT / "experiments"
-    p1 = base / "study1_frontier/processed/corrected_frontier_points.csv"
-    p2 = base / "study1_rescored/processed/mechanism_corrected_evaluation_rows.csv"
+    p1 = base / "tool_shared_pools_frontier/processed/corrected_frontier_points.csv"
+    p2 = base / "tool_shared_pools_rescored/processed/mechanism_corrected_evaluation_rows.csv"
     SOURCES.extend([str(p1), str(p2)])
     pts, sel = list(csv.DictReader(open(p1, encoding="utf-8"))), list(csv.DictReader(open(p2, encoding="utf-8")))
     fig, axes = plt.subplots(1, 3, figsize=(6.4, 2.7), gridspec_kw={"wspace": 0.38})
