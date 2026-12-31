@@ -98,7 +98,7 @@ the faults?
 
 **N12. Improved checks on three new evaluators.** Specification: `SPEC.md` of the second seeded-fault series
 (cold standby with one workshop place; imperfect repair with overhauls; group replacement). The programs are written by a
-second programmer, an AI system, from that text, without knowledge of the checks. Before the freeze they have to agree with
+second programmer (named in Section 3.8.6 of the article) from that text, without knowledge of the checks. Before the freeze they have to agree with
 separate programs, written from the same text by the author of the checks, on 10,000 random inputs; a disagreement is settled
 by the words of the text and recorded.
 - Parts: accounting and acceptance (with the predictor of the third system). The statistical part is not repeated.

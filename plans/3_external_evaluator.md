@@ -1,6 +1,6 @@
 # Plan of the test of a published evaluator of another group
 
-Fixed on 2026-12-30 19:32 (UTC+3), before the runs that it plans.
+Fixed on 2026-12-30 19:32 (UTC+3), before the runs that it plans. Statements about people and tools were left out or put in general terms for the archive.
 
 ## 1. Purpose and what is known before the run
 
@@ -60,7 +60,7 @@ Every outcome is reported, unchanged comparisons as prominently as changed ones.
 
 ## 6. Verification
 
-- Three programs for the running machine: a compiled event program, a plain queue of events, and one written by another programmer, an AI system, from the text of the article alone. They must agree to 1e-9 in cost, calendar time, and operating time for 20,000 components, four policies, and three cost ratios.
+- Three programs for the running machine: a compiled event program, a plain queue of events, and one written by another programmer (named in Section S14 of the supplement) from the text of the source article alone. They must agree to 1e-9 in cost, calendar time, and operating time for 20,000 components, four policies, and three cost ratios.
 - The program is used as intended if its relative distance from perfect foresight at a cost ratio of 0.1 agrees with the values read from Figs. 8 and 10 of the article: rh1 19 (18 to 20), doa for replacements 10.5 (10 to 11), oh1 398 (390 to 406), doa for orders 303 (298 to 308), in percent. Otherwise the experiment stops.
 - Identity 1 + E[W]/E[T] for every policy, and the exact value for "never" by numerical integration.
 - Hand-made lives at the boundaries: failure just after, just before, and exactly at a decision time, and a spare that arrives exactly at the failure.

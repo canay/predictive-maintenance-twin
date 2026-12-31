@@ -10,8 +10,8 @@ r0 calls "original" closes every account at the tool change. In this simulator l
 the tool, so a tool change is a renewal, and that rule is the renewal-reward estimate of the long-run cost per cycle.
 
 Evidence known before this text: running machines without learned models against both rules
-(`results/rule_audit.json` of the rule audit), the first 8 replicates of the closed loop of
-Amendment 1, item N9, and the answer of an AI system that was asked to test the renewal argument and found it correct.
+(`results/rule_audit.json` of the rule audit) and the first 8 replicates of the closed loop of
+Amendment 1, item N9.
 Also known: the 200 stored replicates of V1 selected and scored again with the renewal rule (`results/renewal.json`): no gate is cheaper than both controls
 in any of the 12 combinations.
 

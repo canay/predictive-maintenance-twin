@@ -1,4 +1,4 @@
-"""Third program for the running machine. Another programmer, an AI system, wrote it from two passages of the article of Koutas and Straub (2026)
+"""Third program for the running machine. Another programmer (named in Section S14 of the supplement) wrote it from two passages of the article of Koutas and Straub (2026)
 (Section 2, decision settings; Section 3.3, ordering policies) and the signatures below, without access to any file. The code is unchanged.
 
 Its assumptions, translated: lives are finite and not negative, step > 0 and lead >= 0; every component has a row in act, and decisions after the end of the row are False;
